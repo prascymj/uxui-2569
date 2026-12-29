@@ -15,12 +15,16 @@ body{position:fixed;inset:0}
 .slide li>p{margin:0}
 .body{flex:1;min-height:0}
 .foot{position:absolute;left:72px;right:72px;bottom:18px;font-size:15px;color:var(--mut);display:flex;gap:18px}
-.foot span+span{font-weight:700;color:var(--ink)}
+.foot b{color:var(--ink)}
 table{border-collapse:collapse;width:100%;font-size:25px;line-height:1.35;margin:0 0 14px}
 th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
 th{border-bottom:2px solid var(--ink)}
 .small table{font-size:22px}
 .small{font-size:24px}
+.dense{font-size:22px}
+.dense table{font-size:20px}
+.dense th,.dense td{padding:6px 14px 6px 0}
+.dense pre{font-size:18px;padding:12px 16px}
 .sched .two{gap:40px;grid-template-columns:1.06fr 1fr}
 .sched table{font-size:19px;line-height:1.3}
 .sched th,.sched td{padding:7px 10px 7px 0}
@@ -39,7 +43,8 @@ th{border-bottom:2px solid var(--ink)}
 .section p{font-size:27px;color:var(--mut);max-width:900px}
 .activity{background:#fdf6f2}
 .activity .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc2);color:var(--acc2);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
-.activity h2{padding-right:170px}
+.activity h2,.ex h2{padding-right:170px}
+.ex .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc);color:var(--acc);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
 .activity li::marker{color:var(--acc2)}
 .big{font-size:36px;line-height:1.4}
 .mut{color:var(--mut)}
@@ -70,12 +75,13 @@ svg text{font-family:var(--font)}
 .pair>div{flex:none}
 .pair>.txt{flex:1}
 figure{margin:6px 0 0}
-figure+ul{margin-top:18px}
+.slide figure+ul,.slide figure+p{margin-top:16px}
+.wideph{width:330px}
 figure svg{display:block}
 figcaption{font-size:20px;line-height:1.4;margin-top:8px}
 figcaption .src{color:var(--mut)}
-.refs .body{font-size:20px;line-height:1.42}
-.refs li{overflow-wrap:anywhere;margin-bottom:12px}
+.refs .body{font-size:17px;line-height:1.36}
+.refs li{overflow-wrap:anywhere;margin-bottom:7px}
 .fc{display:block;font-size:20px;line-height:1.4;margin-top:12px}
 .cell p{margin:0}
 .demo{display:flex;flex-direction:column;justify-content:center;background:var(--soft);padding:10px 16px;font-size:18px;line-height:1.35}
@@ -181,6 +187,7 @@ figcaption .src{color:var(--mut)}
 .q4>.cell>p{font-size:19px;line-height:1.4;text-align:center}
 .q4 .scr{height:282px;margin-bottom:8px}
 .q4 .scr p{margin:0 0 6px}
+.q4.tall .scr{height:270px}
 .q4 .scr.mid{display:flex;justify-content:center;align-items:center}
 .q4 .scr md-filled-button,.q4 .scr md-outlined-button{margin-top:14px}
 .q4 .n{font-size:38px;font-weight:700;line-height:1.2}
@@ -240,7 +247,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </ul>
 <p><strong>Lab:</strong> mood board and draft style specification</p>
 </section>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><span>2</span></div></section><section class="slide "><h2>Visual design is not decoration</h2><div class="body"><p>It answers three questions <strong>before the user reads a word</strong>:</p>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>2</b></div></section><section class="slide "><h2>Visual design is not decoration</h2><div class="body"><p>It answers three questions <strong>before the user reads a word</strong>:</p>
 <ol type="1">
 <li>What is most important?</li>
 <li>What belongs together?</li>
@@ -254,7 +261,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <figcaption>
 <b>How to read it:</b> there are no words, but you can still answer all three questions. Blur your own screen and try the same test.
 </figcaption>
-</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><span>3</span></div></section><section class="slide "><h2>The same content, two hierarchies</h2><div class="body"><div class="pair">
+</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>3</b></div></section><section class="slide "><h2>The same content, two hierarchies</h2><div class="body"><div class="pair">
 <div class="phone m3">
 <div style="text-align:center">
 <p>
@@ -295,7 +302,7 @@ of 8 machines<br><span style="color:#52606d">Updated 14:05</span>
 <p><strong>Right:</strong> one number, one main action.</p>
 <p>Only <strong>priority</strong> changed. The components come from the same library, so a library does not choose the hierarchy for you.</p>
 </div>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><span>4</span></div></section><section class="slide "><h2>Five tools for hierarchy</h2><div class="body"><table>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>4</b><span>Source: Nielsen Norman Group, 2021</span></div></section><section class="slide "><h2>Five tools for hierarchy</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Tool</th>
@@ -331,16 +338,155 @@ of 8 machines<br><span style="color:#52606d">Updated 14:05</span>
 </tr>
 </tbody>
 </table>
-<p><strong>Squint test:</strong> half close your eyes. What you still see is your hierarchy.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><span>5</span></div></section><section class="slide "><h2>Gestalt: the eye makes groups</h2><div class="body"><svg viewBox="0 0 1130 330" width="1130" role="img" aria-label="Four principles: proximity, similarity, common region, continuity">
+<p><strong>Squint test:</strong> half close your eyes. What you still see is your hierarchy.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>5</b><span>Source: Nielsen Norman Group, 2021; Lupton, 2010</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>Repair one screen, one tool at a time</h2><div class="body"><div class="q4 tall">
+<div class="cell">
+<h5>
+0. Start
+</h5>
+<div class="scr">
+<p>
+Laundry room
+</p>
+<p>
+Machines: 8
+</p>
+<p>
+Free: 2
+</p>
+<p>
+Updated: 14:05
+</p>
+<p>
+Next free: 14:17
+</p>
+<p>
+Set a reminder
+</p>
+</div>
+<p>
+What do you see first? Nothing
+</p>
+</div>
+<div class="cell">
+<h5>
+1. Size and weight
+</h5>
+<div class="scr">
+<p>
+Laundry room
+</p>
+<div class="n">
+2 free
+</div>
+<p>
+of 8 machines
+</p>
+<p>
+Updated: 14:05
+</p>
+<p>
+Next free: 14:17
+</p>
+<p>
+Set a reminder
+</p>
+</div>
+<p>
+The answer is found at once
+</p>
+</div>
+<div class="cell">
+<h5>
+2. Space
+</h5>
+<div class="scr">
+<p style="margin-bottom:14px">
+Laundry room
+</p>
+<div class="n">
+2 free
+</div>
+<p style="margin-bottom:26px">
+of 8 machines<br>Updated: 14:05
+</p>
+<p style="margin-bottom:26px">
+Next free: 14:17
+</p>
+<p>
+Set a reminder
+</p>
+</div>
+<p>
+Three groups appear, without boxes
+</p>
+</div>
+<div class="cell">
+<h5>
+3. Color
+</h5>
+<div class="scr">
+<p style="margin-bottom:14px;color:#52606d">
+Laundry room
+</p>
+<div class="n">
+2 free
+</div>
+<p style="margin-bottom:26px;color:#52606d">
+of 8 machines<br>Updated: 14:05
+</p>
+<p style="margin-bottom:20px">
+<b>Next free: 14:17</b>
+</p>
+<div class="u-btn">
+Set a reminder
+</div>
+</div>
+<p>
+Now it is clear what to press
+</p>
+</div>
+</div>
+<p><span class="fc"><strong>How to read it:</strong> go from left to right. Each step uses <strong>one</strong> tool, and no words were added. Color came last. If you start with color, you cannot see the problem that size and space should solve.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>6</b><span>Source: Nielsen Norman Group, 2021</span></div></section><section class="slide "><h2>Gestalt: the eye makes groups</h2><div class="body"><svg viewBox="0 0 1130 330" width="1130" role="img" aria-label="Four principles: proximity, similarity, common region, continuity">
 <g fill="#1f7a6d"><g><circle cx="30" cy="60" r="11"/><circle cx="62" cy="60" r="11"/><circle cx="30" cy="92" r="11"/><circle cx="62" cy="92" r="11"/><circle cx="150" cy="60" r="11"/><circle cx="182" cy="60" r="11"/><circle cx="150" cy="92" r="11"/><circle cx="182" cy="92" r="11"/></g><g><circle cx="320" cy="60" r="11"/><circle cx="360" cy="60" r="11"/><circle cx="400" cy="60" r="11"/><circle cx="440" cy="60" r="11"/></g><g fill="#a8431f"><rect x="309" y="85" width="22" height="22"/><rect x="349" y="85" width="22" height="22"/><rect x="389" y="85" width="22" height="22"/><rect x="429" y="85" width="22" height="22"/></g><g><circle cx="610" cy="75" r="11"/><circle cx="650" cy="75" r="11"/><circle cx="690" cy="75" r="11"/><circle cx="730" cy="75" r="11"/></g><g><circle cx="890" cy="110" r="8"/><circle cx="925" cy="92" r="8"/><circle cx="960" cy="78" r="8"/><circle cx="995" cy="69" r="8"/><circle cx="1030" cy="64" r="8"/><circle cx="1065" cy="62" r="8"/></g></g><rect x="588" y="45" width="84" height="60" fill="none" stroke="#1e2a2a" stroke-width="2"/><g font-size="24" font-weight="700" fill="#1e2a2a"><text x="18" y="170">Proximity</text><text x="308" y="170">Similarity</text><text x="588" y="170">Common region</text><text x="880" y="170">Continuity</text></g><g font-size="20" fill="#1e2a2a"><text x="18" y="205">Near things</text><text x="18" y="231">form a group</text><text x="308" y="205">Things that look alike</text><text x="308" y="231">should act alike</text><text x="588" y="205">A border or background</text><text x="588" y="231">makes a group</text><text x="880" y="205">The eye follows</text><text x="880" y="231">an aligned edge</text></g>
 </svg>
-<p><strong>Start with proximity.</strong> Put a label close to its own field and far from the next one. Often you do not need a box at all.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><span>6</span></div></section><section class="slide activity"><div class="time">8 minutes</div><h2>Squint and repair</h2><div class="body"><p>Open one screen from <strong>your own wireframes</strong> or a public website.</p>
+<p><strong>Start with proximity.</strong> Put a label close to its own field and far from the next one. Often you do not need a box at all.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>7</b><span>Source: Nielsen Norman Group, 2020</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>The same four principles in the laundry app</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Where we use it</th>
+<th>What happens if we break it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proximity</td>
+<td>"Updated 14:05" is directly under the number</td>
+<td>At the bottom of the page, nobody connects the time with the number</td>
+</tr>
+<tr>
+<td>Similarity</td>
+<td>Every machine row has the same shape</td>
+<td>One row looks different, so people think it is an advertisement</td>
+</tr>
+<tr>
+<td>Common region</td>
+<td>The reminder has its own light background</td>
+<td>Without it, people think the reminder belongs to machine 3</td>
+</tr>
+<tr>
+<td>Continuity</td>
+<td>All machine names start on one vertical line</td>
+<td>The eye jumps left and right, and comparing takes longer</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Find it yourself:</strong> open any app on your phone. Point to one place where two things are close together but do <strong>not</strong> belong together. That is a proximity mistake.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>8</b><span>Source: Nielsen Norman Group, 2020</span></div></section><section class="slide activity"><div class="time">8 minutes</div><h2>Squint and repair</h2><div class="body"><p>Open one screen from <strong>your own wireframes</strong> or a public website.</p>
 <ol type="1">
 <li>Squint. Write the first three things you see, in order.</li>
 <li>Write the first three things the <strong>user needs</strong>, in order.</li>
 <li>Do the lists match? If not, which of the five tools would you use, and on what?</li>
 </ol>
-<p>Show your answer to another team in one minute.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><span>7</span></div></section><section class="slide section"><h2>Typography</h2><div class="body"><p>Most of the interface is text. If the text is wrong, the interface is wrong.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><span>8</span></div></section><section class="slide "><h2>Choose a small type scale and keep it</h2><div class="body"><div class="two">
+<p>Show your answer to another team in one minute.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>9</b></div></section><section class="slide section"><h2>Typography</h2><div class="body"><p>Most of the interface is text. If the text is wrong, the interface is wrong.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>10</b></div></section><section class="slide "><h2>Choose a small type scale and keep it</h2><div class="body"><div class="two">
 <div class="col">
 <p style="font-size:52px;line-height:1.15;font-weight:700;margin:0 0 10px">
 Screen title
@@ -365,7 +511,7 @@ Label or caption
 <li>Align long text to the left. Do not center it</li>
 </ul>
 </div>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><span>9</span></div></section><section class="slide "><h2>Give the lines room to breathe</h2><div class="body"><div class="two">
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>11</b><span>Source: Lupton, 2010</span></div></section><section class="slide "><h2>Give the lines room to breathe</h2><div class="body"><div class="two">
 <div class="col">
 <p style="line-height:1;font-size:28px;margin:0 0 6px">
 Users upstairs must know if a machine is free before they walk down to the laundry room. A long trip for nothing makes them angry.
@@ -389,7 +535,18 @@ Line height 1.5: every line is easy to follow
 <li>Test with your real text, at the real size, on a real phone</li>
 </ul>
 </div>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><span>10</span></div></section><section class="slide section"><h2>Color</h2><div class="body"><p>Color carries meaning. It also fails for many people, so it never works alone.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><span>11</span></div></section><section class="slide "><h2>Give every color a job</h2><div class="body"><table>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>12</b><span>Source: Lupton, 2010; W3C, 2024</span></div></section><section class="slide ex"><div class="time">Example</div><h2>Can you read the pickup code?</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 264" width="1130" height="264" role="img" aria-label="The characters I, l, 1, O, 0, and rn m in three fonts">
+<rect x="0" y="4" width="1128" height="78" rx="0" fill="#fdf6f2" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="18" y="50" font-size="20" text-anchor="start" fill="#55645f" font-weight="400">Helvetica or Arial</text><text x="290" y="60" font-size="50" fill="#1e2a2a" style="font-family:Helvetica, Arial, sans-serif">Il1 O0 rn m</text><text x="1110" y="50" font-size="20" text-anchor="end" fill="#a8431f" font-weight="700">I, l, and 1 look almost the same</text><rect x="0" y="90" width="1128" height="78" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="18" y="136" font-size="20" text-anchor="start" fill="#55645f" font-weight="400">Verdana</text><text x="290" y="146" font-size="50" fill="#1e2a2a" style="font-family:Verdana, 'DejaVu Sans', sans-serif">Il1 O0 rn m</text><text x="1110" y="136" font-size="20" text-anchor="end" fill="#1f7a6d" font-weight="700">I has feet, 1 has a flag</text><rect x="0" y="176" width="1128" height="78" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="18" y="222" font-size="20" text-anchor="start" fill="#55645f" font-weight="400">Menlo or Consolas</text><text x="290" y="232" font-size="50" fill="#1e2a2a" style="font-family:Menlo, Consolas, monospace">Il1 O0 rn m</text><text x="1110" y="222" font-size="20" text-anchor="end" fill="#1f7a6d" font-weight="700">0 has a mark inside</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> read each row aloud, letter by letter. The fonts depend on your computer, so the shapes may differ a little.
+</figcaption>
+</figure>
+<ul>
+<li>In the first row, people type the wrong code and think the <strong>system</strong> is broken.</li>
+<li>Two repairs: choose a font with clear shapes, or do not use I, l, 1, O, and 0 in codes at all. The second one is safer.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>13</b><span>Source: Lupton, 2010</span></div></section><section class="slide section"><h2>Color</h2><div class="body"><p>Color carries meaning. It also fails for many people, so it never works alone.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>14</b></div></section><section class="slide "><h2>Give every color a job</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Role</th>
@@ -429,7 +586,17 @@ Line height 1.5: every line is easy to follow
 <li>If you cannot name the job, <strong>remove the color</strong>.</li>
 <li>Start in gray. Add color last.</li>
 <li>Reason: "nurses on our night shift use it in the dark" is good. "It looks modern" is not.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><span>12</span></div></section><section class="slide "><h2>Contrast can be measured</h2><div class="body"><div class="two">
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>15</b></div></section><section class="slide ex"><div class="time">Example</div><h2>One screen, and the job of every color</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 358" width="1130" height="358" role="img" aria-label="Home screen with five colors and the job of each one">
+<rect x="400" y="2" width="300" height="352" rx="12" fill="#fff" stroke="#33413f" stroke-width="3" stroke-dasharray="none"/><text x="422" y="42" font-size="18" text-anchor="start" fill="#52606d" font-weight="400">Laundry room</text><text x="422" y="98" font-size="48" text-anchor="start" fill="#1f2933" font-weight="700">2 free</text><text x="422" y="128" font-size="18" text-anchor="start" fill="#52606d" font-weight="400">Updated 14:05</text><rect x="416" y="150" width="268" height="88" rx="0" fill="#f1f5f4" stroke="none" stroke-width="0" stroke-dasharray="none"/><text x="430" y="182" font-size="19" text-anchor="start" fill="#1f2933" font-weight="400">Machine 3</text><text x="670" y="182" font-size="19" text-anchor="end" fill="#1d6b43" font-weight="700">Free</text><text x="430" y="220" font-size="19" text-anchor="start" fill="#1f2933" font-weight="400">Machine 1</text><text x="670" y="220" font-size="19" text-anchor="end" fill="#1f2933" font-weight="400">12 min</text><rect x="416" y="280" width="268" height="48" rx="3" fill="#1f7a6d" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="550" y="311" font-size="20" text-anchor="middle" fill="#fff" font-weight="700">Set a reminder</text><path d="M418 84L360 60" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><rect x="318" y="42" width="34" height="34" rx="0" fill="#1f2933" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="304" y="58" font-size="21" text-anchor="end" fill="#1e2a2a" font-weight="700">Text</text><text x="304" y="83" font-size="18" text-anchor="end" fill="#55645f" font-weight="400">Reading. 14.76:1 on white</text><path d="M418 122L360 142" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><rect x="318" y="124" width="34" height="34" rx="0" fill="#52606d" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="304" y="140" font-size="21" text-anchor="end" fill="#1e2a2a" font-weight="700">Muted text</text><text x="304" y="165" font-size="18" text-anchor="end" fill="#55645f" font-weight="400">Labels and time. 6.46:1</text><path d="M418 228L360 236" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><rect x="318" y="218" width="34" height="34" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="304" y="234" font-size="21" text-anchor="end" fill="#1e2a2a" font-weight="700">Surface</text><text x="304" y="259" font-size="18" text-anchor="end" fill="#55645f" font-weight="400">Makes one calm group</text><path d="M674 176L742 120" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><rect x="750" y="102" width="34" height="34" rx="0" fill="#1d6b43" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="798" y="118" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">Success</text><text x="798" y="143" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Status, always with a word</text><path d="M686 304L742 300" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><rect x="750" y="282" width="34" height="34" rx="0" fill="#1f7a6d" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="798" y="298" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">Primary</text><text x="798" y="323" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">The one action. White on it: 5.17:1</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> every color has a line to a job. If a color on your screen has no line, remove it.
+</figcaption>
+</figure>
+<ul>
+<li>Count them: one strong color, one status color, and grays. That is enough for the whole product.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>16</b><span>Source: Nielsen Norman Group, 2021</span></div></section><section class="slide "><h2>Contrast can be measured</h2><div class="body"><div class="two">
 <div class="col">
 <p style="background:#fff;border:1px solid #ccd5d2;padding:14px 18px;color:#1f2933;margin-bottom:12px">
 Updated 1 minute ago: <b>14.76 : 1</b>
@@ -453,7 +620,66 @@ Text colors #1F2933, #52606D, #9AA5B1 on white
 </ul>
 <p>The third line looks elegant on your laptop. In a bright corridor, it disappears.</p>
 </div>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><span>13</span></div></section><section class="slide "><h2>Status must survive without color</h2><div class="body"><div class="two">
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>17</b><span>Source: W3C, 2024</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>Measure your own pairs: a finished contrast table</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>Sample</th>
+<th>Ratio</th>
+<th>Normal text (4.5)</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text on white</td>
+<td><span style="background:#fff;color:#1f2933;padding:2px 12px;border:1px solid #ccd5d2">Updated 14:05</span></td>
+<td>14.76</td>
+<td>Pass</td>
+<td>Keep</td>
+</tr>
+<tr>
+<td>Muted on white</td>
+<td><span style="background:#fff;color:#52606d;padding:2px 12px;border:1px solid #ccd5d2">Updated 14:05</span></td>
+<td>6.46</td>
+<td>Pass</td>
+<td>Keep</td>
+</tr>
+<tr>
+<td>White on primary</td>
+<td><span style="background:#1f7a6d;color:#fff;padding:2px 12px">Set a reminder</span></td>
+<td>5.17</td>
+<td>Pass</td>
+<td>Keep</td>
+</tr>
+<tr>
+<td>Primary on light green</td>
+<td><span style="background:#e3eeeb;color:#1f7a6d;padding:2px 12px">Set a reminder</span></td>
+<td>4.36</td>
+<td><strong>Fail</strong></td>
+<td>Use the dark text color here</td>
+</tr>
+<tr>
+<td>White on orange</td>
+<td><span style="background:#f59e0b;color:#fff;padding:2px 12px">2 days late</span></td>
+<td>2.15</td>
+<td><strong>Fail</strong></td>
+<td>Use dark text on orange: 6.87</td>
+</tr>
+<tr>
+<td>Input border on white</td>
+<td><span style="background:#fff;border:2px solid #7b8784;padding:2px 12px">Room</span></td>
+<td>3.72</td>
+<td>Border needs 3</td>
+<td>Keep</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Test every <strong>pair</strong>, not every color. Primary passes on white and fails on light green.</li>
+<li>4.36 is close, but close is a fail. Do not round it up to 4.5.</li>
+<li>Use any contrast checker, and write the number in <code>DESIGN.md</code>.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>18</b><span>Source: W3C, 2024</span></div></section><section class="slide "><h2>Status must survive without color</h2><div class="body"><div class="two">
 <section id="color-only" class="col">
 <h3>Color only</h3>
 <div class="m3 ui3 lg">
@@ -468,7 +694,7 @@ Text colors #1F2933, #52606D, #9AA5B1 on white
 </div>
 <p>Clear for everyone, and it gives more information.</p>
 </section>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><span>14</span></div></section><section class="slide "><h2>Grid and spacing: choose one unit</h2><div class="body"><div class="two">
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>19</b><span>Source: W3C, 2024</span></div></section><section class="slide "><h2>Grid and spacing: choose one unit</h2><div class="body"><div class="two">
 <div class="col">
 <ul>
 <li>Use steps of one number, such as <strong>8</strong>: 8, 16, 24, 32, 48</li>
@@ -491,7 +717,18 @@ Text colors #1F2933, #52606D, #9AA5B1 on white
 <figcaption>
 <b>How to read it:</b> the words are the same. On the right, the larger gap tells you where floor 2 begins, without a line or a box.
 </figcaption>
-</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><span>15</span></div></section><section class="slide "><h2>Look at your reasons, not only at your screen</h2><div class="body"><table>
+</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>20</b><span>Source: Nielsen Norman Group, 2020</span></div></section><section class="slide ex"><div class="time">Example</div><h2>The same card with its measurements</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 338" width="1130" height="338" role="img" aria-label="A machine card with spaces of 8, 16, and 24 pixels marked">
+<rect x="20" y="2" width="470" height="332" rx="0" fill="#fff" stroke="#33413f" stroke-width="2" stroke-dasharray="none"/><rect x="21" y="3" width="468" height="30" rx="0" fill="#fdf6f2" stroke="none" stroke-width="0" stroke-dasharray="none"/><rect x="21" y="33" width="29" height="300" rx="0" fill="#fdf6f2" stroke="none" stroke-width="0" stroke-dasharray="none"/><rect x="460" y="33" width="29" height="300" rx="0" fill="#fdf6f2" stroke="none" stroke-width="0" stroke-dasharray="none"/><text x="50" y="58" font-size="26" text-anchor="start" fill="#1e2a2a" font-weight="700">Machine 3</text><rect x="50" y="66" width="410" height="12" rx="0" fill="#f3cdbd" stroke="none" stroke-width="0" stroke-dasharray="none"/><text x="50" y="98" font-size="21" text-anchor="start" fill="#55645f" font-weight="400">Floor 1</text><rect x="50" y="108" width="410" height="34" rx="0" fill="#f3cdbd" stroke="none" stroke-width="0" stroke-dasharray="none"/><text x="50" y="172" font-size="34" text-anchor="start" fill="#1f7a6d" font-weight="700">Free now</text><rect x="50" y="182" width="410" height="12" rx="0" fill="#f3cdbd" stroke="none" stroke-width="0" stroke-dasharray="none"/><text x="50" y="214" font-size="21" text-anchor="start" fill="#55645f" font-weight="400">Updated 14:05</text><rect x="50" y="226" width="410" height="34" rx="0" fill="#f3cdbd" stroke="none" stroke-width="0" stroke-dasharray="none"/><rect x="50" y="262" width="410" height="50" rx="3" fill="#1f7a6d" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="255" y="294" font-size="21" text-anchor="middle" fill="#fff" font-weight="700">Set a reminder</text><path d="M462 72L560 72" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="572" y="80" font-size="24" text-anchor="start" fill="#a8431f" font-weight="700">8</text><text x="618" y="79" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">name and floor belong together</text><path d="M462 126L560 126" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="572" y="134" font-size="24" text-anchor="start" fill="#a8431f" font-weight="700">24</text><text x="618" y="133" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">a new group starts</text><path d="M462 188L560 188" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="572" y="196" font-size="24" text-anchor="start" fill="#a8431f" font-weight="700">8</text><text x="618" y="195" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">status and its time belong together</text><path d="M462 244L560 244" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="572" y="252" font-size="24" text-anchor="start" fill="#a8431f" font-weight="700">24</text><text x="618" y="251" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">the action is separate</text><path d="M476 304L560 304" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="572" y="312" font-size="24" text-anchor="start" fill="#a8431f" font-weight="700">16</text><text x="618" y="311" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">the same margin on both sides</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> orange is empty space. The numbers are pixels on a phone, drawn larger here.
+</figcaption>
+</figure>
+<ul>
+<li>Every number is a step of 8. Nobody in the team has to guess.</li>
+<li>Inside the group: 8. Between groups: 24. The ratio makes the groups, not the exact number.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>21</b><span>Source: Nielsen Norman Group, 2020</span></div></section><section class="slide "><h2>Look at your reasons, not only at your screen</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Decision</th>
@@ -522,26 +759,27 @@ Text colors #1F2933, #52606D, #9AA5B1 on white
 </tr>
 </tbody>
 </table>
-<p>If your reason fits <strong>every</strong> app, it is not a reason.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><span>16</span></div></section><section class="slide "><h2>Next week there is no class</h2><div class="body"><p><strong>Week 8 is self-directed</strong> for both sections (public holiday).</p>
+<p>If your reason fits <strong>every</strong> app, it is not a reason.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>22</b></div></section><section class="slide "><h2>Next week there is no class</h2><div class="body"><p><strong>Week 8 is self-directed</strong> for both sections (public holiday).</p>
 <ul>
 <li>Read the Week 8 learning pack: design tokens and responsive design</li>
 <li>Team: complete <code>DESIGN.md</code> sections 1 to 3, and one key screen at 390 px and 1280 px</li>
 <li>Submit by <strong>Sunday 28 February 2027, 23:59</strong></li>
 <li>Then do the midterm review questions</li>
 </ul>
-<p><strong>Midterm examination: Friday 5 March 2027, 09:00 to 12:00.</strong> It covers Weeks 1 to 8.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><span>17</span></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
+<p><strong>Midterm examination: Friday 5 March 2027, 09:00 to 12:00.</strong> It covers Weeks 1 to 8.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>23</b></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
 <li>Hierarchy first: one thing is clearly the most important.</li>
 <li>Group with space before you use boxes.</li>
 <li>Body text needs a line height of about 1.5 and no extra letter spacing.</li>
 <li>Every color has a job, enough contrast, and a text partner.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><span>18</span></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>24</b></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
 <li>Nielsen Norman Group. (2020). Proximity principle in visual design. nngroup.com/articles/gestalt-proximity <span class="mut">Used for: grouping with space.</span></li>
 <li>Lupton, E. (2010). Thinking with type (2nd ed.). ISBN 9781568989693 <span class="mut">Used for: type and hierarchy.</span></li>
 <li>W3C. (2024). Web content accessibility guidelines (WCAG) 2.2. w3.org/TR/WCAG22 <span class="mut">Used for: contrast 1.4.3 and 1.4.11, color 1.4.1, text spacing 1.4.12.</span></li>
 <li>Krug, S. (2014). Don't make me think, revisited (3rd ed.). ISBN 9780321965516 <span class="mut">Used for: scanning a page.</span></li>
 <li>Google. Material Design 3: Components. m3.material.io/components. Components shown: Material Web 2.5.0, Apache License 2.0, github.com/material-components/material-web <span class="mut">Used for: UI components on the slides.</span></li>
+<li>Nielsen Norman Group. (2021). Visual hierarchy in UX: Definition. nngroup.com/articles/visual-hierarchy-ux-definition <span class="mut">Used for: size, contrast, and grouping.</span></li>
 </ol>
-<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked on 23 December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><span>19</span></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
+<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked in December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 7</span><b>25</b></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
   var s = [].slice.call(document.querySelectorAll('.slide')), i = 0;
   var st = document.getElementById('stage');
   function fit() {

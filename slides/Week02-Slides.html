@@ -15,12 +15,16 @@ body{position:fixed;inset:0}
 .slide li>p{margin:0}
 .body{flex:1;min-height:0}
 .foot{position:absolute;left:72px;right:72px;bottom:18px;font-size:15px;color:var(--mut);display:flex;gap:18px}
-.foot span+span{font-weight:700;color:var(--ink)}
+.foot b{color:var(--ink)}
 table{border-collapse:collapse;width:100%;font-size:25px;line-height:1.35;margin:0 0 14px}
 th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
 th{border-bottom:2px solid var(--ink)}
 .small table{font-size:22px}
 .small{font-size:24px}
+.dense{font-size:22px}
+.dense table{font-size:20px}
+.dense th,.dense td{padding:6px 14px 6px 0}
+.dense pre{font-size:18px;padding:12px 16px}
 .sched .two{gap:40px;grid-template-columns:1.06fr 1fr}
 .sched table{font-size:19px;line-height:1.3}
 .sched th,.sched td{padding:7px 10px 7px 0}
@@ -39,7 +43,8 @@ th{border-bottom:2px solid var(--ink)}
 .section p{font-size:27px;color:var(--mut);max-width:900px}
 .activity{background:#fdf6f2}
 .activity .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc2);color:var(--acc2);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
-.activity h2{padding-right:170px}
+.activity h2,.ex h2{padding-right:170px}
+.ex .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc);color:var(--acc);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
 .activity li::marker{color:var(--acc2)}
 .big{font-size:36px;line-height:1.4}
 .mut{color:var(--mut)}
@@ -70,12 +75,13 @@ svg text{font-family:var(--font)}
 .pair>div{flex:none}
 .pair>.txt{flex:1}
 figure{margin:6px 0 0}
-figure+ul{margin-top:18px}
+.slide figure+ul,.slide figure+p{margin-top:16px}
+.wideph{width:330px}
 figure svg{display:block}
 figcaption{font-size:20px;line-height:1.4;margin-top:8px}
 figcaption .src{color:var(--mut)}
-.refs .body{font-size:20px;line-height:1.42}
-.refs li{overflow-wrap:anywhere;margin-bottom:12px}
+.refs .body{font-size:17px;line-height:1.36}
+.refs li{overflow-wrap:anywhere;margin-bottom:7px}
 .fc{display:block;font-size:20px;line-height:1.4;margin-top:12px}
 .cell p{margin:0}
 .demo{display:flex;flex-direction:column;justify-content:center;background:var(--soft);padding:10px 16px;font-size:18px;line-height:1.35}
@@ -181,6 +187,7 @@ figcaption .src{color:var(--mut)}
 .q4>.cell>p{font-size:19px;line-height:1.4;text-align:center}
 .q4 .scr{height:282px;margin-bottom:8px}
 .q4 .scr p{margin:0 0 6px}
+.q4.tall .scr{height:270px}
 .q4 .scr.mid{display:flex;justify-content:center;align-items:center}
 .q4 .scr md-filled-button,.q4 .scr md-outlined-button{margin-top:14px}
 .q4 .n{font-size:38px;font-weight:700;line-height:1.2}
@@ -240,7 +247,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </ul>
 <p><strong>Lab:</strong> write an interview guide and a consent statement, then practice</p>
 </section>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>2</span></div></section><section class="slide "><h2>You are not the user</h2><div class="body"><div class="two">
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>2</b></div></section><section class="slide "><h2>You are not the user</h2><div class="body"><div class="two">
 <section id="what-the-team-believed" class="col">
 <h3>What the team believed</h3>
 <p>"Students want to book a machine in advance."</p>
@@ -252,7 +259,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </div>
 <p>If this team had not asked, they would have built a booking system that nobody opens.</p>
 <p>Research does not slow the project down. It stops you from building the wrong thing.</p>
-<p><span class="cap">Fictional example</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>3</span></div></section><section class="slide "><h2>Start with a research question, not an interview question</h2><div class="body"><table>
+<p><span class="cap">Fictional example</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>3</b><span>Source: Rogers et al., 2023</span></div></section><section class="slide "><h2>Start with a research question, not an interview question</h2><div class="body"><table>
 <thead>
 <tr>
 <th></th>
@@ -278,7 +285,48 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tr>
 </tbody>
 </table>
-<p>Do not ask the participant your research question. They do not know the pattern. They only know their own story.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>4</span></div></section><section class="slide small"><h2>Choose the method that fits the question</h2><div class="body"><table>
+<p>Do not ask the participant your research question. They do not know the pattern. They only know their own story.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>4</b><span>Source: Rogers et al., 2023</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>From a topic to a question you can ask</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Laundry room</th>
+<th>Parcel desk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Topic</td>
+<td>Laundry in the dormitory</td>
+<td>Parcels in the dormitory</td>
+</tr>
+<tr>
+<td>What we do not know</td>
+<td>How students choose the time to go down</td>
+<td>How residents learn that a parcel is here</td>
+</tr>
+<tr>
+<td><strong>Research question</strong></td>
+<td>What do students know before they leave their room, and what do they guess?</td>
+<td>What do residents do between "delivered" and "in my hand"?</td>
+</tr>
+<tr>
+<td>Interview question 1</td>
+<td>"Tell me about the last time you did your laundry. Start from your room."</td>
+<td>"Tell me about the last parcel you received."</td>
+</tr>
+<tr>
+<td>Interview question 2</td>
+<td>"How did you choose that time?"</td>
+<td>"How did you know it had arrived?"</td>
+</tr>
+<tr>
+<td>Interview question 3</td>
+<td>"What did you do when it was full?"</td>
+<td>"What happened at the desk?"</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Check:</strong> can the participant answer it with a <strong>story</strong>? If the answer is one word, change the question.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>5</b><span>Source: Nielsen Norman Group, 2021</span></div></section><section class="slide small"><h2>Choose the method that fits the question</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Method</th>
@@ -314,7 +362,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tr>
 </tbody>
 </table>
-<p><strong>In this course:</strong> interview at least 3 people, and observe if you can. Use a questionnaire only after you know what to ask.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>5</span></div></section><section class="slide "><h2>Where each method sits</h2><div class="body"><figure>
+<p><strong>In this course:</strong> interview at least 3 people, and observe if you can. Use a questionnaire only after you know what to ask.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>6</b><span>Source: Rohrer, 2022</span></div></section><section class="slide "><h2>Where each method sits</h2><div class="body"><figure>
 <svg viewBox="0 0 1130 342" width="1130" height="342" role="img" aria-label="Map of research methods: say or do, why or how many">
 <path d="M565 14L565 316" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><path d="M150 165L980 165" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="565" y="334" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">How many people, how much</text><text x="140" y="171" font-size="18" text-anchor="end" fill="#55645f" font-weight="400">What people say</text><text x="990" y="171" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">What people do</text><text x="580" y="24" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Why, and how to repair it</text><circle cx="210" cy="58" r="9" fill="#1f7a6d"/><text x="230" y="65" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">Interview</text><text x="390" y="65" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Week 2</text><circle cx="240" cy="108" r="9" fill="#1f7a6d"/><text x="260" y="115" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">Card sort</text><text x="420" y="115" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Week 5</text><circle cx="640" cy="52" r="9" fill="#1f7a6d"/><text x="660" y="59" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">Observation</text><text x="820" y="59" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Week 2</text><circle cx="700" cy="106" r="9" fill="#1f7a6d"/><text x="720" y="113" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">Usability test</text><text x="880" y="113" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Week 12</text><circle cx="230" cy="222" r="9" fill="#7b8784"/><text x="250" y="229" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">Questionnaire</text><text x="410" y="229" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">after interviews</text><circle cx="690" cy="222" r="9" fill="#7b8784"/><text x="710" y="229" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">Usage data</text><text x="870" y="229" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">after launch</text>
 </svg>
@@ -324,7 +372,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </figure>
 <ul>
 <li>Good projects use <strong>both sides</strong>: ask people, and also watch them.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>6</span></div></section><section class="slide "><h2>What people say and what people do can differ</h2><div class="body"><div class="two">
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>7</b><span>Source: Rohrer, 2022</span></div></section><section class="slide "><h2>What people say and what people do can differ</h2><div class="body"><div class="two">
 <section id="said" class="col">
 <h3>Said</h3>
 <p>"I always check the notice board first."</p>
@@ -335,7 +383,61 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </section>
 </div>
 <p>Neither one is a lie. People describe what they usually mean to do.</p>
-<p><strong>So:</strong> ask about the last real event, ask them to show you, and look at the place where it happens.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>7</span></div></section><section class="slide section"><h2>Asking good questions</h2><div class="body"><p>The answer you get depends on the question you ask.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>8</span></div></section><section class="slide "><h2>A leading question already contains the answer</h2><div class="body"><table>
+<p><strong>So:</strong> ask about the last real event, ask them to show you, and look at the place where it happens.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>8</b><span>Source: Rogers et al., 2023</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>One evening of observation, written down</h2><div class="body"><div class="two wide">
+<div class="col">
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What we saw</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>18:02</td>
+<td>Has a basket, looks from the stairs, leaves</td>
+<td>O1</td>
+</tr>
+<tr>
+<td>18:10</td>
+<td>Takes the last free machine</td>
+<td>O2</td>
+</tr>
+<tr>
+<td>18:16</td>
+<td>Looks at all 8, sends a message, leaves</td>
+<td>O3</td>
+</tr>
+<tr>
+<td>18:31</td>
+<td>A machine ends. Nobody comes</td>
+<td>O4</td>
+</tr>
+<tr>
+<td>18:47</td>
+<td>Someone moves the clothes to the table</td>
+<td>O5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="col">
+<ul>
+<li><strong>A count:</strong> 2 of the 3 who came to wash left without washing (O1, O2, O3)</li>
+<li><strong>A surprise:</strong> a finished machine stayed full for 16 minutes (O4, O5)</li>
+<li><strong>Not here:</strong> the reason. Ask in an interview</li>
+</ul>
+</div>
+</div>
+<figure>
+<svg viewBox="0 0 1130 158" width="1130" height="158" role="img" aria-label="Plan of the laundry room with stairs, eight machines, and a table">
+<rect x="2" y="4" width="560" height="150" rx="0" fill="#fff" stroke="#33413f" stroke-width="3" stroke-dasharray="none"/><rect x="150" y="14" width="84" height="46" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="192" y="44" font-size="18" text-anchor="middle" fill="#1e2a2a" font-weight="400">M1</text><rect x="248" y="14" width="84" height="46" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="290" y="44" font-size="18" text-anchor="middle" fill="#1e2a2a" font-weight="400">M2</text><rect x="346" y="14" width="84" height="46" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="388" y="44" font-size="18" text-anchor="middle" fill="#1e2a2a" font-weight="400">M3</text><rect x="444" y="14" width="84" height="46" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="486" y="44" font-size="18" text-anchor="middle" fill="#1e2a2a" font-weight="400">M4</text><rect x="150" y="98" width="84" height="46" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="192" y="128" font-size="18" text-anchor="middle" fill="#1e2a2a" font-weight="400">M5</text><rect x="248" y="98" width="84" height="46" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="290" y="128" font-size="18" text-anchor="middle" fill="#1e2a2a" font-weight="400">M6</text><rect x="346" y="98" width="84" height="46" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="388" y="128" font-size="18" text-anchor="middle" fill="#1e2a2a" font-weight="400">M7</text><rect x="444" y="98" width="84" height="46" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="486" y="128" font-size="18" text-anchor="middle" fill="#1e2a2a" font-weight="400">M8</text><rect x="4" y="46" width="84" height="66" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="2" stroke-dasharray="none"/><text x="46" y="86" font-size="18" text-anchor="middle" fill="#1e2a2a" font-weight="400">Stairs</text><circle cx="108" cy="80" r="9" fill="#a8431f"/><path d="M108 80L146 36" stroke="#a8431f" stroke-width="2" fill="none" stroke-dasharray="5 5"/><path d="M108 80L146 120" stroke="#a8431f" stroke-width="2" fill="none" stroke-dasharray="5 5"/><rect x="470" y="66" width="82" height="26" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="2" stroke-dasharray="none"/><text x="511" y="85" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Table</text><text x="600" y="34" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">Red dot: O1 stopped here. From the stairs, only the</text><text x="600" y="60" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">first machines can be seen. That may explain why O1</text><text x="600" y="86" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">turned back, and why O3 walked in to read all 8.</text><text x="600" y="128" font-size="19" text-anchor="start" fill="#1f7a6d" font-weight="700">A small map like this takes two minutes to draw.</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> note where people stand, not only what they do.
+</figcaption>
+</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>9</b><span>Source: Nielsen Norman Group, 2024</span></div></section><section class="slide section"><h2>Asking good questions</h2><div class="body"><p>The answer you get depends on the question you ask.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>10</b></div></section><section class="slide "><h2>A leading question already contains the answer</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Weak question</th>
@@ -365,7 +467,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <td>"What part of laundry takes the most effort? Why?"</td>
 </tr>
 </tbody>
-</table></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>9</span></div></section><section class="slide "><h2>Ask about the past, not the future</h2><div class="body"><div class="big">
+</table></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>11</b><span>Source: Portigal, 2013</span></div></section><section class="slide "><h2>Ask about the past, not the future</h2><div class="body"><div class="big">
 <p>"Would you use it?" collects <strong>politeness</strong>.</p>
 <p>"What did you do last time?" collects <strong>evidence</strong>.</p>
 </div>
@@ -377,18 +479,69 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <figcaption>
 <b>How to read it:</b> stay on the left of today. A past event has a place, a time, and a result. A future event has only good intentions. <span class="src">See Portigal, 2013.</span>
 </figcaption>
-</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>10</span></div></section><section class="slide "><h2>Three follow-up questions that always help</h2><div class="body"><ol type="1">
+</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>12</b><span>Source: Portigal, 2013</span></div></section><section class="slide "><h2>Three follow-up questions that always help</h2><div class="body"><ol type="1">
 <li><strong>"Can you tell me more about that?"</strong> when the answer is short</li>
 <li><strong>"What happened next?"</strong> when the story jumps</li>
 <li><strong>"Why was that important to you?"</strong> when you hear a feeling</li>
 </ol>
-<p>Then the hardest skill: <strong>stay silent for five seconds.</strong> Most people continue, and what comes next is often the best part.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>11</span></div></section><section class="slide activity"><div class="time">15 minutes</div><h2>Role play: good and bad interviews</h2><div class="body"><p>Work in groups of three: <strong>interviewer, participant, observer</strong>. Topic: "the last time you ate on campus".</p>
+<p>Then the hardest skill: <strong>stay silent for five seconds.</strong> Most people continue, and what comes next is often the best part.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>13</b><span>Source: Portigal, 2013</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>Two minutes of a conversation, line by line</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Who</th>
+<th>Words</th>
+<th>What the interviewer did</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interviewer</td>
+<td>"Tell me about the last time you did laundry."</td>
+<td>Open question about a past event</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>"It was OK. A bit annoying."</td>
+<td></td>
+</tr>
+<tr>
+<td>Interviewer</td>
+<td>"Annoying. Can you tell me more?"</td>
+<td>Repeated <strong>their</strong> word, then waited</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>"I went down three times. All full."</td>
+<td></td>
+</tr>
+<tr>
+<td>Interviewer</td>
+<td><em>(silence, five seconds)</em></td>
+<td>Did not fill the gap</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>"So now I ask my friend on floor 1 first."</td>
+<td><strong>The best sentence of the interview</strong></td>
+</tr>
+<tr>
+<td>Interviewer</td>
+<td>"What happened the last time you asked?"</td>
+<td>Stayed with one real event</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>"He was asleep. I went down anyway."</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notice:</strong> the interviewer never said "app". A friend is already doing the job of the product. <span class="mut">Fictional example.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>14</b><span>Source: Portigal, 2013; Nielsen Norman Group, 2023</span></div></section><section class="slide activity"><div class="time">15 minutes</div><h2>Role play: good and bad interviews</h2><div class="body"><p>Work in groups of three: <strong>interviewer, participant, observer</strong>. Topic: "the last time you ate on campus".</p>
 <ul>
 <li><strong>Round 1 (3 min):</strong> the interviewer asks only leading and yes-or-no questions.</li>
 <li><strong>Round 2 (4 min):</strong> change roles. Ask about the past, use follow-ups, and stay silent.</li>
 <li><strong>Observer:</strong> count how many seconds the participant talks in each round.</li>
 <li><strong>Discuss (5 min):</strong> what did you learn in round 2 that you did not learn in round 1?</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>12</span></div></section><section class="slide small"><h2>A 30-minute interview has a shape</h2><div class="body"><table>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>15</b></div></section><section class="slide small"><h2>A 30-minute interview has a shape</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Part</th>
@@ -424,7 +577,18 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tr>
 </tbody>
 </table>
-<p>One person asks. One person writes. <strong>Do not show your idea</strong>, or they will talk about your idea instead of their life.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>13</span></div></section><section class="slide "><h2>Write what you heard, not what you think</h2><div class="body"><table>
+<p>One person asks. One person writes. <strong>Do not show your idea</strong>, or they will talk about your idea instead of their life.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>16</b><span>Source: Portigal, 2013</span></div></section><section class="slide ex"><div class="time">Example</div><h2>Who is talking? A quick test of your interview</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 232" width="1130" height="232" role="img" aria-label="Two interviews of 180 seconds. In A the interviewer talks most of the time, in B the participant does">
+<text x="0" y="30" font-size="22" text-anchor="start" fill="#1e2a2a" font-weight="700">Interview A</text><text x="1128" y="30" font-size="20" text-anchor="end" fill="#a8431f" font-weight="700">Participant: 25 of 180 seconds</text><rect x="0" y="40" width="313.3" height="52" rx="0" fill="#fff" stroke="#7b8784" stroke-width="2" stroke-dasharray="none"/><text x="156.7" y="73" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">Interviewer</text><rect x="313.3" y="40" width="50.1" height="52" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><rect x="363.5" y="40" width="376.0" height="52" rx="0" fill="#fff" stroke="#7b8784" stroke-width="2" stroke-dasharray="none"/><text x="551.5" y="73" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">Interviewer</text><rect x="739.5" y="40" width="31.3" height="52" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><rect x="770.8" y="40" width="282.0" height="52" rx="0" fill="#fff" stroke="#7b8784" stroke-width="2" stroke-dasharray="none"/><text x="911.8" y="73" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">Interviewer</text><rect x="1052.8" y="40" width="75.2" height="52" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="0" y="140" font-size="22" text-anchor="start" fill="#1e2a2a" font-weight="700">Interview B</text><text x="1128" y="140" font-size="20" text-anchor="end" fill="#1f7a6d" font-weight="700">Participant: 156 of 180 seconds</text><rect x="0" y="150" width="62.7" height="52" rx="0" fill="#fff" stroke="#7b8784" stroke-width="2" stroke-dasharray="none"/><rect x="62.7" y="150" width="313.3" height="52" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="219.3" y="183" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">Participant</text><rect x="376.0" y="150" width="37.6" height="52" rx="0" fill="#fff" stroke="#7b8784" stroke-width="2" stroke-dasharray="none"/><rect x="413.6" y="150" width="388.5" height="52" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="607.9" y="183" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">Participant</text><rect x="802.1" y="150" width="50.1" height="52" rx="0" fill="#fff" stroke="#7b8784" stroke-width="2" stroke-dasharray="none"/><rect x="852.3" y="150" width="275.7" height="52" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="990.1" y="183" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">Participant</text><text x="0" y="226" font-size="17" text-anchor="start" fill="#55645f" font-weight="400">0 s</text><text x="1128" y="226" font-size="17" text-anchor="end" fill="#55645f" font-weight="400">180 s</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> green is the participant. Interview A has three long questions and three short answers. (Fictional example.)
+</figcaption>
+</figure>
+<ul>
+<li>Time your practice interview. If you talk more than about a third of the time, you are probably <strong>explaining</strong>, not listening.</li>
+<li>The long participant bars are where the stories are.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>17</b><span>Source: Portigal, 2013</span></div></section><section class="slide "><h2>Write what you heard, not what you think</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Note</th>
@@ -460,7 +624,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tr>
 </tbody>
 </table>
-<p>Complete your notes <strong>within one hour</strong>. After one day, you remember your opinion better than their words.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>14</span></div></section><section class="slide section"><h2>Data ethics and privacy</h2><div class="body"><p>People give you their time and their stories. You are responsible for both.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>15</span></div></section><section class="slide "><h2>Before anyone answers, they must know six things</h2><div class="body"><div class="two">
+<p>Complete your notes <strong>within one hour</strong>. After one day, you remember your opinion better than their words.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>18</b><span>Source: Rogers et al., 2023</span></div></section><section class="slide section"><h2>Data ethics and privacy</h2><div class="body"><p>People give you their time and their stories. You are responsible for both.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>19</b></div></section><section class="slide "><h2>Before anyone answers, they must know six things</h2><div class="body"><div class="two">
 <div class="col">
 <ol type="1">
 <li><strong>Who</strong> you are, and which course this is for</li>
@@ -484,7 +648,13 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <figcaption>
 <b>How to read it:</b> only the upper path reaches GitHub. The recording takes the lower path and ends there.
 </figcaption>
-</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>16</span></div></section><section class="slide "><h2>PDPA in one page for this project</h2><div class="body"><p>The Personal Data Protection Act B.E. 2562 protects data that can identify a living person.</p>
+</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>20</b><span>Source: Nielsen Norman Group, 2022; PDPA, 2019</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>A consent statement you can read aloud</h2><div class="body"><p>"Hello, my name is Ploy. I study software engineering at MFU. <strong>(1)</strong> This is for a class project about laundry in the dormitory. We want to understand what happens before you go down. <strong>(2)</strong></p>
+<p>I will write notes. I would also like to record your voice. That is a separate question, and you can say no. <strong>(3)</strong></p>
+<p>Your notes will have a code, not your name. My team, classmates, and the instructor may read them. We may use an AI tool to group notes that have no names. We delete the recording when the notes are finished, by 24 January. <strong>(4)</strong></p>
+<p>You do not have to take part. <strong>(5)</strong> You can skip any question, or stop at any time, and you do not need a reason. <strong>(6)</strong></p>
+<p>Is it OK to start? ... And is it OK to record?"</p>
+<p><strong>Then wait for the answer.</strong> Write it in your notes: "P1. Notes: yes. Recording: no. 14 Jan, 17:30."</p>
+<p><span class="cap">The numbers match the six things on the last slide. Change the names, dates, and topic. Do not remove a number.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>21</b><span>Source: Nielsen Norman Group, 2022; PDPA, 2019</span></div></section><section class="slide "><h2>PDPA in one page for this project</h2><div class="body"><p>The Personal Data Protection Act B.E. 2562 protects data that can identify a living person.</p>
 <table>
 <thead>
 <tr>
@@ -510,7 +680,43 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <ul>
 <li>Keep recordings <strong>outside GitHub</strong>, and delete them after you finish the notes.</li>
 <li>Never paste an interview that contains personal data into an AI tool. Remove it first.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>17</span></div></section><section class="slide activity"><div class="time">8 minutes</div><h2>What is wrong here?</h2><div class="body"><p>A team interviews a friend in a cafeteria.</p>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>22</b><span>Source: PDPA, 2019</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>The same note, before and after you clean it</h2><div class="body"><div class="two">
+<section id="before-do-not-upload" class="col">
+<h3>Before: do not upload</h3>
+<p>"Nok (Room 412, phone 08x) told me on Monday that she went down three times. Her roommate Fah was sick, so she had two baskets. She studies nursing, year 2, and works at the coffee shop near gate 1."</p>
+</section>
+<section id="after-safe-for-the-repository" class="col">
+<h3>After: safe for the repository</h3>
+<p>"P1 (year 2, floor 4) went down three times on one evening. All machines were full. She had two baskets that day."</p>
+</section>
+</div>
+<table>
+<thead>
+<tr>
+<th>Removed</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name, room, phone</td>
+<td>They identify her directly</td>
+</tr>
+<tr>
+<td>Roommate's name and sickness</td>
+<td>Health data about a person who never agreed</td>
+</tr>
+<tr>
+<td>Nursing, and the coffee shop near gate 1</td>
+<td>Together, two small facts can identify one person</td>
+</tr>
+<tr>
+<td><strong>Kept:</strong> year, floor, two baskets</td>
+<td>They help to answer the research question</td>
+</tr>
+</tbody>
+</table>
+<p><span class="cap">Fictional example</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>23</b><span>Source: PDPA, 2019</span></div></section><section class="slide activity"><div class="time">8 minutes</div><h2>What is wrong here?</h2><div class="body"><p>A team interviews a friend in a cafeteria.</p>
 <ul>
 <li>They start recording, and then say, "By the way, we are recording."</li>
 <li>The friend mentions that a roommate takes medicine that makes the clothes smell.</li>
@@ -518,7 +724,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <li>They upload the voice file to the team repository "so everyone can listen".</li>
 <li>They paste the whole text into a chatbot to get a summary.</li>
 </ul>
-<p>Find at least <strong>five</strong> problems. For each one, say what they should have done.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>18</span></div></section><section class="slide "><h2>AI in research: a helper, never a participant</h2><div class="body"><table>
+<p>Find at least <strong>five</strong> problems. For each one, say what they should have done.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>24</b></div></section><section class="slide "><h2>AI in research: a helper, never a participant</h2><div class="body"><table>
 <thead>
 <tr>
 <th>You may</th>
@@ -540,24 +746,28 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tr>
 </tbody>
 </table>
-<p>An AI answer sounds like a user because it has read many texts. It has never carried a laundry basket down four floors.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>19</span></div></section><section class="slide "><h2>Your work before Week 3</h2><div class="body"><ol type="1">
+<p>An AI answer sounds like a user because it has read many texts. It has never carried a laundry basket down four floors.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>25</b></div></section><section class="slide "><h2>Your work before Week 3</h2><div class="body"><ol type="1">
 <li>Interview <strong>at least 3 people</strong> outside your team.</li>
 <li>Write notes with codes P1, P2, P3 within one hour.</li>
 <li>Every member joins at least one interview, as interviewer or note taker.</li>
 <li>Bring all notes to class. Without notes, you cannot do the Week 3 lab.</li>
 </ol>
-<p><strong>Plan it today:</strong> who, when, where, and who asks.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>20</span></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
+<p><strong>Plan it today:</strong> who, when, where, and who asks.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>26</b></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
 <li>Research questions are for the team. Interview questions are for the participant.</li>
 <li>Ask about the last real event. Do not ask "Would you use it?"</li>
 <li>Separate what people said and did from what you think.</li>
 <li>Consent comes first. Collect less, use codes, delete recordings.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>21</span></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>27</b></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
 <li>Rohrer, C. (2022). When to use which user-experience research methods. Nielsen Norman Group. nngroup.com/articles/which-ux-research-methods <span class="mut">Used for: choosing a method.</span></li>
 <li>Portigal, S. (2013). Interviewing users: How to uncover compelling insights. ISBN 9781933820118 <span class="mut">Used for: interview questions and follow-ups.</span></li>
 <li>Rogers, Y., Sharp, H., &amp; Preece, J. (2023). Interaction design: Beyond human-computer interaction (6th ed.). ISBN 9781119901099 <span class="mut">Used for: data gathering.</span></li>
 <li>Thailand. Personal Data Protection Act B.E. 2562 (2019). <span class="mut">Used for: personal data and consent.</span></li>
+<li>Nielsen Norman Group. (2021). Writing an effective guide for a UX interview. nngroup.com/articles/interview-guide <span class="mut">Used for: from research question to interview question.</span></li>
+<li>Nielsen Norman Group. (2023). User interviews 101. nngroup.com/articles/user-interviews <span class="mut">Used for: follow-up questions.</span></li>
+<li>Nielsen Norman Group. (2024). Field studies. nngroup.com/articles/field-studies <span class="mut">Used for: observation.</span></li>
+<li>Nielsen Norman Group. (2022). Obtaining consent for user research. nngroup.com/articles/informed-consent <span class="mut">Used for: consent statement.</span></li>
 </ol>
-<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked on 23 December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>22</span></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
+<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked in December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><b>28</b></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
   var s = [].slice.call(document.querySelectorAll('.slide')), i = 0;
   var st = document.getElementById('stage');
   function fit() {

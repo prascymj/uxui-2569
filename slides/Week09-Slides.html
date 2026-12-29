@@ -15,12 +15,16 @@ body{position:fixed;inset:0}
 .slide li>p{margin:0}
 .body{flex:1;min-height:0}
 .foot{position:absolute;left:72px;right:72px;bottom:18px;font-size:15px;color:var(--mut);display:flex;gap:18px}
-.foot span+span{font-weight:700;color:var(--ink)}
+.foot b{color:var(--ink)}
 table{border-collapse:collapse;width:100%;font-size:25px;line-height:1.35;margin:0 0 14px}
 th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
 th{border-bottom:2px solid var(--ink)}
 .small table{font-size:22px}
 .small{font-size:24px}
+.dense{font-size:22px}
+.dense table{font-size:20px}
+.dense th,.dense td{padding:6px 14px 6px 0}
+.dense pre{font-size:18px;padding:12px 16px}
 .sched .two{gap:40px;grid-template-columns:1.06fr 1fr}
 .sched table{font-size:19px;line-height:1.3}
 .sched th,.sched td{padding:7px 10px 7px 0}
@@ -39,7 +43,8 @@ th{border-bottom:2px solid var(--ink)}
 .section p{font-size:27px;color:var(--mut);max-width:900px}
 .activity{background:#fdf6f2}
 .activity .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc2);color:var(--acc2);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
-.activity h2{padding-right:170px}
+.activity h2,.ex h2{padding-right:170px}
+.ex .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc);color:var(--acc);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
 .activity li::marker{color:var(--acc2)}
 .big{font-size:36px;line-height:1.4}
 .mut{color:var(--mut)}
@@ -70,12 +75,13 @@ svg text{font-family:var(--font)}
 .pair>div{flex:none}
 .pair>.txt{flex:1}
 figure{margin:6px 0 0}
-figure+ul{margin-top:18px}
+.slide figure+ul,.slide figure+p{margin-top:16px}
+.wideph{width:330px}
 figure svg{display:block}
 figcaption{font-size:20px;line-height:1.4;margin-top:8px}
 figcaption .src{color:var(--mut)}
-.refs .body{font-size:20px;line-height:1.42}
-.refs li{overflow-wrap:anywhere;margin-bottom:12px}
+.refs .body{font-size:17px;line-height:1.36}
+.refs li{overflow-wrap:anywhere;margin-bottom:7px}
 .fc{display:block;font-size:20px;line-height:1.4;margin-top:12px}
 .cell p{margin:0}
 .demo{display:flex;flex-direction:column;justify-content:center;background:var(--soft);padding:10px 16px;font-size:18px;line-height:1.35}
@@ -181,6 +187,7 @@ figcaption .src{color:var(--mut)}
 .q4>.cell>p{font-size:19px;line-height:1.4;text-align:center}
 .q4 .scr{height:282px;margin-bottom:8px}
 .q4 .scr p{margin:0 0 6px}
+.q4.tall .scr{height:270px}
 .q4 .scr.mid{display:flex;justify-content:center;align-items:center}
 .q4 .scr md-filled-button,.q4 .scr md-outlined-button{margin-top:14px}
 .q4 .n{font-size:38px;font-weight:700;line-height:1.2}
@@ -240,7 +247,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </ul>
 <p><strong>Lab:</strong> build alternatives, review, choose one</p>
 </section>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><span>2</span></div></section><section class="slide "><h2>A prototype is a question you can touch</h2><div class="body"><table>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>2</b></div></section><section class="slide "><h2>A prototype is a question you can touch</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Question</th>
@@ -267,7 +274,19 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tbody>
 </table>
 <p>Before you build, write: <strong>"With this prototype we want to learn ..."</strong></p>
-<p>If you cannot finish the sentence, do not build it yet.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><span>3</span></div></section><section class="slide "><h2>Fidelity has more than one part</h2><div class="body"><table>
+<p>If you cannot finish the sentence, do not build it yet.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>3</b><span>Source: Rogers et al., 2023</span></div></section><section class="slide ex"><div class="time">Example</div><h2>Test the reminder before you write any code</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 242" width="1130" height="242" role="img" aria-label="A tester gets a message in her room while a teammate downstairs watches the machine and sends the message by hand">
+<rect x="1" y="2" width="460" height="236" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><rect x="668" y="2" width="460" height="236" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="20" y="34" font-size="21" text-anchor="start" fill="#1f7a6d" font-weight="700">What the tester sees, in her room</text><text x="688" y="34" font-size="21" text-anchor="start" fill="#a8431f" font-weight="700">What really happens, downstairs</text><rect x="150" y="50" width="160" height="176" rx="12" fill="#fff" stroke="#33413f" stroke-width="3" stroke-dasharray="none"/><text x="230" y="84" font-size="24" text-anchor="middle" fill="#1e2a2a" font-weight="700">14:17</text><rect x="162" y="100" width="136" height="62" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="230" y="124" font-size="18" text-anchor="middle" fill="#1e2a2a" font-weight="400">Machine 1</text><text x="230" y="148" font-size="18" text-anchor="middle" fill="#1e2a2a" font-weight="400">is free now</text><text x="230" y="196" font-size="16" text-anchor="middle" fill="#55645f" font-weight="400">from: Laundry</text><rect x="700" y="74" width="84" height="96" rx="0" fill="#fff" stroke="#1f7a6d" stroke-width="3" stroke-dasharray="none"/><circle cx="742" cy="126" r="26" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="3"/><text x="742" y="200" font-size="18" text-anchor="middle" fill="#1e2a2a" font-weight="400">Machine 1</text><path d="M850 170v-40q0-24 24-24q24 0 24 24v40" fill="none" stroke="#a8431f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="874" cy="84" r="16" fill="#fdf6f2" stroke="#a8431f" stroke-width="3"/><text x="874" y="200" font-size="18" text-anchor="middle" fill="#1e2a2a" font-weight="400">Teammate</text><path d="M840 130L804.0 130.0" stroke="#a8431f" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="794,130 807.0,123.0 807.0,137.0" fill="#a8431f"/><text x="970" y="104" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">1. looks</text><text x="970" y="134" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">2. types</text><text x="970" y="164" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">3. sends</text><path d="M662 130L478.0 130.0" stroke="#a8431f" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="468,130 481.0,123.0 481.0,137.0" fill="#a8431f"/><text x="565" y="116" font-size="18" text-anchor="middle" fill="#a8431f" font-weight="400">one message</text><text x="565" y="160" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">by hand</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> the left side is the experience you test. The right side is a person doing the work of the future system.
+</figcaption>
+</figure>
+<ul>
+<li>The tester sees a message at 14:17. Nobody built a server. A teammate looked at the machine and typed it.</li>
+<li>This is called a <strong>Wizard of Oz</strong> test. It answers "Is this useful?" long before "Can we build it?"</li>
+<li>After the test, <strong>tell the tester</strong> that a person sent the message.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>4</b><span>Source: Kelley, 1984; Nielsen Norman Group, 2024</span></div></section><section class="slide "><h2>Fidelity has more than one part</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Part</th>
@@ -299,7 +318,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tbody>
 </table>
 <p>A prototype can be <strong>high in content and low in look</strong>. That is often the best choice for a first test.</p>
-<p><strong>Danger:</strong> when a prototype looks finished, people comment on colors and stop telling you about bigger problems.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><span>4</span></div></section><section class="slide small"><h2>The same screen at four levels</h2><div class="body"><div class="q4 m3 ui3">
+<p><strong>Danger:</strong> when a prototype looks finished, people comment on colors and stop telling you about bigger problems.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>5</b><span>Source: McCurdy et al., 2006</span></div></section><section class="slide small"><h2>The same screen at four levels</h2><div class="body"><div class="q4 m3 ui3">
 <div class="cell">
 <h5>
 Paper
@@ -377,7 +396,7 @@ Does it work with real data?
 </p>
 </div>
 </div>
-<p><span class="fc"><strong>How to read it:</strong> each step to the right costs more and answers a different question. Stop at the first one that answers yours. You can also go back. See McCurdy et al., 2006. Times are rough guides for this course.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><span>5</span></div></section><section class="slide section"><h2>Tools</h2><div class="body"><p>Choose the tool that answers your question fastest.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><span>6</span></div></section><section class="slide "><h2>Two ways to build in this course</h2><div class="body"><table>
+<p><span class="fc"><strong>How to read it:</strong> each step to the right costs more and answers a different question. Stop at the first one that answers yours. You can also go back. See McCurdy et al., 2006. Times are rough guides for this course.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>6</b><span>Source: McCurdy et al., 2006</span></div></section><section class="slide section"><h2>Tools</h2><div class="body"><p>Choose the tool that answers your question fastest.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>7</b></div></section><section class="slide "><h2>Two ways to build in this course</h2><div class="body"><table>
 <thead>
 <tr>
 <th></th>
@@ -408,7 +427,7 @@ Does it work with real data?
 </tr>
 </tbody>
 </table>
-<p>You may use one or both. <strong>The grade is the same.</strong> Both must follow your <code>DESIGN.md</code>.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><span>7</span></div></section><section class="slide small"><h2>Figma: four things to learn first</h2><div class="body"><ol type="1">
+<p>You may use one or both. <strong>The grade is the same.</strong> Both must follow your <code>DESIGN.md</code>.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>8</b></div></section><section class="slide small"><h2>Figma: four things to learn first</h2><div class="body"><ol type="1">
 <li><strong>Frames and auto layout:</strong> the layout adapts when the text gets longer</li>
 <li><strong>Styles and variables:</strong> your tokens, with the same names as in <code>DESIGN.md</code></li>
 <li><strong>Components:</strong> change once, update everywhere</li>
@@ -423,7 +442,18 @@ Does it work with real data?
 <b class="good">Auto layout: the button grows</b><md-filled-button>Notify</md-filled-button><md-filled-button>Notify me when my parcel arrives</md-filled-button>
 </div>
 </div>
-<p><span class="fc"><strong>How to read it:</strong> the short label works in both. Only the long label shows the difference. See the Figma guide to auto layout.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><span>8</span></div></section><section class="slide "><h2>Give AI your material, not only your wish</h2><div class="body"><pre class="text"><code>You are helping our team explore options. Read DESIGN.md (tokens and constraints) first.
+<p><span class="fc"><strong>How to read it:</strong> the short label works in both. Only the long label shows the difference. See the Figma guide to auto layout.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>9</b><span>Source: Figma</span></div></section><section class="slide ex"><div class="time">Example</div><h2>Link the frames: one task, with a way back</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 276" width="1130" height="276" role="img" aria-label="Three linked frames: home, choose, confirm, each with a way back to home">
+<rect x="60" y="4" width="176" height="196" rx="12" fill="#fff" stroke="#33413f" stroke-width="3" stroke-dasharray="none"/><text x="148" y="34" font-size="18" text-anchor="middle" fill="#1e2a2a" font-weight="700">1. Home</text><text x="148" y="70" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">2 free of 8</text><text x="148" y="93" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Machine 1: 12 min</text><rect x="74" y="150" width="148" height="34" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="148" y="173" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="700">Set a reminder</text><circle cx="222" cy="150" r="9" fill="#1f7a6d"/><path d="M240 150L444.3 102.3" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="454,100 442.9,109.8 439.7,96.1" fill="#1f7a6d"/><text x="346" y="108" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">tap</text><rect x="460" y="4" width="176" height="196" rx="12" fill="#fff" stroke="#33413f" stroke-width="3" stroke-dasharray="none"/><text x="548" y="34" font-size="18" text-anchor="middle" fill="#1e2a2a" font-weight="700">2. Choose</text><text x="548" y="70" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Which machine?</text><text x="548" y="93" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Machine 1, 12 min</text><rect x="474" y="150" width="148" height="34" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="548" y="173" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="700">Tell me</text><circle cx="622" cy="150" r="9" fill="#1f7a6d"/><path d="M640 150L844.3 102.3" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="854,100 842.9,109.8 839.7,96.1" fill="#1f7a6d"/><text x="746" y="108" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">tap</text><rect x="860" y="4" width="176" height="196" rx="12" fill="#fff" stroke="#33413f" stroke-width="3" stroke-dasharray="none"/><text x="948" y="34" font-size="18" text-anchor="middle" fill="#1e2a2a" font-weight="700">3. Confirm</text><text x="948" y="70" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">We tell you</text><text x="948" y="93" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">at 14:17</text><rect x="874" y="150" width="148" height="34" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="948" y="173" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="700">Back to home</text><circle cx="1022" cy="150" r="9" fill="#1f7a6d"/><path d="M548 202Q548 236 350 236Q176 236 172 212" fill="none" stroke="#a8431f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polygon points="172,202 165,215 179,215" fill="#a8431f"/><text x="350" y="226" font-size="18" text-anchor="middle" fill="#a8431f" font-weight="700">Back</text><path d="M948 202Q948 270 540 270Q112 270 110 212" fill="none" stroke="#a8431f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polygon points="110,202 103,215 117,215" fill="#a8431f"/><text x="720" y="254" font-size="18" text-anchor="middle" fill="#a8431f" font-weight="700">Done, or cancel</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> green arrows go forward, orange arrows go back. The green dot is the place that the tester presses.
+</figcaption>
+</figure>
+<ul>
+<li>Every screen needs a way <strong>back</strong>. This is the most common missing link in student prototypes.</li>
+<li>Only link what the task needs. A dead button is fine if it says "Not in this prototype".</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>10</b><span>Source: Figma</span></div></section><section class="slide "><h2>Give AI your material, not only your wish</h2><div class="body"><pre class="text"><code>You are helping our team explore options. Read DESIGN.md (tokens and constraints) first.
 
 User and situation: May, in her room, full basket, phone, 5 seconds.
 The screen must answer: Is a trip worth making now?
@@ -432,7 +462,48 @@ States: normal, nothing free, old data, no connection. Use only the text we give
 
 Make ONE screen for direction B: &quot;time first&quot;. Use only our tokens.
 Do not add features, slogans, or numbers. List every decision you made that we did not give you.</code></pre>
-<p>The last line is the most useful one. It shows you <strong>where you still need to decide</strong>.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><span>9</span></div></section><section class="slide "><h2>Three directions must differ in an idea, not in a color</h2><div class="body"><div class="three">
+<p>The last line is the most useful one. It shows you <strong>where you still need to decide</strong>.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>11</b></div></section><section class="slide ex small"><div class="time">Example</div><h2>What came back, and what the team did with it</h2><div class="body"><table>
+<thead>
+<tr>
+<th>What the AI tool decided by itself</th>
+<th>Team decision</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Put 14:17 at the top, very large</td>
+<td><strong>Accept</strong></td>
+<td>This is direction B, as we asked</td>
+</tr>
+<tr>
+<td>Added "Hurry! Machines fill up fast"</td>
+<td><strong>Reject</strong></td>
+<td>Invented pressure</td>
+</tr>
+<tr>
+<td>Used <code>#6D3BD1</code> for the button</td>
+<td><strong>Reject</strong></td>
+<td>Not one of our tokens</td>
+</tr>
+<tr>
+<td>Wrote "Slot available"</td>
+<td><strong>Change</strong> to "Machine 1 will be free"</td>
+<td>Our users say "free" (P1, P3)</td>
+</tr>
+<tr>
+<td>Showed "Usually quiet on Tuesday"</td>
+<td><strong>Reject</strong></td>
+<td>We have no data for this</td>
+</tr>
+<tr>
+<td>Made the "old data" state gray with the time in bold</td>
+<td><strong>Accept</strong></td>
+<td>We had not thought of it. It fits P3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>6 decisions, 2 accepted, 1 changed, 3 rejected.</strong> Put the important ones in the decision log. This table is also evidence for your AI-use statement. <span class="mut">Fictional example.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>12</b></div></section><section class="slide "><h2>Three directions must differ in an idea, not in a color</h2><div class="body"><div class="three">
 <div class="phone m3 dir">
 <div class="m-num">
 2 free
@@ -460,7 +531,51 @@ Machine 1 will be free
 <p><strong>A. Number first</strong></p>
 <p><strong>B. Time first</strong></p>
 <p><strong>C. Place first</strong></p>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><span>10</span></div></section><section class="slide section"><h2>Design reviews</h2><div class="body"><p>A review makes the design better. It does not decide who is right.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><span>11</span></div></section><section class="slide "><h2>A useful comment has four parts</h2><div class="body"><table>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>13</b></div></section><section class="slide ex small"><div class="time">Example</div><h2>Put the evidence beside the directions</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Question from the evidence</th>
+<th>A. Number first</th>
+<th>B. Time first</th>
+<th>C. Place first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Is it full?" (P1, P2, P3)</td>
+<td><strong>Answers at once</strong></td>
+<td>Only if you think about it</td>
+<td>Must count the rows</td>
+</tr>
+<tr>
+<td>"When can I go?" (P1)</td>
+<td>Small text</td>
+<td><strong>Answers at once</strong></td>
+<td>Must compare the minutes</td>
+</tr>
+<tr>
+<td>"Can I trust it?" (P3)</td>
+<td>Time under the number</td>
+<td>Not clear</td>
+<td>Not clear</td>
+</tr>
+<tr>
+<td>Nothing is free</td>
+<td>Shows 0, then the time</td>
+<td><strong>Works well</strong></td>
+<td>A long list of busy machines</td>
+</tr>
+<tr>
+<td>One floor has a problem</td>
+<td>Hidden</td>
+<td>Hidden</td>
+<td><strong>Visible</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result:</strong> A, and take the next free time from B. C answers a question that nobody asked in our interviews.</p>
+<p>Notice that no direction wins every row. <strong>That is normal.</strong> The team must say which row matters most for May.</p>
+<p><span class="cap">Fictional example</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>14</b><span>Source: Rogers et al., 2023</span></div></section><section class="slide section"><h2>Design reviews</h2><div class="body"><p>A review makes the design better. It does not decide who is right.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>15</b></div></section><section class="slide "><h2>A useful comment has four parts</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Part</th>
@@ -493,7 +608,18 @@ Machine 1 will be free
 <div class="col">
 <p><span class="bad">Also not useful:</span> "Looks good!"</p>
 </div>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><span>12</span></div></section><section class="slide "><h2>How to run a 15-minute review</h2><div class="body"><table>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>16</b><span>Source: Connor and Irizarry, 2015</span></div></section><section class="slide ex"><div class="time">Example</div><h2>Three comments, written on the screen</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 332" width="1130" height="332" role="img" aria-label="Home screen with three review comments, each connected to one place">
+<rect x="20" y="2" width="270" height="326" rx="12" fill="#fff" stroke="#33413f" stroke-width="3" stroke-dasharray="none"/><text x="155" y="40" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">Laundry room</text><text x="155" y="96" font-size="46" text-anchor="middle" fill="#1e2a2a" font-weight="700">2 free</text><text x="155" y="124" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">of 8 machines</text><text x="40" y="166" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Machine 3</text><text x="270" y="166" font-size="18" text-anchor="end" fill="#1e2a2a" font-weight="700">Free</text><path d="M38 174L272 174" stroke="#7b8784" stroke-width="1" fill="none" stroke-dasharray="none"/><text x="40" y="196" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Machine 7</text><text x="270" y="196" font-size="18" text-anchor="end" fill="#1e2a2a" font-weight="700">Free</text><path d="M38 204L272 204" stroke="#7b8784" stroke-width="1" fill="none" stroke-dasharray="none"/><text x="40" y="226" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Machine 1</text><text x="270" y="226" font-size="18" text-anchor="end" fill="#1e2a2a" font-weight="700">12 min</text><path d="M38 234L272 234" stroke="#7b8784" stroke-width="1" fill="none" stroke-dasharray="none"/><rect x="40" y="246" width="230" height="38" rx="3" fill="#1f7a6d" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="155" y="271" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">Continue</text><text x="155" y="312" font-size="14" text-anchor="middle" fill="#9aa5b1" font-weight="400">Last update 14:05</text><path d="M236 306L352 276" stroke="#a8431f" stroke-width="2" fill="none" stroke-dasharray="none"/><circle cx="368" cy="276" r="15" fill="#a8431f"/><text x="368" y="282" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">1</text><text x="398" y="270" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">The last update is at the bottom, in light gray. May wants to know if she can</text><text x="398" y="296" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">trust the number (P3). She may go down because of old data. Under the number?</text><path d="M272 264L352 164" stroke="#a8431f" stroke-width="2" fill="none" stroke-dasharray="none"/><circle cx="368" cy="164" r="15" fill="#a8431f"/><text x="368" y="170" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">2</text><text x="398" y="158" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">The button says "Continue". May cannot tell that it sets a reminder, so she</text><text x="398" y="184" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">may not press it. Could it say what will happen?</text><path d="M236 84L352 52" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><circle cx="368" cy="52" r="15" fill="#1f7a6d"/><text x="368" y="58" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">3</text><text x="398" y="46" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">The number is the first thing I see, even from the back of the room. May gets</text><text x="398" y="72" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">her answer in one second. Please keep the size.</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> orange comments ask for a change, the green one says what to keep.
+</figcaption>
+</figure>
+<ul>
+<li>Each comment points at <strong>one place</strong>. "The whole page feels wrong" cannot be repaired.</li>
+<li>Comment 3 says what works. The team now knows what <strong>not</strong> to change.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>17</b><span>Source: Connor and Irizarry, 2015</span></div></section><section class="slide "><h2>How to run a 15-minute review</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Time</th>
@@ -519,14 +645,52 @@ Machine 1 will be free
 </tr>
 </tbody>
 </table>
-<p>The presenter does not defend the design. If you must explain the screen, the screen has not explained itself.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><span>13</span></div></section><section class="slide activity"><div class="time">10 minutes</div><h2>Repair the comments</h2><div class="body"><p>Rewrite each comment with the four parts. Invent a reasonable user situation.</p>
+<p>The presenter does not defend the design. If you must explain the screen, the screen has not explained itself.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>18</b><span>Source: Connor and Irizarry, 2015; Nielsen Norman Group, 2016</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>The notes after one review</h2><div class="body"><p><strong>Question from the team:</strong> "Does May know if she can trust the number?"</p>
+<table>
+<thead>
+<tr>
+<th>Comment</th>
+<th>From</th>
+<th>Our answer</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The time is small and far from the number</td>
+<td>3 reviewers</td>
+<td>Agree</td>
+<td>Move under the number. B, by Friday</td>
+</tr>
+<tr>
+<td>"Next free" could be the main thing when 0 are free</td>
+<td>1 reviewer</td>
+<td>Agree</td>
+<td>New state "nothing free". A, by Friday</td>
+</tr>
+<tr>
+<td>Add a map of the room</td>
+<td>1 reviewer</td>
+<td>Not now</td>
+<td>Nobody asked where the machines are (P1, P2, P3)</td>
+</tr>
+<tr>
+<td>Make it more colorful</td>
+<td>1 reviewer</td>
+<td>No</td>
+<td>No user problem. Contrast already passes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What the presenter said during the review:</strong> the opening, the question, and "thank you". Nothing else.</p>
+<p>Two of the four comments were not used, and each one has a <strong>reason</strong>. That is a good review. <span class="mut">Fictional example.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>19</b><span>Source: Nielsen Norman Group, 2016; Connor and Irizarry, 2015</span></div></section><section class="slide activity"><div class="time">10 minutes</div><h2>Repair the comments</h2><div class="body"><p>Rewrite each comment with the four parts. Invent a reasonable user situation.</p>
 <ol type="1">
 <li>"This page is ugly."</li>
 <li>"Make the logo bigger."</li>
 <li>"I think it needs more color."</li>
 <li>"Too much text."</li>
 <li>"Everything is perfect."</li>
-</ol></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><span>14</span></div></section><section class="slide "><h2>Choose, then write it down</h2><div class="body"><table style="width:100%;">
+</ol></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>20</b></div></section><section class="slide "><h2>Choose, then write it down</h2><div class="body"><table style="width:100%;">
 <thead>
 <tr>
 <th>No.</th>
@@ -549,19 +713,22 @@ Machine 1 will be free
 </tbody>
 </table>
 <p>A good row can answer the question <strong>"Why does your screen look like this?"</strong> in the final presentation.</p>
-<p>A tie means that you need more evidence. It does not mean that you need a vote.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><span>15</span></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
+<p>A tie means that you need more evidence. It does not mean that you need a vote.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>21</b></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
 <li>Build to learn something. Write the question first.</li>
 <li>Choose fidelity for the question, not for the presentation.</li>
 <li>Give AI your evidence, order, tokens, and states. Then check everything.</li>
 <li>A review comment describes what you see, who it affects, and why.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><span>16</span></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>22</b></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
 <li>McCurdy, M., Connors, C., Pyrzak, G., Kanefsky, B., &amp; Vera, A. (2006). Breaking the fidelity barrier. Proc. CHI 2006, 1233-1242. doi.org/10.1145/1124772.1124959 <span class="mut">Used for: fidelity has several parts.</span></li>
 <li>Figma. Guide to auto layout. help.figma.com, article 360040451373 <span class="mut">Used for: auto layout.</span></li>
 <li>Connor, A., &amp; Irizarry, A. (2015). Discussing design: Improving communication and collaboration through critique. ISBN 9781491902400 <span class="mut">Used for: giving useful critique.</span></li>
 <li>Rogers, Y., Sharp, H., &amp; Preece, J. (2023). Interaction design: Beyond human-computer interaction (6th ed.). ISBN 9781119901099 <span class="mut">Used for: prototyping.</span></li>
 <li>Google. Material Design 3: Components. m3.material.io/components. Components shown: Material Web 2.5.0, Apache License 2.0, github.com/material-components/material-web <span class="mut">Used for: UI components on the slides.</span></li>
+<li>Kelley, J. F. (1984). An iterative design methodology for user-friendly natural language office information applications. ACM Transactions on Information Systems, 2(1), 26-41. doi.org/10.1145/357417.357420 <span class="mut">Used for: the first Wizard of Oz study.</span></li>
+<li>Nielsen Norman Group. (2024). The Wizard of Oz method in UX. nngroup.com/articles/wizard-of-oz <span class="mut">Used for: a person plays the system.</span></li>
+<li>Nielsen Norman Group. (2016). Design critiques: Encourage a positive culture to improve products. nngroup.com/articles/design-critiques <span class="mut">Used for: running a review.</span></li>
 </ol>
-<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked on 23 December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><span>17</span></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
+<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked in December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 9</span><b>23</b></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
   var s = [].slice.call(document.querySelectorAll('.slide')), i = 0;
   var st = document.getElementById('stage');
   function fit() {

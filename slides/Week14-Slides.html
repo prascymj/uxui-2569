@@ -15,12 +15,16 @@ body{position:fixed;inset:0}
 .slide li>p{margin:0}
 .body{flex:1;min-height:0}
 .foot{position:absolute;left:72px;right:72px;bottom:18px;font-size:15px;color:var(--mut);display:flex;gap:18px}
-.foot span+span{font-weight:700;color:var(--ink)}
+.foot b{color:var(--ink)}
 table{border-collapse:collapse;width:100%;font-size:25px;line-height:1.35;margin:0 0 14px}
 th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
 th{border-bottom:2px solid var(--ink)}
 .small table{font-size:22px}
 .small{font-size:24px}
+.dense{font-size:22px}
+.dense table{font-size:20px}
+.dense th,.dense td{padding:6px 14px 6px 0}
+.dense pre{font-size:18px;padding:12px 16px}
 .sched .two{gap:40px;grid-template-columns:1.06fr 1fr}
 .sched table{font-size:19px;line-height:1.3}
 .sched th,.sched td{padding:7px 10px 7px 0}
@@ -39,7 +43,8 @@ th{border-bottom:2px solid var(--ink)}
 .section p{font-size:27px;color:var(--mut);max-width:900px}
 .activity{background:#fdf6f2}
 .activity .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc2);color:var(--acc2);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
-.activity h2{padding-right:170px}
+.activity h2,.ex h2{padding-right:170px}
+.ex .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc);color:var(--acc);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
 .activity li::marker{color:var(--acc2)}
 .big{font-size:36px;line-height:1.4}
 .mut{color:var(--mut)}
@@ -70,12 +75,13 @@ svg text{font-family:var(--font)}
 .pair>div{flex:none}
 .pair>.txt{flex:1}
 figure{margin:6px 0 0}
-figure+ul{margin-top:18px}
+.slide figure+ul,.slide figure+p{margin-top:16px}
+.wideph{width:330px}
 figure svg{display:block}
 figcaption{font-size:20px;line-height:1.4;margin-top:8px}
 figcaption .src{color:var(--mut)}
-.refs .body{font-size:20px;line-height:1.42}
-.refs li{overflow-wrap:anywhere;margin-bottom:12px}
+.refs .body{font-size:17px;line-height:1.36}
+.refs li{overflow-wrap:anywhere;margin-bottom:7px}
 .fc{display:block;font-size:20px;line-height:1.4;margin-top:12px}
 .cell p{margin:0}
 .demo{display:flex;flex-direction:column;justify-content:center;background:var(--soft);padding:10px 16px;font-size:18px;line-height:1.35}
@@ -181,6 +187,7 @@ figcaption .src{color:var(--mut)}
 .q4>.cell>p{font-size:19px;line-height:1.4;text-align:center}
 .q4 .scr{height:282px;margin-bottom:8px}
 .q4 .scr p{margin:0 0 6px}
+.q4.tall .scr{height:270px}
 .q4 .scr.mid{display:flex;justify-content:center;align-items:center}
 .q4 .scr md-filled-button,.q4 .scr md-outlined-button{margin-top:14px}
 .q4 .n{font-size:38px;font-weight:700;line-height:1.2}
@@ -246,7 +253,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <td>Submit</td>
 </tr>
 </tbody>
-</table></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><span>2</span></div></section><section class="slide "><h2>From notes to findings</h2><div class="body"><p>A finding says <strong>what happened, to how many people, and where</strong>. It is not yet a solution.</p>
+</table></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><b>2</b></div></section><section class="slide "><h2>From notes to findings</h2><div class="body"><p>A finding says <strong>what happened, to how many people, and where</strong>. It is not yet a solution.</p>
 <table>
 <thead>
 <tr>
@@ -265,7 +272,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tr>
 <tr>
 <td>"Users like it."</td>
-<td>5 of 5 testers found the number of free machines within 10 seconds</td>
+<td>4 of 5 testers decided whether to go down within 10 seconds</td>
 </tr>
 </tbody>
 </table>
@@ -276,7 +283,72 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <figcaption>
 <b>How to read it:</b> do not jump from the first box to the third. If the new test fails, go back to the cause, not to the color. <span class="src">Fictional example.</span>
 </figcaption>
-</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><span>3</span></div></section><section class="slide "><h2>Find the cause before you change the screen</h2><div class="body"><p><strong>Finding:</strong> 3 of 5 testers did not notice "Notify me".</p>
+</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><b>3</b><span>Source: Rubin and Chisnell, 2008</span></div></section><section class="slide ex small dense"><div class="time">Example</div><h2>A complete findings table</h2><div class="body"><table style="width:100%;">
+<thead>
+<tr>
+<th></th>
+<th>Finding</th>
+<th>Who</th>
+<th>Severity</th>
+<th>Cause</th>
+<th>Change</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Did not notice "Notify me"</td>
+<td>3 of 5: T1, T3, T4</td>
+<td>3</td>
+<td>Looks like plain text, far from the time</td>
+<td>Button beside the time, new words</td>
+<td>B</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Read "Idle" as "out of order", left the task</td>
+<td>1 of 5: T2</td>
+<td>4</td>
+<td>One screen still had our old word</td>
+<td>"Free" on every screen</td>
+<td>A</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Did not trust the number, counted the list</td>
+<td>1 of 5: T4</td>
+<td>2</td>
+<td>The update time is at the bottom</td>
+<td>Time under the number</td>
+<td>C</td>
+</tr>
+<tr>
+<td>D</td>
+<td>"The green is a bit dark"</td>
+<td>1 of 5: T5</td>
+<td>1</td>
+<td>Preference</td>
+<td>None. Contrast passes</td>
+<td></td>
+</tr>
+<tr>
+<td>E</td>
+<td>Decided within 10 seconds</td>
+<td>4 of 5</td>
+<td>Works</td>
+<td></td>
+<td><strong>Keep it</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A or B first?</strong> B stops the task, so B. Then A, because it touches three people.</li>
+<li>D stays in the table with a reason. Deleting it would hide a decision.</li>
+<li>Every row fits on one line when you say it aloud. If it does not, it contains two findings.</li>
+</ul>
+<p><span class="cap">Fictional example</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><b>4</b><span>Source: Rubin and Chisnell, 2008; Nielsen, 1994</span></div></section><section class="slide "><h2>Find the cause before you change the screen</h2><div class="body"><p><strong>Finding:</strong> 3 of 5 testers did not notice "Notify me".</p>
 <table>
 <thead>
 <tr>
@@ -303,7 +375,69 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tr>
 </tbody>
 </table>
-<p>The same finding can have three different repairs. Your <strong>notes and quotes</strong> tell you which one.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><span>4</span></div></section><section class="slide "><h2>Calculate SUS for each person first</h2><div class="body"><ol type="1">
+<p>The same finding can have three different repairs. Your <strong>notes and quotes</strong> tell you which one.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><b>5</b><span>Source: Rubin and Chisnell, 2008</span></div></section><section class="slide ex small dense"><div class="time">Example</div><h2>Three testers, one finding, one cause</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Tester</th>
+<th>What they did</th>
+<th>What they said</th>
+<th>It points to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>Looked at "Notify me" for 2 seconds, scrolled on</td>
+<td>"Is this a title?"</td>
+<td>It looks like plain text</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>Read the time, closed the page</td>
+<td>"OK, 12 minutes. I will remember."</td>
+<td>They stop reading after the time</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>Scrolled to the end and came back</td>
+<td>"Can I press this?"</td>
+<td>It looks like plain text</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Possible cause</th>
+<th>Support in the notes</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Below the first screen</td>
+<td>None. All three could see it</td>
+<td>Not the cause</td>
+</tr>
+<tr>
+<td>Looks like plain text</td>
+<td>T1, T4</td>
+<td><strong>Main cause</strong></td>
+</tr>
+<tr>
+<td>Far from where they look</td>
+<td>T3</td>
+<td><strong>Second cause</strong></td>
+</tr>
+<tr>
+<td>Unclear words</td>
+<td>Not clear. Nobody asked what it means</td>
+<td>Change it, but do not claim it as the cause</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result:</strong> one change answers two causes: a real button, directly under the time.</p>
+<p><span class="cap">Fictional example</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><b>6</b><span>Source: Rubin and Chisnell, 2008</span></div></section><section class="slide "><h2>Calculate SUS for each person first</h2><div class="body"><ol type="1">
 <li>Statements 1, 3, 5, 7, 9: answer <strong>minus 1</strong></li>
 <li>Statements 2, 4, 6, 8, 10: <strong>5 minus</strong> the answer</li>
 <li>Add, and multiply by <strong>2.5</strong>. Then find the average of all testers</li>
@@ -341,7 +475,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <figcaption>
 <b>How to read it:</b> each dot is one tester. The dots are far apart, so report the range (55 to 85) with the average.
 </figcaption>
-</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><span>5</span></div></section><section class="slide "><h2>Before and after: four questions</h2><div class="body"><table>
+</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><b>7</b><span>Source: Brooke, 1996; Bangor et al., 2008</span></div></section><section class="slide "><h2>Before and after: four questions</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Question</th>
@@ -367,7 +501,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tr>
 </tbody>
 </table>
-<p>If you did not test again, say so: <strong>"We have not tested this change yet."</strong> That is better than claiming that it works.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><span>6</span></div></section><section class="slide "><h2>What it looks like on one slide</h2><div class="body"><div class="pair">
+<p>If you did not test again, say so: <strong>"We have not tested this change yet."</strong> That is better than claiming that it works.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><b>8</b><span>Source: Rubin and Chisnell, 2008</span></div></section><section class="slide "><h2>What it looks like on one slide</h2><div class="body"><div class="pair">
 <div class="phone m3">
 <h4>
 Machine 1
@@ -401,20 +535,113 @@ Floor 1. In use.
 <p><strong>Checked:</strong> 2 of 2 people used it without help.</p>
 <p><span class="mut">Fictional example</span></p>
 </div>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><span>7</span></div></section><section class="slide "><h2>Report honestly</h2><div class="body"><ul>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><b>9</b></div></section><section class="slide ex small dense"><div class="time">Example</div><h2>Improvement 2: the smallest change, one word</h2><div class="body"><div class="pair">
+<div class="phone m3 short">
+<h4>
+Machines
+</h4>
+<p><md-list><md-list-item>Machine 3<b slot="end">Idle</b></md-list-item><md-list-item>Machine 7<b slot="end">Idle</b></md-list-item><md-list-item>Machine 1<span slot="end">Cycle 2</span></md-list-item></md-list></p>
+</div>
+<div class="phone m3 short">
+<h4>
+Machines
+</h4>
+<p><md-list><md-list-item>Machine 3<b slot="end" style="color:#1d6b43">Free</b></md-list-item><md-list-item>Machine 7<b slot="end" style="color:#1d6b43">Free</b></md-list-item><md-list-item>Machine 1<span slot="end">12 min left</span></md-list-item></md-list></p>
+</div>
+<div class="txt">
+<p><strong>Problem:</strong> T2 read "Idle" as "out of order" and stopped (severity 4).</p>
+<p><strong>Cause:</strong> we changed "Idle" to "Free" in Week 5, but forgot this screen.</p>
+<p><strong>Change:</strong> "Free" and "12 min left", as in our word list.</p>
+<p><strong>Checked:</strong> 2 new people said what each row means. 2 of 2 were correct.</p>
+<p><strong>Work:</strong> 10 minutes. The most serious problem had the cheapest repair.</p>
+<p><span class="mut">Fictional example</span></p>
+</div>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><b>10</b><span>Source: Rubin and Chisnell, 2008</span></div></section><section class="slide ex small dense"><div class="time">Example</div><h2>Improvement 3: the difficult day</h2><div class="body"><div class="pair">
+<div class="phone m3 short">
+<h4>
+Laundry room
+</h4>
+<div class="m-num">
+2 free
+</div>
+<p>
+of 8 machines
+</p>
+<md-list><md-list-item>Machine 3<b slot="end">Free</b></md-list-item><md-list-item>Machine 7<b slot="end">Free</b></md-list-item></md-list>
+<p style="color:#9aa5b1;font-size:12px;margin-top:24px">
+Updated 13:20
+</p>
+</div>
+<div class="phone m3 short">
+<h4>
+Laundry room
+</h4>
+<div class="m-num" style="color:#52606d">
+2 free?
+</div>
+<p>
+<b>Status from 13:20.</b><br>It may have changed.
+</p>
+<p><md-list><md-list-item>Machine 3<b slot="end">Free at 13:20</b></md-list-item><md-list-item>Machine 7<b slot="end">Free at 13:20</b></md-list-item></md-list> <md-outlined-button>Check again</md-outlined-button></p>
+</div>
+<div class="txt">
+<p><strong>Problem:</strong> T4 did not trust the number, and counted the list (severity 2). The time was at the bottom.</p>
+<p><strong>Change:</strong> the time is directly under the number. After 5 minutes, the screen says that it may be wrong.</p>
+<p><strong>Checked:</strong> <strong>not tested again yet.</strong> We ran out of time. We think that it helps, but we have no evidence.</p>
+<p>This is still a good slide. It is <strong>honest</strong>, and it says what to test next.</p>
+<p><span class="mut">Fictional example</span></p>
+</div>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><b>11</b><span>Source: Rubin and Chisnell, 2008</span></div></section><section class="slide "><h2>Report honestly</h2><div class="body"><ul>
 <li>Use codes, not names. Do not show faces without permission.</li>
 <li>Report problems that you did <strong>not</strong> fix.</li>
 <li>Do not remove a tester because the result was bad.</li>
 <li>Did a change raise success by hiding "Cancel"? That is a <strong>dark pattern</strong>, not an improvement.</li>
 <li>If you reached 4 people, write 4, and explain why. <strong>Never invent a tester.</strong></li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><span>8</span></div></section><section class="slide "><h2>Team work: what to submit by Sunday 18 April</h2><div class="body"><ul>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><b>12</b></div></section><section class="slide ex small dense"><div class="time">Example</div><h2>The same results, reported in two ways</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Too much</th>
+<th>Honest</th>
+<th>What was wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Usability improved by 100%."</td>
+<td>"Before: 2 of 5 noticed the button. After: 2 of 2 new people."</td>
+<td>Two different, very small groups</td>
+</tr>
+<tr>
+<td>"Users love it (SUS 72)."</td>
+<td>"SUS average 72, from 55 to 85, five testers. About 68 is a common average."</td>
+<td>72 is not a percentage, and it is not love</td>
+</tr>
+<tr>
+<td>"We found 84% of all problems."</td>
+<td>"We found 4 problems with 5 testers."</td>
+<td>Nobody knows how many problems exist</td>
+</tr>
+<tr>
+<td>"All users finished task 2."</td>
+<td>"3 of 5 finished alone, 1 with help, 1 did not."</td>
+<td>Help is not success</td>
+</tr>
+<tr>
+<td>"The app is accessible."</td>
+<td>"We tested keyboard, zoom, and grayscale on one task. The screen reader test is not done."</td>
+<td>One task is not the whole app</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why honest wins:</strong> in Week 15, we ask "How do you know?" The left column has no answer. The right column <strong>is</strong> the answer.</p>
+<p><span class="cap">Fictional example</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><b>13</b><span>Source: Sauro and Lewis, 2016; Bangor et al., 2008</span></div></section><section class="slide "><h2>Team work: what to submit by Sunday 18 April</h2><div class="body"><ul>
 <li>Findings table with counts, severity, and planned change</li>
 <li>SUS score for each tester, with the average and range</li>
 <li>Before-and-after view of <strong>3 improvements</strong></li>
 <li>Link to the revised prototype, open for viewing</li>
 <li>Presentation slides for Week 15</li>
 <li>AI-use statement and each member's contribution</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><span>9</span></div></section><section class="slide small"><h2>Review of Weeks 9 to 13</h2><div class="body"><table>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><b>14</b></div></section><section class="slide small"><h2>Review of Weeks 9 to 13</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Week</th>
@@ -444,18 +671,20 @@ Floor 1. In use.
 </tr>
 </tbody>
 </table>
-<p><strong>Final examination:</strong> Thu 6 May 2027, 09:00 to 12:00.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><span>10</span></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
+<p><strong>Final examination:</strong> Thu 6 May 2027, 09:00 to 12:00.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><b>15</b></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
 <li>Finding first, cause second, change third.</li>
 <li>Report average, lowest, and highest SUS. It is not a percentage.</li>
 <li>An improvement needs evidence before and after.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><span>11</span></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><b>16</b></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
 <li>Rubin, J., &amp; Chisnell, D. (2008). Handbook of usability testing (2nd ed.). ISBN 9780470185483 <span class="mut">Used for: analyzing findings.</span></li>
 <li>Brooke, J. (1996). SUS: A "quick and dirty" usability scale. In Usability evaluation in industry (pp. 207-212). doi.org/10.1201/9781498710411-35 <span class="mut">Used for: SUS scoring.</span></li>
 <li>Bangor, A., Kortum, P. T., &amp; Miller, J. T. (2008). An empirical evaluation of the System Usability Scale. Int. J. of Human-Computer Interaction, 24, 574-594. doi.org/10.1080/10447310802205776 <span class="mut">Used for: SUS results in practice.</span></li>
 <li>Nielsen, J. (1994). Severity ratings for usability problems. Nielsen Norman Group. nngroup.com/articles/how-to-rate-the-severity-of-usability-problems <span class="mut">Used for: severity.</span></li>
 <li>Google. Material Design 3: Components. m3.material.io/components. Components shown: Material Web 2.5.0, Apache License 2.0, github.com/material-components/material-web <span class="mut">Used for: UI components on the slides.</span></li>
+<li>Sauro, J., &amp; Lewis, J. R. (2016). Quantifying the user experience: Practical statistics for user research (2nd ed.). ISBN 9780128023082 <span class="mut">Used for: small samples.</span></li>
+<li>Rogers, Y., Sharp, H., &amp; Preece, J. (2023). Interaction design: Beyond human-computer interaction (6th ed.). ISBN 9781119901099 <span class="mut">Used for: iteration.</span></li>
 </ol>
-<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked on 23 December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><span>12</span></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
+<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked in December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 14</span><b>17</b></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
   var s = [].slice.call(document.querySelectorAll('.slide')), i = 0;
   var st = document.getElementById('stage');
   function fit() {

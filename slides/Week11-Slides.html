@@ -15,12 +15,16 @@ body{position:fixed;inset:0}
 .slide li>p{margin:0}
 .body{flex:1;min-height:0}
 .foot{position:absolute;left:72px;right:72px;bottom:18px;font-size:15px;color:var(--mut);display:flex;gap:18px}
-.foot span+span{font-weight:700;color:var(--ink)}
+.foot b{color:var(--ink)}
 table{border-collapse:collapse;width:100%;font-size:25px;line-height:1.35;margin:0 0 14px}
 th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
 th{border-bottom:2px solid var(--ink)}
 .small table{font-size:22px}
 .small{font-size:24px}
+.dense{font-size:22px}
+.dense table{font-size:20px}
+.dense th,.dense td{padding:6px 14px 6px 0}
+.dense pre{font-size:18px;padding:12px 16px}
 .sched .two{gap:40px;grid-template-columns:1.06fr 1fr}
 .sched table{font-size:19px;line-height:1.3}
 .sched th,.sched td{padding:7px 10px 7px 0}
@@ -39,7 +43,8 @@ th{border-bottom:2px solid var(--ink)}
 .section p{font-size:27px;color:var(--mut);max-width:900px}
 .activity{background:#fdf6f2}
 .activity .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc2);color:var(--acc2);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
-.activity h2{padding-right:170px}
+.activity h2,.ex h2{padding-right:170px}
+.ex .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc);color:var(--acc);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
 .activity li::marker{color:var(--acc2)}
 .big{font-size:36px;line-height:1.4}
 .mut{color:var(--mut)}
@@ -70,12 +75,13 @@ svg text{font-family:var(--font)}
 .pair>div{flex:none}
 .pair>.txt{flex:1}
 figure{margin:6px 0 0}
-figure+ul{margin-top:18px}
+.slide figure+ul,.slide figure+p{margin-top:16px}
+.wideph{width:330px}
 figure svg{display:block}
 figcaption{font-size:20px;line-height:1.4;margin-top:8px}
 figcaption .src{color:var(--mut)}
-.refs .body{font-size:20px;line-height:1.42}
-.refs li{overflow-wrap:anywhere;margin-bottom:12px}
+.refs .body{font-size:17px;line-height:1.36}
+.refs li{overflow-wrap:anywhere;margin-bottom:7px}
 .fc{display:block;font-size:20px;line-height:1.4;margin-top:12px}
 .cell p{margin:0}
 .demo{display:flex;flex-direction:column;justify-content:center;background:var(--soft);padding:10px 16px;font-size:18px;line-height:1.35}
@@ -181,6 +187,7 @@ figcaption .src{color:var(--mut)}
 .q4>.cell>p{font-size:19px;line-height:1.4;text-align:center}
 .q4 .scr{height:282px;margin-bottom:8px}
 .q4 .scr p{margin:0 0 6px}
+.q4.tall .scr{height:270px}
 .q4 .scr.mid{display:flex;justify-content:center;align-items:center}
 .q4 .scr md-filled-button,.q4 .scr md-outlined-button{margin-top:14px}
 .q4 .n{font-size:38px;font-weight:700;line-height:1.2}
@@ -240,7 +247,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </ul>
 <p><strong>Lab:</strong> build and document two components</p>
 </section>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><span>2</span></div></section><section class="slide "><h2>Three members, three buttons</h2><div class="body"><div class="q3 m3 ui3">
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>2</b></div></section><section class="slide "><h2>Three members, three buttons</h2><div class="body"><div class="q3 m3 ui3">
 <div class="cell">
 <div class="scr">
 <md-filled-button>Set reminder</md-filled-button>
@@ -267,11 +274,22 @@ Settings, by C
 </div>
 </div>
 <p>One action, three looks, three names. The user asks: <strong>"Are these the same thing?"</strong></p>
-<p>All three members used the <strong>same library</strong>. A library gives you parts. A design system is a set of <strong>shared decisions</strong>: tokens, components, words, and rules for using them.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><span>3</span></div></section><section class="slide "><h2>Atomic Design: from small parts to whole pages</h2><div class="body"><svg viewBox="0 0 1130 300" width="1130" role="img" aria-label="Tokens, atoms, molecules, organisms, templates, pages, with a laundry app example for each">
+<p>All three members used the <strong>same library</strong>. A library gives you parts. A design system is a set of <strong>shared decisions</strong>: tokens, components, words, and rules for using them.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>3</b></div></section><section class="slide ex"><div class="time">Example</div><h2>Put every button on one page, and count</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 244" width="1130" height="244" role="img" aria-label="Twelve different buttons collected from six screens, and the three kinds that remain">
+<text x="0" y="24" font-size="21" text-anchor="start" fill="#a8431f" font-weight="700">Before: every button from six screens</text><text x="690" y="24" font-size="21" text-anchor="start" fill="#1f7a6d" font-weight="700">After: three kinds, one job each</text><rect x="1" y="49" width="136" height="40" rx="3" fill="#1f7a6d" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="69" y="75" font-size="17" text-anchor="middle" fill="#fff" font-weight="700">Set reminder</text><rect x="151" y="46" width="136" height="46" rx="20" fill="#2b6cb0" stroke="#2b6cb0" stroke-width="2" stroke-dasharray="none"/><text x="219" y="75" font-size="17" text-anchor="middle" fill="#fff" font-weight="700">Remind me!</text><rect x="301" y="52" width="136" height="34" rx="0" fill="#fff" stroke="#1e2a2a" stroke-width="2" stroke-dasharray="none"/><text x="369" y="75" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="700">Notify</text><rect x="451" y="49" width="136" height="40" rx="8" fill="#6d3bd1" stroke="#6d3bd1" stroke-width="2" stroke-dasharray="none"/><text x="519" y="75" font-size="17" text-anchor="middle" fill="#fff" font-weight="700">Create alert</text><rect x="1" y="115" width="136" height="40" rx="3" fill="#fff" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="69" y="141" font-size="17" text-anchor="middle" fill="#1f7a6d" font-weight="700">Set reminder</text><rect x="151" y="119" width="136" height="32" rx="3" fill="#1f7a6d" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="219" y="141" font-size="17" text-anchor="middle" fill="#fff" font-weight="700">OK</text><rect x="301" y="113" width="136" height="44" rx="0" fill="#1e2a2a" stroke="#1e2a2a" stroke-width="2" stroke-dasharray="none"/><text x="369" y="141" font-size="17" text-anchor="middle" fill="#fff" font-weight="700">Submit</text><rect x="451" y="115" width="136" height="40" rx="3" fill="#fff" stroke="#1e2a2a" stroke-width="2" stroke-dasharray="none"/><text x="519" y="141" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="700">Cancel</text><rect x="1" y="183" width="136" height="36" rx="20" fill="#a61b1b" stroke="#a61b1b" stroke-width="2" stroke-dasharray="none"/><text x="69" y="207" font-size="17" text-anchor="middle" fill="#fff" font-weight="700">CANCEL</text><rect x="151" y="184" width="136" height="34" rx="8" fill="#fff" stroke="#55645f" stroke-width="2" stroke-dasharray="none"/><text x="219" y="207" font-size="17" text-anchor="middle" fill="#55645f" font-weight="700">Go back</text><rect x="301" y="181" width="136" height="40" rx="20" fill="#1f7a6d" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="369" y="207" font-size="17" text-anchor="middle" fill="#fff" font-weight="700">Try again</text><rect x="451" y="181" width="136" height="40" rx="3" fill="#1f7a6d" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="519" y="207" font-size="17" text-anchor="middle" fill="#fff" font-weight="700">Set reminder</text><path d="M612 134L662.0 134.0" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="672,134 659.0,141.0 659.0,127.0" fill="#1f7a6d"/><rect x="690" y="48" width="168" height="42" rx="3" fill="#1f7a6d" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="774" y="75" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">Set a reminder</text><text x="876" y="75" font-size="17" text-anchor="start" fill="#55645f" font-weight="400">Main action. One on each screen</text><rect x="690" y="114" width="168" height="42" rx="3" fill="#fff" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="774" y="141" font-size="18" text-anchor="middle" fill="#1f7a6d" font-weight="700">Try again</text><text x="876" y="141" font-size="17" text-anchor="start" fill="#55645f" font-weight="400">Second action</text><text x="774" y="207" font-size="18" text-anchor="middle" fill="#1f7a6d" font-weight="700">Cancel</text><text x="876" y="207" font-size="17" text-anchor="start" fill="#55645f" font-weight="400">Leave. No border, text only</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> look for buttons with the same job but different looks, such as the three with "Set reminder". (Fictional example.)
+</figcaption>
+</figure>
+<ul>
+<li>The team had 12 buttons with 11 looks and 9 names. After one hour: <strong>3 kinds</strong>, each with one job.</li>
+<li>This page is called an <strong>interface inventory</strong>. Make it from screenshots, not from memory.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>4</b><span>Source: Frost, 2013</span></div></section><section class="slide "><h2>Atomic Design: from small parts to whole pages</h2><div class="body"><svg viewBox="0 0 1130 300" width="1130" role="img" aria-label="Tokens, atoms, molecules, organisms, templates, pages, with a laundry app example for each">
 <g fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2"><rect x="2" y="150" width="172" height="60"/><rect x="193" y="125" width="172" height="85"/><rect x="384" y="100" width="172" height="110"/><rect x="575" y="72" width="172" height="138"/><rect x="766" y="42" width="172" height="168"/><rect x="956" y="10" width="172" height="200"/></g><g text-anchor="middle" font-size="24" font-weight="700" fill="#1e2a2a"><text x="88" y="188">Tokens</text><text x="279" y="176">Atoms</text><text x="470" y="163">Molecules</text><text x="661" y="149">Organisms</text><text x="852" y="134">Templates</text><text x="1042" y="118">Pages</text></g><g text-anchor="middle" font-size="19" fill="#55645f"><text x="88" y="244">Color, type,</text><text x="88" y="268">spacing</text><text x="279" y="244">Label, button,</text><text x="279" y="268">status text</text><text x="470" y="244">Status with</text><text x="470" y="268">time left</text><text x="661" y="244">Machine list</text><text x="852" y="244">Layout of home,</text><text x="852" y="268">no real data</text><text x="1042" y="244">Home at 18:30,</text><text x="1042" y="268">nothing free</text></g>
 </svg>
 <p>It is a way of <strong>thinking</strong>, not a law. Do not spend ten minutes arguing whether something is a molecule or an organism.</p>
-<p><span class="cap">Source: Frost, Atomic Design, 2016. Tokens are an addition to the original five levels.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><span>4</span></div></section><section class="slide "><h2>Find from the top, build from the bottom</h2><div class="body"><div class="two">
+<p><span class="cap">Tokens are an addition to the original five levels.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>5</b><span>Source: Frost, 2016</span></div></section><section class="slide "><h2>Find from the top, build from the bottom</h2><div class="body"><div class="two">
 <div class="col">
 <h3 id="find">1. Find</h3>
 <p>Look at your <strong>finished screens</strong>. Circle everything that appears more than once.</p>
@@ -285,7 +303,7 @@ Settings, by C
 <p>Put the component back into <strong>every</strong> screen.</p>
 </div>
 </div>
-<p>Do not design components that no screen uses. "We may need it later" creates a library that nobody maintains.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><span>5</span></div></section><section class="slide activity"><div class="time">10 minutes</div><h2>Break this screen into parts</h2><div class="body"><div class="pair">
+<p>Do not design components that no screen uses. "We may need it later" creates a library that nobody maintains.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>6</b><span>Source: Frost, 2016; Frost, 2013</span></div></section><section class="slide activity"><div class="time">10 minutes</div><h2>Break this screen into parts</h2><div class="body"><div class="pair">
 <div class="phone m3">
 <h4>
 Parcels
@@ -327,7 +345,7 @@ No shelf yet
 <li>Which <strong>tokens</strong> does it need?</li>
 </ol>
 </div>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><span>6</span></div></section><section class="slide section"><h2>States</h2><div class="body"><p>A component is not one picture. It is everything it can become.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><span>7</span></div></section><section class="slide "><h2>A button has at least six states</h2><div class="body"><div class="q3 st m3 ui3">
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>7</b></div></section><section class="slide section"><h2>States</h2><div class="body"><p>A component is not one picture. It is everything it can become.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>8</b></div></section><section class="slide "><h2>A button has at least six states</h2><div class="body"><div class="q3 st m3 ui3">
 <div class="cell">
 <div class="scr">
 <md-filled-button>Set a reminder</md-filled-button>
@@ -383,7 +401,7 @@ Done
 <li><strong>Try the first one:</strong> move the mouse over it, then hold it down.</li>
 <li>Focus is the state that teams forget most. Without it, keyboard users are lost.</li>
 <li>If a button is disabled, tell the user <strong>why</strong>, near the button.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><span>8</span></div></section><section class="slide "><h2>A list has data states</h2><div class="body"><table>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>9</b><span>Source: Nielsen Norman Group, 2025</span></div></section><section class="slide "><h2>A list has data states</h2><div class="body"><table>
 <thead>
 <tr>
 <th>State</th>
@@ -413,7 +431,7 @@ Done
 </tr>
 </tbody>
 </table>
-<p>"No data" is not an empty state. "No machines are free. The next one is free at about 14:17. <strong>Set a reminder</strong>" is.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><span>9</span></div></section><section class="slide small"><h2>One list, four states</h2><div class="body"><div class="q4 sts m3 ui3">
+<p>"No data" is not an empty state. "No machines are free. The next one is free at about 14:17. <strong>Set a reminder</strong>" is.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>10</b><span>Source: Nielsen Norman Group, 2021</span></div></section><section class="slide small"><h2>One list, four states</h2><div class="body"><div class="q4 sts m3 ui3">
 <div class="cell">
 <h5>
 Loading
@@ -474,7 +492,52 @@ No connection. Showing status from 13:20.
 <ul>
 <li>Draw all four <strong>before</strong> you build the component.</li>
 <li>Everybody remembers the success state. People get lost in the other three.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><span>10</span></div></section><section class="slide section"><h2>Interface text</h2><div class="body"><p>Words are part of the component.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><span>11</span></div></section><section class="slide "><h2>Buttons say what happens</h2><div class="body"><table>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>11</b></div></section><section class="slide ex small dense"><div class="time">Example</div><h2>One component, six rows: the machine row</h2><div class="body"><div class="pair">
+<div class="phone m3 short wideph">
+<md-list>
+<md-list-item><div slot="headline">Machine 3</div><div slot="supporting-text">Floor 1</div><b slot="end" style="color:#1d6b43">Free</b></md-list-item>
+<md-list-item><div slot="headline">Machine 1</div><div slot="supporting-text">Floor 1</div><b slot="end">12 min left</b></md-list-item>
+<md-list-item><div slot="headline">Machine 5</div><div slot="supporting-text">Floor 2. Finished 16 min ago</div><b slot="end">Clothes inside</b></md-list-item>
+<md-list-item><div slot="headline">Machine 6</div><div slot="supporting-text">Floor 2. Repair on Friday</div><b slot="end" style="color:#a61b1b">Out of order</b></md-list-item>
+<md-list-item><div slot="headline">Machine 8</div><div slot="supporting-text">Floor 2. Last seen 13:20</div><span slot="end">Status unknown</span></md-list-item>
+<md-list-item><div slot="headline">Machine 4 (large loads)</div><div slot="supporting-text">Floor 1. Beside the back stairs</div><b slot="end">38 min left</b></md-list-item>
+</md-list>
+</div>
+<div class="txt">
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Why it exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 and 2</td>
+<td>The states that everybody draws</td>
+</tr>
+<tr>
+<td>3</td>
+<td>O4 saw a finished machine stay full for 16 minutes</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Users need to know until <strong>when</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>We do not know, so we say so</td>
+</tr>
+<tr>
+<td>6</td>
+<td>The <strong>longest text</strong> that we have</td>
+</tr>
+</tbody>
+</table>
+<p><strong>One component, not six.</strong> The place of the name, the place, and the status never changes. Only the words change.</p>
+<p>Test with the longest text and with the worst day before you call it finished.</p>
+</div>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>12</b><span>Source: Frost, 2016; Nielsen Norman Group, 2021</span></div></section><section class="slide section"><h2>Interface text</h2><div class="body"><p>Words are part of the component.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>13</b></div></section><section class="slide "><h2>Buttons say what happens</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Weak</th>
@@ -505,7 +568,50 @@ No connection. Showing status from 13:20.
 </tr>
 </tbody>
 </table>
-<p><strong>Test:</strong> cover the rest of the screen. Do you know what the button does?</p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><span>12</span></div></section><section class="slide "><h2>Error text: what happened, and what to do now</h2><div class="body"><table>
+<p><strong>Test:</strong> cover the rest of the screen. Do you know what the button does?</p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>14</b><span>Source: Podmajersky, 2019</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>A small word list for the whole team</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>We say</th>
+<th>We do not say</th>
+<th>Because</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A machine that nobody uses</td>
+<td>Free</td>
+<td>Idle, Available, Vacant</td>
+<td>Two students asked "Is it free?" (P1, P3)</td>
+</tr>
+<tr>
+<td>Tell me later</td>
+<td>Set a reminder</td>
+<td>Subscribe, Notify, Alert me</td>
+<td>One action, one name on every screen</td>
+</tr>
+<tr>
+<td>It does not work</td>
+<td>Out of order</td>
+<td>Fault, Error state</td>
+<td>The same words are on the machine</td>
+</tr>
+<tr>
+<td>Old information</td>
+<td>Updated 14:05</td>
+<td>Synced, Refreshed</td>
+<td>Everybody can read a clock time</td>
+</tr>
+<tr>
+<td>Something failed on our side</td>
+<td>We could not save it</td>
+<td>You entered it wrong</td>
+<td>Do not blame people</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to use it:</strong> keep it in <code>DESIGN.md</code>. Give it to every member <strong>and</strong> to the AI tool. When a new word appears on a screen, ask: is it a new idea, or an old idea with a second name?</p>
+<p><span class="cap">Fictional example</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>15</b><span>Source: Podmajersky, 2019</span></div></section><section class="slide "><h2>Error text: what happened, and what to do now</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Weak</th>
@@ -531,7 +637,55 @@ No connection. Showing status from 13:20.
 <li>Do not blame: "You entered the wrong number."</li>
 <li>Do not joke. People are already annoyed.</li>
 <li>Never remove what they typed.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><span>13</span></div></section><section class="slide activity"><div class="time">8 minutes</div><h2>Write the text for four states</h2><div class="body"><p>Component: <strong>my reminders</strong> (a list).</p>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>16</b><span>Source: Nielsen Norman Group, 2023</span></div></section><section class="slide ex small dense"><div class="time">Example</div><h2>Repair a whole message, not only one word</h2><div class="body"><div class="pair">
+<div class="phone m3 short">
+<h4 style="color:#a61b1b">
+ERROR!
+</h4>
+<p>
+Operation failed (code 0x17). Invalid state. Are you sure you want to abort?
+</p>
+<p><md-filled-button>Yes</md-filled-button> <md-filled-button>No</md-filled-button> <md-filled-button>Cancel</md-filled-button></p>
+</div>
+<div class="phone m3 short">
+<h4>
+Your reminder is not set yet
+</h4>
+<p>
+There is no internet connection. We kept your choice: <b>Machine 1, 14:17</b>.
+</p>
+<p><md-filled-button>Try again</md-filled-button> <md-text-button>Leave without a reminder</md-text-button></p>
+</div>
+<div class="txt">
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Left</th>
+<th>Right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What happened?</td>
+<td>A code</td>
+<td>No internet</td>
+</tr>
+<tr>
+<td>What is safe?</td>
+<td>Not said</td>
+<td>Your choice</td>
+</tr>
+<tr>
+<td>What can I do?</td>
+<td>Yes to what?</td>
+<td>Two clear actions</td>
+</tr>
+</tbody>
+</table>
+<p>Read only the <strong>buttons</strong>. On the right, you still understand the message. On the left, you do not.</p>
+</div>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>17</b><span>Source: Nielsen Norman Group, 2023</span></div></section><section class="slide activity"><div class="time">8 minutes</div><h2>Write the text for four states</h2><div class="body"><p>Component: <strong>my reminders</strong> (a list).</p>
 <p>Write the text for:</p>
 <ol type="1">
 <li>Empty: the user has never set a reminder</li>
@@ -539,7 +693,7 @@ No connection. Showing status from 13:20.
 <li>Error: no connection</li>
 <li>Success: one reminder, 12 minutes left</li>
 </ol>
-<p>Exchange with another pair. For each text, ask: <strong>do I know what to do next?</strong></p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><span>14</span></div></section><section class="slide section"><h2>Documentation</h2><div class="body"><p>If it is not written down, it is a habit of one person.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><span>15</span></div></section><section class="slide small"><h2>One page for each component</h2><div class="body"><table>
+<p>Exchange with another pair. For each text, ask: <strong>do I know what to do next?</strong></p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>18</b></div></section><section class="slide section"><h2>Documentation</h2><div class="body"><p>If it is not written down, it is a habit of one person.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>19</b></div></section><section class="slide small"><h2>One page for each component</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Field</th>
@@ -580,7 +734,30 @@ No connection. Showing status from 13:20.
 <td>Do show unknown as "Status unknown". Don't leave it empty</td>
 </tr>
 </tbody>
-</table></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><span>16</span></div></section><section class="slide "><h2>Anatomy of a component</h2><div class="body"><div class="anat m3 ui3">
+</table></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>20</b><span>Source: GOV.UK Design System</span></div></section><section class="slide ex small dense"><div class="time">Example</div><h2>The same names in the document, in Figma, and in code</h2><div class="body"><div class="two">
+<div class="col">
+<h3 id="in-design.md">In DESIGN.md</h3>
+<p>Component: <strong>machine row</strong></p>
+<p>Status: <code>free</code>, <code>in-use</code>, <code>out-of-order</code>, <code>unknown</code></p>
+<h3 id="in-figma">In Figma</h3>
+<p>Component: <strong>machine-row</strong></p>
+<p>Variant property <strong>status</strong>: free, in-use, out-of-order, unknown</p>
+</div>
+<div class="col">
+<h3 id="in-html">In HTML</h3>
+<div class="sourceCode" id="cb1"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">button</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;machine-row&quot;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ot">        data-status</span><span class="op">=</span><span class="st">&quot;in-use&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;name&quot;</span><span class="dt">&gt;</span>Machine 1<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;floor&quot;</span><span class="dt">&gt;</span>Floor 1<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;status&quot;</span><span class="dt">&gt;</span>12 min left<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span></code></pre></div>
+<h3 id="in-css">In CSS</h3>
+<div class="sourceCode" id="cb2"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.machine-row</span><span class="ex">[</span><span class="ss">data-status</span><span class="op">=</span><span class="st">&quot;free&quot;</span><span class="ex">]</span> <span class="fu">.status</span> {</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">color</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--color-success</span><span class="fu">)</span><span class="op">;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+</div>
+</div>
+<p><strong>Why:</strong> a teammate or an AI tool can move between the four places without guessing. The whole row is <strong>one</strong> <code>button</code>, so the keyboard works without extra code.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>21</b><span>Source: GOV.UK Design System; Frost, 2016</span></div></section><section class="slide "><h2>Anatomy of a component</h2><div class="body"><div class="anat m3 ui3">
 <svg viewBox="0 0 1130 252" width="1130" height="252" role="img" aria-label="Anatomy of a machine row: name, location, status, time, and one touch area">
 <text x="178" y="60" font-size="21" text-anchor="end" fill="#1e2a2a" font-weight="700">Name</text><text x="178" y="86" font-size="18" text-anchor="end" fill="#55645f" font-weight="400">--color-text, bold</text><path d="M190 60L310.9 113.9" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="320,118 305.3,119.1 311.0,106.3" fill="#1f7a6d"/><text x="178" y="214" font-size="21" text-anchor="end" fill="#1e2a2a" font-weight="700">Location</text><text x="178" y="240" font-size="18" text-anchor="end" fill="#55645f" font-weight="400">--color-muted</text><path d="M190 214L310.5 175.1" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="320,172 309.8,182.7 305.5,169.3" fill="#1f7a6d"/><text x="952" y="60" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">Status in words</text><text x="952" y="86" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">--color-success</text><path d="M940 60L819.1 113.9" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="810,118 819.0,106.3 824.7,119.1" fill="#1f7a6d"/><text x="952" y="214" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">Time</text><text x="952" y="240" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">24-hour format</text><path d="M940 214L819.6 178.8" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="810,176 824.4,172.9 820.5,186.4" fill="#1f7a6d"/><rect x="292" y="82" width="546" height="126" rx="0" fill="none" stroke="#a8431f" stroke-width="2" stroke-dasharray="7 6"/><text x="565" y="64" font-size="19" text-anchor="middle" fill="#a8431f" font-weight="700">Whole row is one button</text><text x="565" y="238" font-size="20" text-anchor="middle" fill="#1f7a6d" font-weight="400">Screen reader: "Machine 3, floor 1, free"</text>
 </svg>
@@ -602,24 +779,27 @@ Floor 1
 <ul>
 <li>Draw this picture first. Then the documentation table is easy to fill in.</li>
 <li>The label for a screen reader is a part too, although nobody sees it.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><span>17</span></div></section><section class="slide "><h2>A design system also guides AI</h2><div class="body"><ul>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>22</b><span>Source: GOV.UK Design System</span></div></section><section class="slide "><h2>A design system also guides AI</h2><div class="body"><ul>
 <li>With documented components, you can say: <strong>"Use only the components in DESIGN.md section 4."</strong></li>
 <li>AI is good at finding <strong>near duplicates</strong>: "List every button style in our screens and count them."</li>
 <li>AI likes to <strong>create a new component</strong> for each screen. Reject it, unless there is a reason in the decision log.</li>
 </ul>
-<p>Large public systems, such as Material Design or the GOV.UK Design System, are useful for studying <strong>how to document</strong>. Copying their look gives you their identity, not yours.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><span>18</span></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
+<p>Large public systems, such as Material Design or the GOV.UK Design System, are useful for studying <strong>how to document</strong>. Copying their look gives you their identity, not yours.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>23</b></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
 <li>A design system is shared decisions, not a picture library.</li>
 <li>Find parts in real screens, then build from tokens upward.</li>
 <li>Design all the states: focus, empty, and error too.</li>
 <li>Buttons name the result. Errors explain the next step.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><span>19</span></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>24</b></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
 <li>Frost, B. (2016). Atomic design. ISBN 9780998296609. atomicdesign.bradfrost.com <span class="mut">Used for: atoms to pages.</span></li>
 <li>Podmajersky, T. (2019). Strategic writing for UX. ISBN 9781492049395 <span class="mut">Used for: interface text.</span></li>
 <li>Nielsen Norman Group. (2023). Error-message guidelines. nngroup.com/articles/error-message-guidelines <span class="mut">Used for: error messages.</span></li>
 <li>GOV.UK Design System. Error message. design-system.service.gov.uk/components/error-message <span class="mut">Used for: how to document a component.</span></li>
 <li>Google. Material Design 3: Components. m3.material.io/components. Components shown: Material Web 2.5.0, Apache License 2.0, github.com/material-components/material-web <span class="mut">Used for: UI components on the slides.</span></li>
+<li>Frost, B. (2013). Interface inventory. bradfrost.com/blog/post/interface-inventory <span class="mut">Used for: collecting what you have.</span></li>
+<li>Nielsen Norman Group. (2025). Button states: Communicate interaction. nngroup.com/articles/button-states-communicate-interaction <span class="mut">Used for: button states.</span></li>
+<li>Nielsen Norman Group. (2021). Designing empty states in complex applications: 3 guidelines. nngroup.com/articles/empty-state-interface-design <span class="mut">Used for: empty states.</span></li>
 </ol>
-<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked on 23 December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><span>20</span></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
+<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked in December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 11</span><b>25</b></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
   var s = [].slice.call(document.querySelectorAll('.slide')), i = 0;
   var st = document.getElementById('stage');
   function fit() {

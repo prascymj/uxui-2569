@@ -15,12 +15,16 @@ body{position:fixed;inset:0}
 .slide li>p{margin:0}
 .body{flex:1;min-height:0}
 .foot{position:absolute;left:72px;right:72px;bottom:18px;font-size:15px;color:var(--mut);display:flex;gap:18px}
-.foot span+span{font-weight:700;color:var(--ink)}
+.foot b{color:var(--ink)}
 table{border-collapse:collapse;width:100%;font-size:25px;line-height:1.35;margin:0 0 14px}
 th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
 th{border-bottom:2px solid var(--ink)}
 .small table{font-size:22px}
 .small{font-size:24px}
+.dense{font-size:22px}
+.dense table{font-size:20px}
+.dense th,.dense td{padding:6px 14px 6px 0}
+.dense pre{font-size:18px;padding:12px 16px}
 .sched .two{gap:40px;grid-template-columns:1.06fr 1fr}
 .sched table{font-size:19px;line-height:1.3}
 .sched th,.sched td{padding:7px 10px 7px 0}
@@ -39,7 +43,8 @@ th{border-bottom:2px solid var(--ink)}
 .section p{font-size:27px;color:var(--mut);max-width:900px}
 .activity{background:#fdf6f2}
 .activity .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc2);color:var(--acc2);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
-.activity h2{padding-right:170px}
+.activity h2,.ex h2{padding-right:170px}
+.ex .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc);color:var(--acc);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
 .activity li::marker{color:var(--acc2)}
 .big{font-size:36px;line-height:1.4}
 .mut{color:var(--mut)}
@@ -70,12 +75,13 @@ svg text{font-family:var(--font)}
 .pair>div{flex:none}
 .pair>.txt{flex:1}
 figure{margin:6px 0 0}
-figure+ul{margin-top:18px}
+.slide figure+ul,.slide figure+p{margin-top:16px}
+.wideph{width:330px}
 figure svg{display:block}
 figcaption{font-size:20px;line-height:1.4;margin-top:8px}
 figcaption .src{color:var(--mut)}
-.refs .body{font-size:20px;line-height:1.42}
-.refs li{overflow-wrap:anywhere;margin-bottom:12px}
+.refs .body{font-size:17px;line-height:1.36}
+.refs li{overflow-wrap:anywhere;margin-bottom:7px}
 .fc{display:block;font-size:20px;line-height:1.4;margin-top:12px}
 .cell p{margin:0}
 .demo{display:flex;flex-direction:column;justify-content:center;background:var(--soft);padding:10px 16px;font-size:18px;line-height:1.35}
@@ -181,6 +187,7 @@ figcaption .src{color:var(--mut)}
 .q4>.cell>p{font-size:19px;line-height:1.4;text-align:center}
 .q4 .scr{height:282px;margin-bottom:8px}
 .q4 .scr p{margin:0 0 6px}
+.q4.tall .scr{height:270px}
 .q4 .scr.mid{display:flex;justify-content:center;align-items:center}
 .q4 .scr md-filled-button,.q4 .scr md-outlined-button{margin-top:14px}
 .q4 .n{font-size:38px;font-weight:700;line-height:1.2}
@@ -244,7 +251,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tbody>
 </table>
 <p>Each team has <strong>15 minutes</strong>: 8 to present, 5 for questions, 2 to change.</p>
-<p>Your work does not have to be finished. It has to be <strong>honest</strong>.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><span>2</span></div></section><section class="slide "><h2>Eight minutes, five parts</h2><div class="body"><table>
+<p>Your work does not have to be finished. It has to be <strong>honest</strong>.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><b>2</b></div></section><section class="slide "><h2>Eight minutes, five parts</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Part</th>
@@ -288,7 +295,18 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <figcaption>
 <b>How to read it:</b> a wider box means more time. Half of your time goes to decisions and the prototype.
 </figcaption>
-</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><span>3</span></div></section><section class="slide "><h2>Tell the reason, not the list</h2><div class="body"><div class="two">
+</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><b>3</b></div></section><section class="slide ex"><div class="time">Example</div><h2>The same slide, made twice</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 306" width="1130" height="306" role="img" aria-label="Two versions of a research slide: nine lines of small text, or one sentence with one quote and one number">
+<text x="0" y="22" font-size="21" text-anchor="start" fill="#a8431f" font-weight="700">Weak</text><text x="580" y="22" font-size="21" text-anchor="start" fill="#1f7a6d" font-weight="700">Better</text><rect x="1" y="32" width="540" height="270" rx="0" fill="#fff" stroke="#33413f" stroke-width="2" stroke-dasharray="none"/><rect x="581" y="32" width="546" height="270" rx="0" fill="#fff" stroke="#33413f" stroke-width="2" stroke-dasharray="none"/><text x="20" y="62" font-size="22" text-anchor="start" fill="#1e2a2a" font-weight="700">User Research Results</text><text x="20" y="90" font-size="15" text-anchor="start" fill="#1e2a2a" font-weight="400">- We did interviews with 3 students in January</text><text x="20" y="113" font-size="15" text-anchor="start" fill="#1e2a2a" font-weight="400">- Most students think laundry takes a lot of time and effort</text><text x="20" y="136" font-size="15" text-anchor="start" fill="#1e2a2a" font-weight="400">- Some students go down to the laundry room many times</text><text x="20" y="159" font-size="15" text-anchor="start" fill="#1e2a2a" font-weight="400">- Students would like to have more information</text><text x="20" y="182" font-size="15" text-anchor="start" fill="#1e2a2a" font-weight="400">- We also observed the laundry room for one evening</text><text x="20" y="205" font-size="15" text-anchor="start" fill="#1e2a2a" font-weight="400">- There are 8 machines on two floors of the building</text><text x="20" y="228" font-size="15" text-anchor="start" fill="#1e2a2a" font-weight="400">- Students use LINE to talk with their friends</text><text x="20" y="251" font-size="15" text-anchor="start" fill="#1e2a2a" font-weight="400">- Our persona is May, she is 20 years old</text><text x="20" y="274" font-size="15" text-anchor="start" fill="#1e2a2a" font-weight="400">- Therefore an application is needed</text><text x="604" y="72" font-size="27" text-anchor="start" fill="#1e2a2a" font-weight="700">They go down without knowing</text><text x="604" y="126" font-size="23" text-anchor="start" fill="#1e2a2a" font-weight="400">"I went down three times last</text><text x="604" y="157" font-size="23" text-anchor="start" fill="#1e2a2a" font-weight="400">night. All full."</text><text x="604" y="184" font-size="17" text-anchor="start" fill="#55645f" font-weight="400">P1, floor 4</text><circle cx="626" cy="228" r="17" fill="#a8431f"/><path d="M604 280q0-28 22-28q22 0 22 28" fill="none" stroke="#a8431f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="682" cy="228" r="17" fill="#a8431f"/><path d="M660 280q0-28 22-28q22 0 22 28" fill="none" stroke="#a8431f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="738" cy="228" r="17" fill="#a8431f"/><path d="M716 280q0-28 22-28q22 0 22 28" fill="none" stroke="#a8431f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="780" y="236" font-size="22" text-anchor="start" fill="#1e2a2a" font-weight="700">3 of 3 had at least one</text><text x="780" y="266" font-size="22" text-anchor="start" fill="#1e2a2a" font-weight="700">failed trip last week</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> both slides use the same interviews. Look at each one for five seconds, then close your eyes. (Fictional example.)
+</figcaption>
+</figure>
+<ul>
+<li>The heading on the right is a <strong>sentence</strong>. People who only read headings still get the story.</li>
+<li>One idea for each slide. The other four ideas on the left are four other slides, or they are cut.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><b>4</b><span>Source: Duarte, 2008</span></div></section><section class="slide "><h2>Tell the reason, not the list</h2><div class="body"><div class="two">
 <div class="col">
 <p><span class="bad">Weak</span></p>
 <p>"This is our home page. Here is the menu. Here is the button. The color is green."</p>
@@ -307,21 +325,134 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <figcaption>
 <b>How to read it:</b> say the green words aloud from left to right. They turn a list of screens into a story with reasons. <span class="src">Fictional example.</span>
 </figcaption>
-</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><span>4</span></div></section><section class="slide "><h2>Rules for the audience</h2><div class="body"><p>Each student writes feedback for <strong>every team</strong>, on paper or in the form:</p>
+</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><b>5</b><span>Source: Nielsen Norman Group, 2024</span></div></section><section class="slide ex small dense"><div class="time">Example</div><h2>A decision slide that you can copy</h2><div class="body"><div class="pair">
+<div class="phone m3 short">
+<h4>
+A. Number first
+</h4>
+<div class="m-num">
+2 free
+</div>
+<p>
+of 8 machines<br>Next free: 14:17
+</p>
+<p>
+<b class="good">We chose this</b>
+</p>
+</div>
+<div class="phone m3 short">
+<h4>
+B. Time first
+</h4>
+<div class="m-num">
+14:17
+</div>
+<p>
+Machine 1 will be free
+</p>
+<p>
+<b class="bad">Not this</b>
+</p>
+</div>
+<section id="is-it-full-comes-first" class="txt">
+<h3>"Is it full?" comes first</h3>
+<p><strong>Evidence:</strong> 3 of 3 students asked "Is it full?" before anything else (P1, P2, P3).</p>
+<p><strong>Decision:</strong> the number is the largest thing on the screen.</p>
+<p><strong>Rejected:</strong> time first. In a quick check, 2 of 4 people read 14:17 as the time <strong>now</strong>.</p>
+<p><strong>Still unknown:</strong> do people trust the number when it is 5 minutes old? We test this next week.</p>
+</section>
+</div>
+<p>It takes 60 seconds to say. The row in the decision log has the same four parts, so you only copy it. <span class="mut">Fictional example.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><b>6</b><span>Source: Nielsen Norman Group, 2024</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>The first 90 seconds, word by word</h2><div class="body"><p><strong>0:00</strong> "Last Tuesday, a student on floor 4 carried her laundry down three times. Every time, all eight machines were busy."</p>
+<p><strong>0:12</strong> "We are team Basket. We talked with three students and watched the room for one evening. All three told us the same thing: they go down <strong>without knowing</strong>."</p>
+<p><strong>0:30</strong> "So our problem is this. Students on upper floors need to know whether a trip is worth making, because they lose time on failed trips and depend on friends for news."</p>
+<p><strong>0:50</strong> "This is May. She represents what we heard. Look at step 2 in her journey: she decides with no information. The anger comes at step 4, but the <strong>cause</strong> is at step 2."</p>
+<p><strong>1:20</strong> "So everything that you will see now is about one moment: May, in her room, with a full basket."</p>
+<ul>
+<li>It starts with a <strong>person</strong>, not with the title, the agenda, or the names of the members.</li>
+<li>No sentence begins with "This is our home page".</li>
+<li>90 seconds is about 150 to 200 words. Write it, read it aloud, and use a clock.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><b>7</b><span>Source: Nielsen Norman Group, 2024</span></div></section><section class="slide "><h2>Rules for the audience</h2><div class="body"><p>Each student writes feedback for <strong>every team</strong>, on paper or in the form:</p>
 <ol type="1">
 <li><strong>Keep:</strong> one thing that works, and why</li>
 <li><strong>Question:</strong> one thing you did not understand</li>
 <li><strong>Change:</strong> one suggestion, connected to the user</li>
 </ol>
 <p>Remember Week 9: what I see, who it affects, why it matters, and a question or idea.</p>
-<p>"Nice colors" is not feedback. "I could not read the time from the back of the room" is.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><span>5</span></div></section><section class="slide "><h2>Questions we will ask every team</h2><div class="body"><ul>
+<p>"Nice colors" is not feedback. "I could not read the time from the back of the room" is.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><b>8</b><span>Source: Connor and Irizarry, 2015</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>A finished feedback form</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Team: Basket</th>
+<th>Not useful</th>
+<th>Useful</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Keep</strong></td>
+<td>"Good job!"</td>
+<td>The number is readable from the back row. May gets her answer in one second</td>
+</tr>
+<tr>
+<td><strong>Question</strong></td>
+<td>"Why this app?"</td>
+<td>When nothing is free, what happens after I set the reminder? I did not see that screen</td>
+</tr>
+<tr>
+<td><strong>Change</strong></td>
+<td>"Better colors"</td>
+<td>"Continue" does not say that it sets a reminder. May could leave without one. Could the button say it?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>It takes about one minute.</strong> Write "Keep" during the demonstration, and the other two during the questions.</p>
+<ul>
+<li>Write about the <strong>screen</strong> or the <strong>user</strong>, never about the speaker.</li>
+<li>If you have no question, write down what you would tell a friend about this project in one sentence. If you cannot, that is your question.</li>
+</ul>
+<p><span class="cap">Fictional example</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><b>9</b><span>Source: Connor and Irizarry, 2015</span></div></section><section class="slide "><h2>Questions we will ask every team</h2><div class="body"><ul>
 <li>Why does this screen look like this? <strong>Show the row in your decision log.</strong></li>
 <li>Which feature did you remove, and why?</li>
 <li>Who cannot use this design yet?</li>
 <li>What did AI suggest that you did not accept?</li>
 <li>What will the first test show you?</li>
 </ul>
-<p>Any member may be asked. "Another member did that part" is not an answer.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><span>6</span></div></section><section class="slide section"><h2>Presentations</h2><div class="body"><p>Team name, project title, and one sentence about the user. Then start.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><span>7</span></div></section><section class="slide "><h2>After the last team: from feedback to a plan</h2><div class="body"><ol type="1">
+<p>Any member may be asked. "Another member did that part" is not an answer.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><b>10</b></div></section><section class="slide ex small"><div class="time">Example</div><h2>Weak and strong answers to the same question</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Weak answer</th>
+<th>Strong answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Why does this screen look like this?</td>
+<td>"It looks clean."</td>
+<td>"Row 7 in our log. Three of three asked 'Is it full?' first. We also tried the time first."</td>
+</tr>
+<tr>
+<td>Which feature did you remove?</td>
+<td>"None. Everything is important."</td>
+<td>"Booking. P2 never plans, and nobody can remove people who do not come."</td>
+</tr>
+<tr>
+<td>Who cannot use this yet?</td>
+<td>"Everyone can use it."</td>
+<td>"People without a phone. We have an idea for a light in the corridor, but it is not built."</td>
+</tr>
+<tr>
+<td>What did AI suggest that you did not accept?</td>
+<td>"We did not use AI much."</td>
+<td>"It added 'Hurry! Machines fill up fast'. We removed it, because it is invented pressure."</td>
+</tr>
+<tr>
+<td>What will the first test show?</td>
+<td>"That it works."</td>
+<td>"If people trust an old number. We think that 2 of 5 will not."</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The pattern:</strong> a number or a code, a decision, and an honest limit. "We do not know yet, and this is how we will find out" is also a strong answer.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><b>11</b><span>Source: Nielsen Norman Group, 2024; Connor and Irizarry, 2015</span></div></section><section class="slide section"><h2>Presentations</h2><div class="body"><p>Team name, project title, and one sentence about the user. Then start.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><b>12</b></div></section><section class="slide "><h2>After the last team: from feedback to a plan</h2><div class="body"><ol type="1">
 <li>Put all comments on one table. Group the same ones.</li>
 <li>Mark each group: <strong>evidence</strong> from users, <strong>expert</strong> opinion, or <strong>taste</strong>.</li>
 <li>Rate severity from 1 to 4.</li>
@@ -357,7 +488,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tr>
 </tbody>
 </table>
-<p>You do not have to accept every comment. You have to <strong>answer</strong> each one.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><span>8</span></div></section><section class="slide "><h2>Next week there is no class</h2><div class="body"><p><strong>Week 14 is self-directed</strong> for both sections (Songkran).</p>
+<p>You do not have to accept every comment. You have to <strong>answer</strong> each one.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><b>13</b><span>Source: Nielsen, 1994; Connor and Irizarry, 2015</span></div></section><section class="slide "><h2>Next week there is no class</h2><div class="body"><p><strong>Week 14 is self-directed</strong> for both sections (Songkran).</p>
 <table>
 <thead>
 <tr>
@@ -384,16 +515,19 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tr>
 </tbody>
 </table>
-<p>Read the <strong>Week 14 learning pack</strong> before you start.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><span>9</span></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
+<p>Read the <strong>Week 14 learning pack</strong> before you start.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><b>14</b></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
 <li>Show reasons and evidence, not a tour of the screens.</li>
 <li>Give feedback that a team can use tomorrow.</li>
 <li>Turn comments into a short plan with owners and dates.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><span>10</span></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><b>15</b></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
 <li>Connor, A., &amp; Irizarry, A. (2015). Discussing design: Improving communication and collaboration through critique. ISBN 9781491902400 <span class="mut">Used for: feedback and critique.</span></li>
 <li>Nielsen, J. (1994). Severity ratings for usability problems. Nielsen Norman Group. nngroup.com/articles/how-to-rate-the-severity-of-usability-problems <span class="mut">Used for: severity.</span></li>
 <li>Rubin, J., &amp; Chisnell, D. (2008). Handbook of usability testing (2nd ed.). ISBN 9780470185483 <span class="mut">Used for: using test results.</span></li>
+<li>Duarte, N. (2008). slide:ology: The art and science of creating great presentations. ISBN 9780596522346 <span class="mut">Used for: slides people can read.</span></li>
+<li>Nielsen Norman Group. (2024). Storytelling in UX work: Study guide. nngroup.com/articles/storytelling-study-guide <span class="mut">Used for: telling a design story.</span></li>
+<li>Rogers, Y., Sharp, H., &amp; Preece, J. (2023). Interaction design: Beyond human-computer interaction (6th ed.). ISBN 9781119901099 <span class="mut">Used for: design process.</span></li>
 </ol>
-<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked on 23 December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><span>11</span></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
+<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked in December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 13</span><b>16</b></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
   var s = [].slice.call(document.querySelectorAll('.slide')), i = 0;
   var st = document.getElementById('stage');
   function fit() {

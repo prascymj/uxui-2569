@@ -15,12 +15,16 @@ body{position:fixed;inset:0}
 .slide li>p{margin:0}
 .body{flex:1;min-height:0}
 .foot{position:absolute;left:72px;right:72px;bottom:18px;font-size:15px;color:var(--mut);display:flex;gap:18px}
-.foot span+span{font-weight:700;color:var(--ink)}
+.foot b{color:var(--ink)}
 table{border-collapse:collapse;width:100%;font-size:25px;line-height:1.35;margin:0 0 14px}
 th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
 th{border-bottom:2px solid var(--ink)}
 .small table{font-size:22px}
 .small{font-size:24px}
+.dense{font-size:22px}
+.dense table{font-size:20px}
+.dense th,.dense td{padding:6px 14px 6px 0}
+.dense pre{font-size:18px;padding:12px 16px}
 .sched .two{gap:40px;grid-template-columns:1.06fr 1fr}
 .sched table{font-size:19px;line-height:1.3}
 .sched th,.sched td{padding:7px 10px 7px 0}
@@ -39,7 +43,8 @@ th{border-bottom:2px solid var(--ink)}
 .section p{font-size:27px;color:var(--mut);max-width:900px}
 .activity{background:#fdf6f2}
 .activity .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc2);color:var(--acc2);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
-.activity h2{padding-right:170px}
+.activity h2,.ex h2{padding-right:170px}
+.ex .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc);color:var(--acc);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
 .activity li::marker{color:var(--acc2)}
 .big{font-size:36px;line-height:1.4}
 .mut{color:var(--mut)}
@@ -70,12 +75,13 @@ svg text{font-family:var(--font)}
 .pair>div{flex:none}
 .pair>.txt{flex:1}
 figure{margin:6px 0 0}
-figure+ul{margin-top:18px}
+.slide figure+ul,.slide figure+p{margin-top:16px}
+.wideph{width:330px}
 figure svg{display:block}
 figcaption{font-size:20px;line-height:1.4;margin-top:8px}
 figcaption .src{color:var(--mut)}
-.refs .body{font-size:20px;line-height:1.42}
-.refs li{overflow-wrap:anywhere;margin-bottom:12px}
+.refs .body{font-size:17px;line-height:1.36}
+.refs li{overflow-wrap:anywhere;margin-bottom:7px}
 .fc{display:block;font-size:20px;line-height:1.4;margin-top:12px}
 .cell p{margin:0}
 .demo{display:flex;flex-direction:column;justify-content:center;background:var(--soft);padding:10px 16px;font-size:18px;line-height:1.35}
@@ -181,6 +187,7 @@ figcaption .src{color:var(--mut)}
 .q4>.cell>p{font-size:19px;line-height:1.4;text-align:center}
 .q4 .scr{height:282px;margin-bottom:8px}
 .q4 .scr p{margin:0 0 6px}
+.q4.tall .scr{height:270px}
 .q4 .scr.mid{display:flex;justify-content:center;align-items:center}
 .q4 .scr md-filled-button,.q4 .scr md-outlined-button{margin-top:14px}
 .q4 .n{font-size:38px;font-weight:700;line-height:1.2}
@@ -240,7 +247,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </ul>
 <p><strong>Lab:</strong> form a team, set up tools, evaluate a real screen</p>
 </section>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>2</span></div></section><section class="slide section"><h2>How this course works</h2><div class="body"><p>Schedule, grades, and rules. Everything here is also in the course syllabus page.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>3</span></div></section><section class="slide "><h2>Course details</h2><div class="body"><table>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>2</b></div></section><section class="slide section"><h2>How this course works</h2><div class="body"><p>Schedule, grades, and rules. Everything here is also in the course syllabus page.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>3</b></div></section><section class="slide "><h2>Course details</h2><div class="body"><table>
 <tbody>
 <tr>
 <td>Course</td>
@@ -276,7 +283,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tr>
 </tbody>
 </table>
-<p>You also need about <strong>5 hours of your own time each week</strong>: interviews, team work, and reading.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>4</span></div></section><section class="slide small"><h2>Fifteen weeks, one team project</h2><div class="body"><table>
+<p>You also need about <strong>5 hours of your own time each week</strong>: interviews, team work, and reading.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>4</b></div></section><section class="slide small"><h2>Fifteen weeks, one team project</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Weeks</th>
@@ -312,7 +319,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tr>
 </tbody>
 </table>
-<p><strong>No class in Weeks 4, 8, and 14.</strong> Both sections study from a learning pack and submit work by Sunday.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>5</span></div></section><section class="slide sched"><h2>Schedule: 12 weeks in class, 3 weeks of self-study</h2><div class="body"><div class="two">
+<p><strong>No class in Weeks 4, 8, and 14.</strong> Both sections study from a learning pack and submit work by Sunday.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>5</b></div></section><section class="slide sched"><h2>Schedule: 12 weeks in class, 3 weeks of self-study</h2><div class="body"><div class="two">
 <div class="col">
 <table>
 <thead>
@@ -433,7 +440,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </div>
 </div>
 <p><strong>Midterm:</strong> Fri 5 March 2027, 09:00 to 12:00 (Weeks 1 to 8)</p>
-<p><strong>Final:</strong> Thu 6 May 2027, 09:00 to 12:00</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>6</span></div></section><section class="slide small"><h2>How you are graded</h2><div class="body"><div class="two wide">
+<p><strong>Final:</strong> Thu 6 May 2027, 09:00 to 12:00</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>6</b></div></section><section class="slide small"><h2>How you are graded</h2><div class="body"><div class="two wide">
 <div class="col">
 <table>
 <thead>
@@ -527,7 +534,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tbody>
 </table>
 </div>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>7</span></div></section><section class="slide small"><h2>Rules you need to know today</h2><div class="body"><table>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>7</b></div></section><section class="slide small"><h2>Rules you need to know today</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Rule</th>
@@ -564,7 +571,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <td>Ask by email first. When the instructor says yes, send a Google Calendar invitation, every time. No invitation means the meeting is not confirmed</td>
 </tr>
 </tbody>
-</table></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>8</span></div></section><section class="slide "><h2>You may use AI, with three rules</h2><div class="body"><ol type="1">
+</table></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>8</b></div></section><section class="slide "><h2>You may use AI, with three rules</h2><div class="body"><ol type="1">
 <li><strong>Log it:</strong> what you asked for, and what you kept or changed</li>
 <li><strong>Check it:</strong> compare the result with your evidence</li>
 <li><strong>Explain it:</strong> work that you cannot explain earns no credit</li>
@@ -591,13 +598,13 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tr>
 </tbody>
 </table>
-<p>Look for the section <strong>Using AI</strong> in your lab guide each week.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>9</span></div></section><section class="slide activity"><div class="time">5 minutes</div><h2>Think of an app you stopped using</h2><div class="body"><ol type="1">
+<p>Look for the section <strong>Using AI</strong> in your lab guide each week.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>9</b></div></section><section class="slide activity"><div class="time">5 minutes</div><h2>Think of an app you stopped using</h2><div class="body"><ol type="1">
 <li>Write down the name of the app.</li>
 <li>Write the moment you gave up. What were you trying to do?</li>
 <li>Tell the person next to you.</li>
 <li>Keep this A4 paper. You hand it in at the end of the lecture.</li>
 </ol>
-<p>Then decide together: was the problem <strong>how it looked</strong>, or <strong>what happened when you used it</strong>?</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>10</span></div></section><section class="slide small"><h2>UX is the whole experience, UI is what you touch</h2><div class="body"><table>
+<p>Then decide together: was the problem <strong>how it looked</strong>, or <strong>what happened when you used it</strong>?</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>10</b></div></section><section class="slide small"><h2>UX is the whole experience, UI is what you touch</h2><div class="body"><table>
 <thead>
 <tr>
 <th></th>
@@ -635,7 +642,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <figcaption>
 <b>How to read it:</b> the dashed frame is UX, the green box is UI. A good UI cannot save the boxes around it.
 </figcaption>
-</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>11</span></div></section><section class="slide "><h2>Five layers under every screen</h2><div class="body"><figure>
+</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>11</b><span>Source: Norman, 2013; Rogers et al., 2023</span></div></section><section class="slide "><h2>Five layers under every screen</h2><div class="body"><figure>
 <svg viewBox="0 0 1130 320" width="1130" height="320" role="img" aria-label="Five layers from surface at the top to strategy at the bottom">
 <rect x="250" y="8" width="560" height="52" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="270" y="41" font-size="22" text-anchor="start" fill="#1e2a2a" font-weight="700">Surface</text><text x="410" y="41" font-size="20" text-anchor="start" fill="#55645f" font-weight="400">Color, type, images</text><text x="1120" y="41" font-size="18" text-anchor="end" fill="#1f7a6d" font-weight="400">Week 7</text><rect x="210" y="70" width="640" height="52" rx="0" fill="#fff" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="230" y="103" font-size="22" text-anchor="start" fill="#1e2a2a" font-weight="700">Skeleton</text><text x="390" y="103" font-size="20" text-anchor="start" fill="#55645f" font-weight="400">Where each thing sits on the screen</text><text x="1120" y="103" font-size="18" text-anchor="end" fill="#1f7a6d" font-weight="400">Weeks 6, 9</text><rect x="170" y="132" width="720" height="52" rx="0" fill="#fff" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="190" y="165" font-size="22" text-anchor="start" fill="#1e2a2a" font-weight="700">Structure</text><text x="370" y="165" font-size="20" text-anchor="start" fill="#55645f" font-weight="400">How screens and content connect</text><text x="1120" y="165" font-size="18" text-anchor="end" fill="#1f7a6d" font-weight="400">Week 5</text><rect x="130" y="194" width="800" height="52" rx="0" fill="#fff" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="150" y="227" font-size="22" text-anchor="start" fill="#1e2a2a" font-weight="700">Scope</text><text x="350" y="227" font-size="20" text-anchor="start" fill="#55645f" font-weight="400">Which features, and which not</text><text x="1120" y="227" font-size="18" text-anchor="end" fill="#1f7a6d" font-weight="400">Week 4</text><rect x="90" y="256" width="880" height="52" rx="0" fill="#fff" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="110" y="289" font-size="22" text-anchor="start" fill="#1e2a2a" font-weight="700">Strategy</text><text x="330" y="289" font-size="20" text-anchor="start" fill="#55645f" font-weight="400">What users need, and why we build it</text><text x="1120" y="289" font-size="18" text-anchor="end" fill="#1f7a6d" font-weight="400">Weeks 2 to 4</text><path d="M20 66L1000 66" stroke="#a8431f" stroke-width="2" fill="none" stroke-dasharray="7 6"/><text x="20" y="46" font-size="18" text-anchor="start" fill="#a8431f" font-weight="400">Users see this</text><text x="20" y="92" font-size="18" text-anchor="start" fill="#a8431f" font-weight="400">Hidden</text>
 </svg>
@@ -646,7 +653,44 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <ul>
 <li>UI is mostly the top layer. UX is <strong>all five</strong>.</li>
 <li>This course climbs from the bottom to the top, one layer after another.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>12</span></div></section><section class="slide small"><h2>UI components: the parts every screen is built from</h2><div class="body"><div class="gal m3">
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>12</b><span>Source: Garrett, 2010</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>The five layers, filled in for the laundry app</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What the team decided</th>
+<th>If this layer is wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Surface</td>
+<td>Large dark number on white; one green button</td>
+<td>People see it late, or cannot read it in sunlight</td>
+</tr>
+<tr>
+<td>Skeleton</td>
+<td>The number is at the top, the list is below, the button is near the thumb</td>
+<td>People scroll to find the one thing they came for</td>
+</tr>
+<tr>
+<td>Structure</td>
+<td>One home screen. Tap a machine to see its details</td>
+<td>People open three pages to answer one question</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>Show free machines, set a reminder. <strong>No</strong> booking, <strong>no</strong> chat</td>
+<td>The team spends a month on something nobody opens</td>
+</tr>
+<tr>
+<td>Strategy</td>
+<td>Students upstairs lose time on failed trips. Help them decide before they leave the room</td>
+<td>A beautiful answer to a problem nobody has</td>
+</tr>
+</tbody>
+</table>
+<p>Read it from the bottom row to the top row. Each row only makes sense because of the row under it.</p>
+<p><strong>Try it:</strong> take the app you stopped using. Which layer failed?</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>13</b><span>Source: Garrett, 2010</span></div></section><section class="slide small"><h2>UI components: the parts every screen is built from</h2><div class="body"><div class="gal m3">
 <div class="cell">
 <div class="demo">
 <md-filled-button>Set a reminder</md-filled-button>
@@ -769,7 +813,7 @@ We will not tell you when Machine 1 is done.
 </p>
 </div>
 </div>
-<p><span class="fc"><strong>Try them:</strong> these are real, working components from Google Material 3 (Material Web, Apache 2.0). m3.material.io/components</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>13</span></div></section><section class="slide "><h2>Our example for the semester: the dormitory laundry room</h2><div class="body"><div class="pair">
+<p><span class="fc"><strong>Try them:</strong> these are real, working components from Google Material 3 (Material Web, Apache 2.0). m3.material.io/components</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>14</b><span>Source: Material Design 3</span></div></section><section class="slide "><h2>Our example for the semester: the dormitory laundry room</h2><div class="body"><div class="pair">
 <div class="phone">
 <div class="m3">
 <h4>
@@ -790,10 +834,59 @@ of 8 machines<br>Updated 1 minute ago
 <p><strong>Look at the screen:</strong> which components from the last page can you name?</p>
 <p><span class="mut">The people, quotes, and numbers in this example are invented for teaching. Your project must use real users.</span></p>
 </div>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>14</span></div></section><section class="slide "><h2>User-centered design starts with people, then returns to them</h2><div class="body"><svg viewBox="0 0 1130 300" width="1130" role="img" aria-label="Five stages: empathize, define, ideate, prototype, test, with arrows back from test to every earlier stage">
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>15</b></div></section><section class="slide "><h2>User-centered design starts with people, then returns to them</h2><div class="body"><svg viewBox="0 0 1130 300" width="1130" role="img" aria-label="Five stages: empathize, define, ideate, prototype, test, with arrows back from test to every earlier stage">
 <g font-size="22" fill="#1e2a2a"><g fill="none" stroke="#1f7a6d" stroke-width="2"><rect x="10" y="20" width="190" height="84"/><rect x="240" y="20" width="190" height="84"/><rect x="470" y="20" width="190" height="84"/><rect x="700" y="20" width="190" height="84"/><rect x="930" y="20" width="190" height="84"/><path d="M200 62h32M430 62h32M660 62h32M890 62h32"/></g><g fill="#1f7a6d"><path d="M240 62l-12-7v14zM470 62l-12-7v14zM700 62l-12-7v14zM930 62l-12-7v14z"/></g><g text-anchor="middle" font-weight="700"><text x="105" y="70">Empathize</text><text x="335" y="70">Define</text><text x="565" y="70">Ideate</text><text x="795" y="70">Prototype</text><text x="1025" y="70">Test</text></g><g text-anchor="middle" font-size="18" fill="#55645f"><text x="105" y="134">Learn from users</text><text x="335" y="134">Choose the problem</text><text x="565" y="134">Explore answers</text><text x="795" y="134">Make it testable</text><text x="1025" y="134">Learn again</text><text x="105" y="160">Weeks 2 to 3</text><text x="335" y="160">Weeks 4 to 5</text><text x="565" y="160">Week 6</text><text x="795" y="160">Weeks 7 to 11</text><text x="1025" y="160">Weeks 12 to 15</text></g><path d="M1025 178v50H105v-42M335 228v-42M565 228v-42M795 228v-42" fill="none" stroke="#a8431f" stroke-width="2" stroke-dasharray="7 6"/><path d="M105 176l-7 12h14zM335 176l-7 12h14zM565 176l-7 12h14zM795 176l-7 12h14z" fill="#a8431f"/><text x="565" y="262" text-anchor="middle" fill="#a8431f" font-size="20">A test result can send you back to any earlier stage</text></g>
 </svg>
-<p>The stages are not a straight line. Going back is normal. Going back <strong>without a reason</strong> is not.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>15</span></div></section><section class="slide section"><h2>Ten usability heuristics</h2><div class="body"><p>Jakob Nielsen's ten general rules for finding usability problems. We use them all semester as a shared vocabulary.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>16</span></div></section><section class="slide small"><h2>Heuristics 1 to 5</h2><div class="body"><div class="heu m3">
+<p>The stages are not a straight line. Going back is normal. Going back <strong>without a reason</strong> is not.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>16</b><span>Source: Rogers et al., 2023</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>The same five stages in the laundry project</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What the team did</th>
+<th>What they had at the end</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Empathize</td>
+<td>Talked with 3 students and watched the room for one evening</td>
+<td>"I went down three times last night. All full." (P1)</td>
+</tr>
+<tr>
+<td>Define</td>
+<td>Chose one problem out of six</td>
+<td>Students need to know if a trip is worth making</td>
+</tr>
+<tr>
+<td>Ideate</td>
+<td>Drew 24 ideas, kept 3</td>
+<td>A number on the phone, a light in the corridor, a message</td>
+</tr>
+<tr>
+<td>Prototype</td>
+<td>Made paper screens in one hour</td>
+<td>Something that a stranger can hold and press</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>Asked 5 students to use it</td>
+<td>One of them read "Idle" as "broken"</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Then they went back.</strong> The test did not change the color. It changed a <strong>word</strong>, so the team returned to their notes and asked: what do students call a free machine?</p>
+<p><span class="cap">Fictional example. Your team makes the same five things between now and April.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>17</b><span>Source: Rogers et al., 2023</span></div></section><section class="slide section"><h2>Ten usability heuristics</h2><div class="body"><p>Jakob Nielsen's ten general rules for finding usability problems. We use them all semester as a shared vocabulary.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>18</b></div></section><section class="slide ex"><div class="time">Example</div><h2>Two doors: which one needs a sign?</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 242" width="1130" height="242" role="img" aria-label="Two doors. The left door has a handle and a PUSH sign. The right door has a flat plate and no sign">
+<rect x="60" y="8" width="150" height="226" rx="0" fill="#fdf6f2" stroke="#33413f" stroke-width="3" stroke-dasharray="none"/><path d="M60 234L480 234" stroke="#33413f" stroke-width="3" fill="none" stroke-dasharray="none"/><rect x="172" y="82" width="14" height="90" rx="7" fill="#fff" stroke="#33413f" stroke-width="3" stroke-dasharray="none"/><rect x="86" y="40" width="72" height="30" rx="0" fill="#fff" stroke="#a8431f" stroke-width="2" stroke-dasharray="none"/><text x="122" y="62" font-size="18" text-anchor="middle" fill="#a8431f" font-weight="700">PUSH</text><text x="240" y="90" font-size="22" text-anchor="start" fill="#1e2a2a" font-weight="700">A handle, but you must push</text><text x="240" y="122" font-size="19" text-anchor="start" fill="#55645f" font-weight="400">It needs a sign. People still pull</text><text x="240" y="170" font-size="24" text-anchor="start" fill="#a8431f" font-weight="700">Fails</text><rect x="620" y="8" width="150" height="226" rx="0" fill="#e3eeeb" stroke="#33413f" stroke-width="3" stroke-dasharray="none"/><path d="M620 234L1040 234" stroke="#33413f" stroke-width="3" fill="none" stroke-dasharray="none"/><rect x="724" y="96" width="32" height="62" rx="0" fill="#fff" stroke="#33413f" stroke-width="3" stroke-dasharray="none"/><text x="800" y="90" font-size="22" text-anchor="start" fill="#1e2a2a" font-weight="700">A flat plate: you can only push</text><text x="800" y="122" font-size="19" text-anchor="start" fill="#55645f" font-weight="400">No sign. Nobody thinks about it</text><text x="800" y="170" font-size="24" text-anchor="start" fill="#1f7a6d" font-weight="700">Works</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> look only at the part you would touch. The shape tells your hand what to do before you read anything.
+</figcaption>
+</figure>
+<ul>
+<li>A handle says <strong>"pull me"</strong>. If the door must be pushed, people still pull it, and blame themselves.</li>
+<li>When something needs a sign to explain how to use it, look at the <strong>design</strong> first.</li>
+</ul>
+<p><strong>On a screen:</strong> text that can be pressed but looks like normal text is a door with the wrong handle.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>19</b><span>Source: Norman, 2013</span></div></section><section class="slide small"><h2>Heuristics 1 to 5</h2><div class="body"><div class="heu m3">
 <div class="cell">
 <h5>
 1. Visibility of system status
@@ -895,7 +988,7 @@ Machine 1: in use
 </div>
 </div>
 </div>
-<p><span class="fc"><strong>How to read it:</strong> in each column, the two boxes show the same moment. Find the one thing that changed.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>17</span></div></section><section class="slide small"><h2>Heuristics 6 to 10</h2><div class="body"><div class="heu m3">
+<p><span class="fc"><strong>How to read it:</strong> in each column, the two boxes show the same moment. Find the one thing that changed.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>20</b><span>Source: Nielsen, 1994</span></div></section><section class="slide small"><h2>Heuristics 6 to 10</h2><div class="body"><div class="heu m3">
 <div class="cell">
 <h5>
 6. Recognition rather than recall
@@ -1015,7 +1108,18 @@ Use Machine 7. Repair: Friday
 </div>
 </div>
 </div>
-<p><span class="fc"><strong>How to read it:</strong> same as before. Based on Nielsen, 10 Usability Heuristics. Components: Google Material 3.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>18</span></div></section><section class="slide activity"><div class="time">10 minutes</div><h2>Which heuristics does this form break?</h2><div class="body"><div class="pair">
+<p><span class="fc"><strong>How to read it:</strong> same as before. Based on Nielsen, 10 Usability Heuristics. Components: Google Material 3.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>21</b><span>Source: Nielsen, 1994</span></div></section><section class="slide ex"><div class="time">Example</div><h2>Heuristic 1 in numbers: how long will people wait?</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 214" width="1130" height="214" role="img" aria-label="Waiting time: 0.1 second feels immediate, 1 second is noticed, 10 seconds loses attention">
+<path d="M40 60L1090 60" stroke="#7b8784" stroke-width="3" fill="none" stroke-dasharray="none"/><circle cx="90" cy="60" r="10" fill="#1f7a6d"/><text x="90" y="34" font-size="24" text-anchor="start" fill="#1e2a2a" font-weight="700">0.1 second</text><text x="90" y="98" font-size="20" text-anchor="start" fill="#55645f" font-weight="400">Feels immediate</text><rect x="90" y="142" width="250" height="66" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="104" y="170" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">Change the button</text><text x="104" y="197" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">at once</text><circle cx="430" cy="60" r="10" fill="#1f7a6d"/><text x="430" y="34" font-size="24" text-anchor="start" fill="#1e2a2a" font-weight="700">1 second</text><text x="430" y="98" font-size="20" text-anchor="start" fill="#55645f" font-weight="400">I notice the wait,</text><text x="430" y="125" font-size="20" text-anchor="start" fill="#55645f" font-weight="400">but I still follow</text><rect x="430" y="142" width="250" height="66" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="444" y="182" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">Show "Setting..."</text><circle cx="800" cy="60" r="10" fill="#a8431f"/><text x="800" y="34" font-size="24" text-anchor="start" fill="#1e2a2a" font-weight="700">10 seconds</text><text x="800" y="98" font-size="20" text-anchor="start" fill="#55645f" font-weight="400">I stop looking</text><text x="800" y="125" font-size="20" text-anchor="start" fill="#55645f" font-weight="400">at the screen</text><rect x="800" y="142" width="250" height="66" rx="0" fill="#fdf6f2" stroke="#a8431f" stroke-width="2" stroke-dasharray="none"/><text x="814" y="170" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">Show progress, and</text><text x="814" y="197" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">let people leave</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> above the line is the time, below it is what people feel, and the box is what your screen should do.
+</figcaption>
+</figure>
+<ul>
+<li>You press "Set a reminder" and nothing changes for 3 seconds. Many people press <strong>again</strong>. Now there are two reminders.</li>
+<li>The repair is not always a faster server. Often it is <strong>one honest message</strong> at the right moment.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>22</b><span>Source: Nielsen, 1993</span></div></section><section class="slide activity"><div class="time">10 minutes</div><h2>Which heuristics does this form break?</h2><div class="body"><div class="pair">
 <div class="phone">
 <h4>
 Registration
@@ -1047,7 +1151,7 @@ Clear
 <li>Choose the worst one. Why is it the worst?</li>
 </ol>
 </div>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>19</span></div></section><section class="slide section"><h2>Designing with AI</h2><div class="body"><p>Everyone in this class can produce a screen in 30 seconds. So what is the designer's job now?</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>21</span></div></section><section class="slide small"><h2>Wherever you do not decide, AI fills in the most common answer</h2><div class="body"><div class="ai3">
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>23</b></div></section><section class="slide section"><h2>Designing with AI</h2><div class="body"><p>Everyone in this class can produce a screen in 30 seconds. So what is the designer's job now?</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>25</b></div></section><section class="slide small"><h2>Wherever you do not decide, AI fills in the most common answer</h2><div class="body"><div class="ai3">
 <div>
 <h3>
 Prompt
@@ -1118,7 +1222,65 @@ A chat nobody asked for
 </p>
 </div>
 </div>
-<p><span class="fc"><strong>How to read it:</strong> every part of the screen fills a gap in the prompt. Another team with the same gaps gets almost the same screen. Drawn as a typical example, not real AI output.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>22</span></div></section><section class="slide "><h2>The rule for this course</h2><div class="body"><div class="big">
+<p><span class="fc"><strong>How to read it:</strong> every part of the screen fills a gap in the prompt. Another team with the same gaps gets almost the same screen. Drawn as a typical example, not real AI output.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>26</b></div></section><section class="slide ex small"><div class="time">Example</div><h2>The same tool after the team decides</h2><div class="body"><div class="ai3">
+<div>
+<h3>
+Prompt
+</h3>
+<p>
+"Students on floors 3 to 5 decide in their room if they should go down. Show, in this order: free machines, last update, next free time. One action: set a reminder. No slogan, no invented numbers."
+</p>
+<h3>
+Decided by the team
+</h3>
+<ul>
+<li>
+User and situation
+</li>
+<li>
+Order of information
+</li>
+<li>
+What to leave out
+</li>
+</ul>
+</div>
+<div class="phone ai m3">
+<h4>
+Laundry room
+</h4>
+<div class="m-num">
+2 free
+</div>
+<p>
+of 8 machines<br>Updated 14:05
+</p>
+<p>
+<b>Next free:</b> 14:17
+</p>
+<p><md-filled-button>Set a reminder</md-filled-button></p>
+</div>
+<div>
+<h3>
+Still to check
+</h3>
+<ul>
+<li>
+What does it show when <b>nothing</b> is free?
+</li>
+<li>
+Is "free" the word students use?
+</li>
+<li>
+Who updates the number?
+</li>
+</ul>
+<p>
+<b class="good">Better, not finished.</b> The tool filled fewer gaps, because there were fewer gaps.
+</p>
+</div>
+</div>
+<p><span class="fc"><strong>How to read it:</strong> compare it with the last slide. The tool is the same. Only the decisions in the prompt changed. Drawn for teaching, not real AI output.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>27</b></div></section><section class="slide "><h2>The rule for this course</h2><div class="body"><div class="big">
 <p><strong>The team frames</strong> the problem with real users.</p>
 <p><strong>AI generates</strong> several options.</p>
 <p><strong>The team decides</strong> and records the reason.</p>
@@ -1131,7 +1293,7 @@ A chat nobody asked for
 <figcaption>
 <b>How to read it:</b> the first and last boxes belong to people. AI works only in the middle, and only with what the team gives it.
 </figcaption>
-</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>23</span></div></section><section class="slide "><h2>Defect or taste?</h2><div class="body"><table>
+</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>28</b></div></section><section class="slide "><h2>Defect or taste?</h2><div class="body"><table>
 <thead>
 <tr>
 <th></th>
@@ -1157,7 +1319,43 @@ A chat nobody asked for
 </tr>
 </tbody>
 </table>
-<p>"I don't like it" is not a review comment. "3 of 5 users did not see the button" is.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>24</span></div></section><section class="slide activity"><div class="time">5 minutes</div><h2>Defect or taste? Vote for each one</h2><div class="body"><div class="vote">
+<p>"I don't like it" is not a review comment. "3 of 5 users did not see the button" is.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>29</b><span>Source: W3C, 2024; Krug, 2014</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>From &quot;I don&#x27;t like it&quot; to a useful finding</h2><div class="body"><table>
+<thead>
+<tr>
+<th>What a teammate said</th>
+<th>Type</th>
+<th>The same comment, made useful</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"The gray is ugly."</td>
+<td>Defect</td>
+<td>The text is 2.5:1 on white. The minimum is 4.5:1. Make it darker</td>
+</tr>
+<tr>
+<td>"Too much purple."</td>
+<td>Taste</td>
+<td>Purple is on 6 items. Only one is the main action. Which one should people press?</td>
+</tr>
+<tr>
+<td>"The button is weird."</td>
+<td>Defect</td>
+<td>The label is cut: "Tell me when it is d". Let the button grow</td>
+</tr>
+<tr>
+<td>"It looks old."</td>
+<td>Taste</td>
+<td>Who says so: us, or a user? If no user says so, leave it</td>
+</tr>
+<tr>
+<td>"I got lost."</td>
+<td>Not known yet</td>
+<td>At which screen? What did you expect to see? Write it down, then ask two more people</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pattern:</strong> what I see, how I know, what happens to the user.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>30</b><span>Source: Nielsen, 1994; W3C, 2024</span></div></section><section class="slide activity"><div class="time">5 minutes</div><h2>Defect or taste? Vote for each one</h2><div class="body"><div class="vote">
 <div class="cell">
 <div class="demo">
 <div style="color:#a4a4a4">
@@ -1226,7 +1424,7 @@ Submit
 <b>6.</b> The home page starts with a slogan
 </p>
 </div>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>25</span></div></section><section class="slide "><h2>A good project topic</h2><div class="body"><div class="two">
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>31</b></div></section><section class="slide "><h2>A good project topic</h2><div class="body"><div class="two">
 <section id="choose" class="col">
 <h3>Choose</h3>
 <ul>
@@ -1245,20 +1443,59 @@ Submit
 </ul>
 </section>
 </div>
-<p>Test your topic: can you name <strong>three real people</strong> outside your team to interview next week?</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>26</span></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
+<p>Test your topic: can you name <strong>three real people</strong> outside your team to interview next week?</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>32</b></div></section><section class="slide ex small"><div class="time">Example</div><h2>Four topics, judged before anybody designs</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Can you meet the users?</th>
+<th>One main task?</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Know if a laundry machine is free</td>
+<td>Yes, on every floor</td>
+<td>Decide: go down or wait</td>
+<td><strong>Good</strong></td>
+</tr>
+<tr>
+<td>Help patients manage diabetes</td>
+<td>No, and it is health data</td>
+<td>Many tasks</td>
+<td><strong>Change it</strong></td>
+</tr>
+<tr>
+<td>"A super app for all students"</td>
+<td>Yes</td>
+<td>No. Bus, food, grades, clubs</td>
+<td><strong>Too wide.</strong> Choose one</td>
+</tr>
+<tr>
+<td>An AI chatbot for the library</td>
+<td>Yes</td>
+<td>The solution is already chosen</td>
+<td><strong>Start again</strong> from the problem: what do students fail to find?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Write yours in one sentence:</strong> <em>who</em> has <em>what problem</em>, <em>when</em>, and how do you know?</p>
+<p>"Students who live upstairs walk down to the laundry room and find it full, mostly in the evening. Two of us saw it last week."</p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>33</b></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
 <li>UX is the whole experience. UI is what people see and use.</li>
 <li>Heuristics give names to problems, so a team can discuss them.</li>
 <li>AI fills every gap you leave. Your job is to frame, choose, and explain.</li>
 <li>Defects must be fixed. Taste must be justified or replaced.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>27</span></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>34</b></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
 <li>Garrett, J. J. (2010). The elements of user experience (2nd ed.). ISBN 9780321683687 <span class="mut">Used for: five layers.</span></li>
 <li>Nielsen, J. (1994). 10 usability heuristics for user interface design. Nielsen Norman Group. nngroup.com/articles/ten-usability-heuristics <span class="mut">Used for: ten heuristics.</span></li>
 <li>Google. Material Design 3: Components. m3.material.io/components. Components shown: Material Web 2.5.0, Apache License 2.0, github.com/material-components/material-web <span class="mut">Used for: UI components on the slides.</span></li>
 <li>Norman, D. A. (2013). The design of everyday things (Revised and expanded ed.). ISBN 9780465050659 <span class="mut">Used for: feedback, errors, everyday design.</span></li>
 <li>Krug, S. (2014). Don't make me think, revisited (3rd ed.). ISBN 9780321965516 <span class="mut">Used for: usability in plain words.</span></li>
 <li>Rogers, Y., Sharp, H., &amp; Preece, J. (2023). Interaction design: Beyond human-computer interaction (6th ed.). ISBN 9781119901099 <span class="mut">Used for: user-centered design.</span></li>
+<li>Nielsen, J. (1993). Response time limits. Nielsen Norman Group. nngroup.com/articles/response-times-3-important-limits <span class="mut">Used for: how long people wait.</span></li>
+<li>W3C. (2024). Web content accessibility guidelines (WCAG) 2.2. w3.org/TR/WCAG22 <span class="mut">Used for: text contrast.</span></li>
 </ol>
-<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked on 23 December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><span>28</span></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
+<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked in December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 1</span><b>35</b></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
   var s = [].slice.call(document.querySelectorAll('.slide')), i = 0;
   var st = document.getElementById('stage');
   function fit() {

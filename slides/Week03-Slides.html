@@ -15,12 +15,16 @@ body{position:fixed;inset:0}
 .slide li>p{margin:0}
 .body{flex:1;min-height:0}
 .foot{position:absolute;left:72px;right:72px;bottom:18px;font-size:15px;color:var(--mut);display:flex;gap:18px}
-.foot span+span{font-weight:700;color:var(--ink)}
+.foot b{color:var(--ink)}
 table{border-collapse:collapse;width:100%;font-size:25px;line-height:1.35;margin:0 0 14px}
 th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
 th{border-bottom:2px solid var(--ink)}
 .small table{font-size:22px}
 .small{font-size:24px}
+.dense{font-size:22px}
+.dense table{font-size:20px}
+.dense th,.dense td{padding:6px 14px 6px 0}
+.dense pre{font-size:18px;padding:12px 16px}
 .sched .two{gap:40px;grid-template-columns:1.06fr 1fr}
 .sched table{font-size:19px;line-height:1.3}
 .sched th,.sched td{padding:7px 10px 7px 0}
@@ -39,7 +43,8 @@ th{border-bottom:2px solid var(--ink)}
 .section p{font-size:27px;color:var(--mut);max-width:900px}
 .activity{background:#fdf6f2}
 .activity .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc2);color:var(--acc2);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
-.activity h2{padding-right:170px}
+.activity h2,.ex h2{padding-right:170px}
+.ex .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc);color:var(--acc);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
 .activity li::marker{color:var(--acc2)}
 .big{font-size:36px;line-height:1.4}
 .mut{color:var(--mut)}
@@ -70,12 +75,13 @@ svg text{font-family:var(--font)}
 .pair>div{flex:none}
 .pair>.txt{flex:1}
 figure{margin:6px 0 0}
-figure+ul{margin-top:18px}
+.slide figure+ul,.slide figure+p{margin-top:16px}
+.wideph{width:330px}
 figure svg{display:block}
 figcaption{font-size:20px;line-height:1.4;margin-top:8px}
 figcaption .src{color:var(--mut)}
-.refs .body{font-size:20px;line-height:1.42}
-.refs li{overflow-wrap:anywhere;margin-bottom:12px}
+.refs .body{font-size:17px;line-height:1.36}
+.refs li{overflow-wrap:anywhere;margin-bottom:7px}
 .fc{display:block;font-size:20px;line-height:1.4;margin-top:12px}
 .cell p{margin:0}
 .demo{display:flex;flex-direction:column;justify-content:center;background:var(--soft);padding:10px 16px;font-size:18px;line-height:1.35}
@@ -181,6 +187,7 @@ figcaption .src{color:var(--mut)}
 .q4>.cell>p{font-size:19px;line-height:1.4;text-align:center}
 .q4 .scr{height:282px;margin-bottom:8px}
 .q4 .scr p{margin:0 0 6px}
+.q4.tall .scr{height:270px}
 .q4 .scr.mid{display:flex;justify-content:center;align-items:center}
 .q4 .scr md-filled-button,.q4 .scr md-outlined-button{margin-top:14px}
 .q4 .n{font-size:38px;font-weight:700;line-height:1.2}
@@ -240,11 +247,11 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </ul>
 <p><strong>Lab:</strong> make all three from your own interviews</p>
 </section>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>2</span></div></section><section class="slide "><h2>Your notes are not useful yet</h2><div class="body"><p>Three interviews give you about ten pages. Nobody will read them again.</p>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>2</b></div></section><section class="slide "><h2>Your notes are not useful yet</h2><div class="body"><p>Three interviews give you about ten pages. Nobody will read them again.</p>
 <p><strong>Synthesis</strong> means making them smaller without losing the truth:</p>
 <svg viewBox="0 0 1130 190" width="1130" role="img" aria-label="Notes become evidence cards, then an empathy map, then a persona and a journey map">
 <g font-size="23" text-anchor="middle" fill="#1e2a2a"><g fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2"><rect x="4" y="30" width="230" height="90"/><rect x="302" y="30" width="230" height="90"/><rect x="600" y="30" width="230" height="90"/><rect x="898" y="30" width="228" height="90"/></g><path d="M234 75h58M532 75h58M830 75h58" stroke="#1f7a6d" stroke-width="2"/><path d="M302 75l-12-7v14zM600 75l-12-7v14zM898 75l-12-7v14z" fill="#1f7a6d"/><text x="119" y="83" font-weight="700">Raw notes</text><text x="417" y="83" font-weight="700">Evidence cards</text><text x="715" y="83" font-weight="700">Empathy map</text><text x="1012" y="69" font-weight="700">Persona and</text><text x="1012" y="98" font-weight="700">journey map</text><g font-size="19" fill="#55645f"><text x="119" y="152">What we heard</text><text x="417" y="152">One finding each</text><text x="715" y="152">Patterns together</text><text x="1012" y="152">Who, and when it hurts</text></g></g>
-</svg></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>3</span></div></section><section class="slide "><h2>An evidence card holds one finding</h2><div class="body"><div class="two">
+</svg></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>3</b><span>Source: Rogers et al., 2023</span></div></section><section class="slide "><h2>An evidence card holds one finding</h2><div class="body"><div class="two">
 <div class="col">
 <p><strong>Finding:</strong> Students cannot see from their room if a machine is free.</p>
 <p><strong>Quote:</strong> "I went down three times last night. All full." (P1)</p>
@@ -262,7 +269,18 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </ul>
 </section>
 </div>
-<p><span class="cap">P = participant, O = observation, D = document. Fictional example.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>4</span></div></section><section class="slide "><h2>Strong or weak evidence?</h2><div class="body"><table>
+<p><span class="cap">P = participant, O = observation, D = document. Fictional example.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>4</b><span>Source: Rogers et al., 2023</span></div></section><section class="slide ex"><div class="time">Example</div><h2>One paragraph of notes becomes four cards</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 300" width="1130" height="300" role="img" aria-label="A page of notes with four underlined parts, and four evidence cards made from them">
+<rect x="0" y="2" width="470" height="296" rx="0" fill="#fff" stroke="#7b8784" stroke-width="2" stroke-dasharray="none"/><text x="16" y="32" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Notes, P1, floor 4, 14 January</text><text x="16" y="70" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="400">"I went down three times last night.</text><path d="M16 77L376 77" stroke="#1f7a6d" stroke-width="3" fill="none" stroke-dasharray="none"/><text x="456" y="70" font-size="18" text-anchor="end" fill="#1f7a6d" font-weight="700">1</text><text x="16" y="110" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="400">All full. So now I ask my friend on</text><path d="M16 117L366 117" stroke="#1f7a6d" stroke-width="3" fill="none" stroke-dasharray="none"/><text x="456" y="110" font-size="18" text-anchor="end" fill="#1f7a6d" font-weight="700">2</text><text x="16" y="150" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="400">floor 1 before I go. One time someone</text><text x="16" y="190" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="400">took my clothes out and put them</text><path d="M16 197L336 197" stroke="#1f7a6d" stroke-width="3" fill="none" stroke-dasharray="none"/><text x="456" y="190" font-size="18" text-anchor="end" fill="#1f7a6d" font-weight="700">3</text><text x="16" y="230" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="400">on the floor."</text><path d="M16 237L156 237" stroke="#1f7a6d" stroke-width="3" fill="none" stroke-dasharray="none"/><text x="456" y="230" font-size="18" text-anchor="end" fill="#1f7a6d" font-weight="700">3</text><text x="16" y="270" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="400">She looked annoyed about the queue.</text><path d="M16 277L366 277" stroke="#a8431f" stroke-width="3" fill="none" stroke-dasharray="none"/><text x="456" y="270" font-size="18" text-anchor="end" fill="#a8431f" font-weight="700">4</text><rect x="540" y="2" width="286" height="142" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="554" y="36" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="700">1. Three failed trips in</text><text x="554" y="62" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="700">one evening</text><text x="554" y="90" font-size="17" text-anchor="start" fill="#55645f" font-weight="400">"I went down three times. All</text><text x="554" y="113" font-size="17" text-anchor="start" fill="#55645f" font-weight="400">full."</text><text x="814" y="134" font-size="16" text-anchor="end" fill="#1f7a6d" font-weight="700">P1</text><rect x="840" y="2" width="286" height="142" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="854" y="36" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="700">2. A friend is the</text><text x="854" y="62" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="700">information source</text><text x="854" y="90" font-size="17" text-anchor="start" fill="#55645f" font-weight="400">"I ask my friend before I go."</text><text x="1114" y="134" font-size="16" text-anchor="end" fill="#1f7a6d" font-weight="700">P1</text><rect x="540" y="154" width="286" height="142" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="554" y="188" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="700">3. Clothes were moved to</text><text x="554" y="214" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="700">the floor</text><text x="554" y="242" font-size="17" text-anchor="start" fill="#55645f" font-weight="400">"Someone took my clothes out."</text><text x="814" y="286" font-size="16" text-anchor="end" fill="#1f7a6d" font-weight="700">P1</text><rect x="840" y="154" width="286" height="142" rx="0" fill="#fdf6f2" stroke="#a8431f" stroke-width="2" stroke-dasharray="none"/><text x="854" y="188" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="700">4. Annoyed about the queue</text><text x="854" y="242" font-size="17" text-anchor="start" fill="#55645f" font-weight="400">Our interpretation, not her</text><text x="854" y="265" font-size="17" text-anchor="start" fill="#55645f" font-weight="400">words</text><text x="1114" y="286" font-size="16" text-anchor="end" fill="#a8431f" font-weight="700">P1, ours</text><path d="M480 150L522.0 150.0" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="532,150 519.0,157.0 519.0,143.0" fill="#1f7a6d"/>
+</svg>
+<figcaption>
+<b>How to read it:</b> the number beside each underlined part is the number of its card. (Fictional example.)
+</figcaption>
+</figure>
+<ul>
+<li>Underline first. Then copy <strong>one</strong> underlined part to <strong>one</strong> card.</li>
+<li>The last card is marked as <strong>ours</strong>, because P1 never said it.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>5</b><span>Source: Braun and Clarke, 2006</span></div></section><section class="slide "><h2>Strong or weak evidence?</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Evidence</th>
@@ -305,7 +323,50 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <figcaption>
 <b>How to read it:</b> a larger dot means stronger evidence. Move to the right by asking: "When was the last time?" and "Can you show me?"
 </figcaption>
-</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>5</span></div></section><section class="slide activity"><div class="time">8 minutes</div><h2>Sort the evidence</h2><div class="body"><p>Rate each as strong, medium, weak, or none. Be ready to explain.</p>
+</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>6</b></div></section><section class="slide ex small"><div class="time">Example</div><h2>Three interviews side by side</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>P1, floor 4</th>
+<th>P2, floor 3</th>
+<th>P3, floor 5</th>
+<th>Pattern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before going down</td>
+<td>Messages a friend</td>
+<td>Looks from the stairs</td>
+<td>Messages a friend</td>
+<td><strong>3 of 3</strong> look for information first</td>
+</tr>
+<tr>
+<td>Failed trips, last week</td>
+<td>3</td>
+<td>1</td>
+<td>2</td>
+<td><strong>3 of 3</strong> had at least one</td>
+</tr>
+<tr>
+<td>Plans a time?</td>
+<td>No</td>
+<td>No, "when the basket is full"</td>
+<td>Sometimes, on Sunday</td>
+<td>2 of 3 never plan</td>
+</tr>
+<tr>
+<td>Leaves clothes in the machine?</td>
+<td>No, afraid</td>
+<td>Yes</td>
+<td>Yes</td>
+<td><strong>They differ.</strong> Ask why</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to build it:</strong> one column for each person, one row for each question. Fill in every box. Write "not asked" if you did not ask.</p>
+<p>The last column is where findings come from. A row where people <strong>differ</strong> is as useful as a row where they agree.</p>
+<p><span class="cap">Fictional example</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>7</b><span>Source: Braun and Clarke, 2006</span></div></section><section class="slide activity"><div class="time">8 minutes</div><h2>Sort the evidence</h2><div class="body"><p>Rate each as strong, medium, weak, or none. Be ready to explain.</p>
 <ol type="1">
 <li>"I think students would like dark mode." (team member)</li>
 <li>P3 opened LINE and asked a friend before leaving the room. (observed)</li>
@@ -313,10 +374,41 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <li>A notice in the laundry room: "Do not leave clothes after 22:00." (photo)</li>
 <li>P1: "On Monday my clothes were taken out and put on the floor."</li>
 <li>ChatGPT: "Students often feel stressed about laundry."</li>
-</ol></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>6</span></div></section><section class="slide "><h2>Empathy map: four views of the same people</h2><div class="body"><svg viewBox="0 0 1130 440" width="1130" role="img" aria-label="Empathy map with four areas: says, thinks, does, feels">
+</ol></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>8</b></div></section><section class="slide "><h2>Empathy map: four views of the same people</h2><div class="body"><svg viewBox="0 0 1130 440" width="1130" role="img" aria-label="Empathy map with four areas: says, thinks, does, feels">
 <g stroke="#1f7a6d" stroke-width="2" fill="none"><rect x="2" y="2" width="1126" height="436"/><path d="M565 2v436M2 220h1126"/></g><g font-size="26" font-weight="700" fill="#1f7a6d"><text x="24" y="40">Says</text><text x="588" y="40">Thinks</text><text x="24" y="258">Does</text><text x="588" y="258">Feels</text></g><g font-size="23" fill="#1e2a2a"><text x="24" y="86">"I went down three times." (P1)</text><text x="24" y="124">"My friend tells me when it is empty." (P3)</text><text x="588" y="86">If I leave my clothes, someone will move</text><text x="588" y="118">them. (P1, our interpretation)</text><text x="24" y="304">Looks from the stairs, then turns back (P2)</text><text x="24" y="342">Sends a message to a friend first (P1, P3)</text><text x="588" y="304">Annoyed after a failed trip (P1, P2)</text><text x="588" y="342">Worried about clothes left alone (P1)</text></g>
 </svg>
-<p>"Says" and "does" are facts. "Thinks" and "feels" are often <strong>your interpretation</strong>, so mark them.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>7</span></div></section><section class="slide section"><h2>Persona</h2><div class="body"><p>One page that helps the whole team design for the same person.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>8</span></div></section><section class="slide "><h2>A persona is built from evidence</h2><div class="body"><div class="two">
+<p>"Says" and "does" are facts. "Thinks" and "feels" are often <strong>your interpretation</strong>, so mark them.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>9</b><span>Source: Nielsen Norman Group</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>Read the map: look for gaps between the boxes</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Compare</th>
+<th>What the map shows</th>
+<th>What it may mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Says and does</td>
+<td>Says "I read the notice board first." Does: walks past it and looks from the stairs (P2)</td>
+<td>The board has no live information. People want to see <strong>now</strong></td>
+</tr>
+<tr>
+<td>Does and feels</td>
+<td>Messages a friend, feels bad about asking again (P1)</td>
+<td>A person is doing the work of an information system</td>
+</tr>
+<tr>
+<td>Thinks and feels</td>
+<td>Thinks clothes will be moved, feels worried (P1)</td>
+<td>The problem does not end when a machine is found</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Two common mistakes</strong></p>
+<ul>
+<li>Four boxes full of single words: "happy", "tired", "busy". Nobody can design from these.</li>
+<li>"Thinks" and "Says" contain the same sentence. Then you have only copied the notes.</li>
+</ul>
+<p><span class="mut">The empathy map comes from the interviews. It never replaces them. Fictional example.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>10</b><span>Source: Nielsen Norman Group</span></div></section><section class="slide section"><h2>Persona</h2><div class="body"><p>One page that helps the whole team design for the same person.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>11</b></div></section><section class="slide "><h2>A persona is built from evidence</h2><div class="body"><div class="two">
 <section id="may-the-upper-floor-student" class="col">
 <h3>May: the upper-floor student</h3>
 <p><strong>Situation:</strong> Year 2, lives on floor 4, classes until 16:00 (P1)</p>
@@ -335,7 +427,17 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <h3 id="leave-out">Leave out</h3>
 <p>Favorite color, zodiac sign, brand of phone, unless it changes a design decision</p>
 </div>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>9</span></div></section><section class="slide "><h2>From three people to one persona</h2><div class="body"><figure>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>12</b><span>Source: Cooper et al., 2014</span></div></section><section class="slide ex"><div class="time">Example</div><h2>A complete persona sheet: the parcel desk</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 392" width="1130" height="392" role="img" aria-label="Persona sheet of Dao, parcel desk staff, with situation, goal, behavior, pain, quote, and what the team will not build">
+<rect x="0" y="2" width="1128" height="388" rx="0" fill="#fff" stroke="#33413f" stroke-width="2" stroke-dasharray="none"/><rect x="0" y="2" width="250" height="388" rx="0" fill="#e3eeeb" stroke="#33413f" stroke-width="2" stroke-dasharray="none"/><circle cx="125" cy="86" r="34" fill="#fff" stroke="#1f7a6d" stroke-width="3"/><path d="M66 172q0-46 59-46t59 46" fill="#fff" stroke="#1f7a6d" stroke-width="3"/><text x="125" y="212" font-size="28" text-anchor="middle" fill="#1e2a2a" font-weight="700">Dao</text><text x="125" y="240" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">Parcel desk staff</text><text x="125" y="282" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">Works 09:00 to 17:00</text><text x="125" y="306" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">One computer, one phone</text><text x="125" y="330" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">60 to 90 parcels a day</text><text x="125" y="370" font-size="18" text-anchor="middle" fill="#1f7a6d" font-weight="700">S1, S2, S3</text><rect x="270" y="14" width="416" height="114" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="284" y="46" font-size="20" text-anchor="start" fill="#1f7a6d" font-weight="700">Situation</text><text x="284" y="78" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">Alone at the desk at noon, when most</text><text x="284" y="104" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">residents come at the same time (S1, S2)</text><rect x="700" y="14" width="416" height="114" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="714" y="46" font-size="20" text-anchor="start" fill="#1f7a6d" font-weight="700">Goal</text><text x="714" y="78" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">Give each parcel to the right person</text><text x="714" y="104" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">in less than one minute (S1)</text><rect x="270" y="140" width="416" height="114" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="284" y="172" font-size="20" text-anchor="start" fill="#1f7a6d" font-weight="700">What she does now</text><text x="284" y="204" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">Writes shelf numbers in a paper book,</text><text x="284" y="230" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">then searches page by page (S1, S3)</text><rect x="700" y="140" width="416" height="114" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="714" y="172" font-size="20" text-anchor="start" fill="#1f7a6d" font-weight="700">Pain</text><text x="714" y="204" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">The same question all day: "Has my</text><text x="714" y="230" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">parcel arrived?" (S1, S2, S3)</text><rect x="270" y="266" width="416" height="114" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="284" y="298" font-size="20" text-anchor="start" fill="#1f7a6d" font-weight="700">In her words</text><text x="284" y="330" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">"I answer the phone with a parcel</text><text x="284" y="356" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">in my other hand." (S2)</text><rect x="700" y="266" width="416" height="114" rx="0" fill="#fdf6f2" stroke="#a8431f" stroke-width="1.5" stroke-dasharray="none"/><text x="714" y="298" font-size="20" text-anchor="start" fill="#a8431f" font-weight="700">So we will not build</text><text x="714" y="330" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">A form with ten fields. She has one</text><text x="714" y="356" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="400">free hand and one minute (S2)</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> every line ends with a code. Cover the name and the picture: the sheet still works. (Fictional example.)
+</figcaption>
+</figure>
+<ul>
+<li>This persona is <strong>staff</strong>, not a resident. One service often needs two personas.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>13</b><span>Source: Cooper et al., 2014</span></div></section><section class="slide "><h2>From three people to one persona</h2><div class="body"><figure>
 <svg viewBox="0 0 1130 316" width="1130" height="316" role="img" aria-label="Findings from three participants become one persona with source codes">
 <rect x="10" y="10" width="350" height="88" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="32" y="63" font-size="26" text-anchor="start" fill="#1f7a6d" font-weight="700">P1</text><text x="90" y="48" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">Three failed trips</text><text x="90" y="76" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">Messages a friend first</text><path d="M360 54L526.7 118.4" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="536,122 521.4,123.8 526.4,110.8" fill="#1f7a6d"/><rect x="10" y="114" width="350" height="88" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="32" y="167" font-size="26" text-anchor="start" fill="#1f7a6d" font-weight="700">P2</text><text x="90" y="152" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">Turned back from the stairs</text><text x="90" y="180" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">Wants to go down only once</text><path d="M360 158L526.0 165.5" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="536,166 522.7,172.4 523.3,158.4" fill="#1f7a6d"/><rect x="10" y="218" width="350" height="88" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="32" y="271" font-size="26" text-anchor="start" fill="#1f7a6d" font-weight="700">P3</text><text x="90" y="256" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">One failed trip</text><text x="90" y="284" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">Asks a friend first</text><path d="M360 262L526.4 212.8" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="536,210 525.5,220.4 521.5,207.0" fill="#1f7a6d"/><rect x="540" y="20" width="580" height="280" rx="0" fill="#fff" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><circle cx="620" cy="86" r="26" fill="#1f7a6d"/><path d="M578 160a42 42 0 0 1 84 0z" fill="#1f7a6d"/><text x="690" y="84" font-size="25" text-anchor="start" fill="#1e2a2a" font-weight="700">May: the upper-floor student</text><text x="690" y="114" font-size="19" text-anchor="start" fill="#55645f" font-weight="400">One invented name for shared behavior</text><text x="570" y="196" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="400">Goal: finish in one trip</text><text x="1100" y="196" font-size="19" text-anchor="end" fill="#1f7a6d" font-weight="700">P2</text><text x="570" y="234" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="400">Behavior: checks with a friend first</text><text x="1100" y="234" font-size="19" text-anchor="end" fill="#1f7a6d" font-weight="700">P1, P3</text><text x="570" y="272" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="400">Pain: failed trips in the evening</text><text x="1100" y="272" font-size="19" text-anchor="end" fill="#1f7a6d" font-weight="700">P1, P2, P3</text>
 </svg>
@@ -345,14 +447,14 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </figure>
 <ul>
 <li>A persona is a <strong>summary of patterns</strong>, not a portrait of one participant.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>10</span></div></section><section class="slide activity"><div class="time">7 minutes</div><h2>What is wrong with this persona?</h2><div class="body"><div class="big">
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>14</b><span>Source: Cooper et al., 2014</span></div></section><section class="slide activity"><div class="time">7 minutes</div><h2>What is wrong with this persona?</h2><div class="body"><div class="big">
 <p><strong>Somchai, 21.</strong> Loves technology and coffee. Uses Instagram. Wants a modern and easy app. "I wish there was an app that solves all my problems!"</p>
 </div>
 <ol type="1">
 <li>Which lines could describe almost any student?</li>
 <li>Which lines come from evidence?</li>
 <li>Which design decision could this persona help you make?</li>
-</ol></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>11</span></div></section><section class="slide section"><h2>User journey map</h2><div class="body"><p>The same person, over time.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>12</span></div></section><section class="slide small"><h2>A journey map shows where the experience breaks</h2><div class="body"><table style="width:100%;">
+</ol></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>15</b></div></section><section class="slide section"><h2>User journey map</h2><div class="body"><p>The same person, over time.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>16</b></div></section><section class="slide small"><h2>A journey map shows where the experience breaks</h2><div class="body"><table style="width:100%;">
 <thead>
 <tr>
 <th></th>
@@ -398,10 +500,98 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tr>
 </tbody>
 </table>
-<p>This is the <strong>current</strong> journey: what happens today, without your product. The future journey comes after you define the problem.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>13</span></div></section><section class="slide "><h2>The pain appears in one step, the cause is often earlier</h2><div class="body"><svg viewBox="0 0 1130 330" width="1130" role="img" aria-label="Emotion line over five steps. It falls to its lowest point at step 4, wait">
+<p>This is the <strong>current</strong> journey: what happens today, without your product. The future journey comes after you define the problem.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>17</b><span>Source: Nielsen Norman Group</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>Weak and strong rows in a journey map</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Weak</th>
+<th>Strong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stage</td>
+<td>"Use the app"</td>
+<td>"Decides in her room if she should go down"</td>
+</tr>
+<tr>
+<td>Action</td>
+<td>"Checks machines"</td>
+<td>"Messages a friend on floor 1, waits 5 minutes" (P1)</td>
+</tr>
+<tr>
+<td>Thinking</td>
+<td>"I want a good experience"</td>
+<td>"If I wait for his answer, someone takes the machine" (P1)</td>
+</tr>
+<tr>
+<td>Feeling</td>
+<td>A smiling face</td>
+<td>Unsure, then angry after the second trip (P1, P2)</td>
+</tr>
+<tr>
+<td>Place and things</td>
+<td>Empty</td>
+<td>Stairs, basket, LINE, 4 floors</td>
+</tr>
+<tr>
+<td>Opportunity</td>
+<td>"Make an app"</td>
+<td>She needs the answer <strong>before</strong> she picks up the basket</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test:</strong> can a stranger draw the scene from your row? If yes, it is specific enough.</p>
+<p>If your journey map already contains your app, you are drawing the future. Go back to today.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>18</b><span>Source: Nielsen Norman Group</span></div></section><section class="slide "><h2>The pain appears in one step, the cause is often earlier</h2><div class="body"><svg viewBox="0 0 1130 330" width="1130" role="img" aria-label="Emotion line over five steps. It falls to its lowest point at step 4, wait">
 <g stroke="#ccd5d2" stroke-width="1"><path d="M60 60h1050M60 160h1050M60 260h1050"/></g><polyline points="150,150 360,170 570,110 780,262 990,200" fill="none" stroke="#1f7a6d" stroke-width="4"/><g fill="#1f7a6d"><circle cx="150" cy="150" r="8"/><circle cx="360" cy="170" r="8"/><circle cx="570" cy="110" r="8"/><circle cx="990" cy="200" r="8"/></g><circle cx="780" cy="262" r="11" fill="#a8431f"/><g font-size="21" fill="#1e2a2a" text-anchor="middle"><text x="150" y="312">1. Notice</text><text x="360" y="312">2. Decide</text><text x="570" y="312">3. Go down</text><text x="780" y="312">4. Wait</text><text x="990" y="312">5. Collect</text></g><g font-size="20" fill="#a8431f"><text x="760" y="286" text-anchor="end">Lowest point: no free machine</text><text x="292" y="210">Cause: no information here</text></g><g font-size="18" fill="#55645f"><text x="0" y="66">Good</text><text x="0" y="266">Bad</text></g>
 </svg>
-<p>Adding chairs would make step 4 less painful. <strong>Giving information at step 2</strong> removes the failed trip.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>14</span></div></section><section class="slide "><h2>AI can help with the form, not with the facts</h2><div class="body"><table>
+<p>Adding chairs would make step 4 less painful. <strong>Giving information at step 2</strong> removes the failed trip.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>19</b><span>Source: Nielsen Norman Group</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>Ask &quot;why&quot; until you reach something you can change</h2><div class="body"><table>
+<thead>
+<tr>
+<th></th>
+<th>Question</th>
+<th>Answer</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Why was P1 angry at step 4?</td>
+<td>She carried the basket up again</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Why did she have to go up again?</td>
+<td>All the machines were busy</td>
+<td>P1, O3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Why did she go down when they were busy?</td>
+<td>She did not know</td>
+<td>P1, P2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Why did she not know?</td>
+<td>The only way is to go and look, or to ask a friend</td>
+<td>P1, P3, O1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Why is there no other way?</td>
+<td><strong>[NEEDS INTERVIEW]</strong> Ask the dormitory office</td>
+<td>None yet</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Row 4 is a cause that a design can change. Row 2 is not: we cannot buy machines.</li>
+<li>Row 5 has no evidence yet, so it becomes the <strong>next interview</strong>. Do not guess.</li>
+</ul>
+<p><span class="cap">Fictional example</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>20</b></div></section><section class="slide "><h2>AI can help with the form, not with the facts</h2><div class="body"><table>
 <thead>
 <tr>
 <th>You may</th>
@@ -422,24 +612,25 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <td>Accept an invented quote because it sounds real</td>
 </tr>
 </tbody>
-</table></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>15</span></div></section><section class="slide "><h2>Next week there is no class</h2><div class="body"><p><strong>Week 4 is self-directed</strong> for both sections (commencement rehearsal).</p>
+</table></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>21</b></div></section><section class="slide "><h2>Next week there is no class</h2><div class="body"><p><strong>Week 4 is self-directed</strong> for both sections (commencement rehearsal).</p>
 <ul>
 <li>Read the Week 4 learning pack: problem definition and user stories</li>
 <li>Work with your team: affinity diagram, point of view, How Might We, user stories</li>
 <li>Submit by <strong>Sunday 31 January 2027, 23:59</strong></li>
 </ul>
-<p>You need your evidence cards, persona, and journey map from today's lab. <strong>Finish them this week.</strong></p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>16</span></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
+<p>You need your evidence cards, persona, and journey map from today's lab. <strong>Finish them this week.</strong></p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>22</b></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
 <li>One finding, one card, one source code.</li>
 <li>What people did last week is stronger than what they say they would do.</li>
 <li>A persona helps you decide. If it cannot help you say no, rewrite it.</li>
 <li>The step that hurts is not always the step to fix.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>17</span></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>23</b></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
 <li>Cooper, A., Reimann, R., Cronin, D., &amp; Noessel, C. (2014). About face: The essentials of interaction design (4th ed.). ISBN 9781118766576 <span class="mut">Used for: personas.</span></li>
 <li>Nielsen Norman Group. Empathy mapping: The first step in design thinking. nngroup.com/articles/empathy-mapping <span class="mut">Used for: empathy map.</span></li>
 <li>Nielsen Norman Group. Journey mapping 101. nngroup.com/articles/journey-mapping-101 <span class="mut">Used for: journey map.</span></li>
 <li>Rogers, Y., Sharp, H., &amp; Preece, J. (2023). Interaction design: Beyond human-computer interaction (6th ed.). ISBN 9781119901099 <span class="mut">Used for: data analysis.</span></li>
+<li>Braun, V., &amp; Clarke, V. (2006). Using thematic analysis in psychology. Qualitative Research in Psychology, 3(2), 77-101. doi.org/10.1191/1478088706qp063oa <span class="mut">Used for: from notes to patterns.</span></li>
 </ol>
-<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked on 23 December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>18</span></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
+<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked in December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><b>24</b></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
   var s = [].slice.call(document.querySelectorAll('.slide')), i = 0;
   var st = document.getElementById('stage');
   function fit() {

@@ -15,12 +15,16 @@ body{position:fixed;inset:0}
 .slide li>p{margin:0}
 .body{flex:1;min-height:0}
 .foot{position:absolute;left:72px;right:72px;bottom:18px;font-size:15px;color:var(--mut);display:flex;gap:18px}
-.foot span+span{font-weight:700;color:var(--ink)}
+.foot b{color:var(--ink)}
 table{border-collapse:collapse;width:100%;font-size:25px;line-height:1.35;margin:0 0 14px}
 th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
 th{border-bottom:2px solid var(--ink)}
 .small table{font-size:22px}
 .small{font-size:24px}
+.dense{font-size:22px}
+.dense table{font-size:20px}
+.dense th,.dense td{padding:6px 14px 6px 0}
+.dense pre{font-size:18px;padding:12px 16px}
 .sched .two{gap:40px;grid-template-columns:1.06fr 1fr}
 .sched table{font-size:19px;line-height:1.3}
 .sched th,.sched td{padding:7px 10px 7px 0}
@@ -39,7 +43,8 @@ th{border-bottom:2px solid var(--ink)}
 .section p{font-size:27px;color:var(--mut);max-width:900px}
 .activity{background:#fdf6f2}
 .activity .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc2);color:var(--acc2);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
-.activity h2{padding-right:170px}
+.activity h2,.ex h2{padding-right:170px}
+.ex .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc);color:var(--acc);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
 .activity li::marker{color:var(--acc2)}
 .big{font-size:36px;line-height:1.4}
 .mut{color:var(--mut)}
@@ -70,12 +75,13 @@ svg text{font-family:var(--font)}
 .pair>div{flex:none}
 .pair>.txt{flex:1}
 figure{margin:6px 0 0}
-figure+ul{margin-top:18px}
+.slide figure+ul,.slide figure+p{margin-top:16px}
+.wideph{width:330px}
 figure svg{display:block}
 figcaption{font-size:20px;line-height:1.4;margin-top:8px}
 figcaption .src{color:var(--mut)}
-.refs .body{font-size:20px;line-height:1.42}
-.refs li{overflow-wrap:anywhere;margin-bottom:12px}
+.refs .body{font-size:17px;line-height:1.36}
+.refs li{overflow-wrap:anywhere;margin-bottom:7px}
 .fc{display:block;font-size:20px;line-height:1.4;margin-top:12px}
 .cell p{margin:0}
 .demo{display:flex;flex-direction:column;justify-content:center;background:var(--soft);padding:10px 16px;font-size:18px;line-height:1.35}
@@ -181,6 +187,7 @@ figcaption .src{color:var(--mut)}
 .q4>.cell>p{font-size:19px;line-height:1.4;text-align:center}
 .q4 .scr{height:282px;margin-bottom:8px}
 .q4 .scr p{margin:0 0 6px}
+.q4.tall .scr{height:270px}
 .q4 .scr.mid{display:flex;justify-content:center;align-items:center}
 .q4 .scr md-filled-button,.q4 .scr md-outlined-button{margin-top:14px}
 .q4 .n{font-size:38px;font-weight:700;line-height:1.2}
@@ -240,7 +247,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </ul>
 <p><strong>Lab:</strong> card sort, sitemap, and tree test</p>
 </section>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><span>2</span></div></section><section class="slide "><h2>A second example: the dormitory parcel desk</h2><div class="body"><div class="pair">
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>2</b></div></section><section class="slide "><h2>A second example: the dormitory parcel desk</h2><div class="body"><div class="pair">
 <div class="phone m3">
 <h4>
 My parcels
@@ -282,13 +289,13 @@ Staff at the desk
 <p>The laundry room stays our main story. We use the parcel desk to practice.</p>
 <p><span class="mut">Invented for teaching.</span></p>
 </div>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><span>3</span></div></section><section class="slide activity"><div class="time">15 minutes</div><h2>Trace one feature back to a person</h2><div class="body"><p>Exchange your Week 4 work with another team.</p>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>3</b></div></section><section class="slide activity"><div class="time">15 minutes</div><h2>Trace one feature back to a person</h2><div class="body"><p>Exchange your Week 4 work with another team.</p>
 <ol type="1">
 <li>Choose <strong>one feature</strong> from their list.</li>
 <li>Ask: which user story? Which How Might We? Which point of view? Which evidence card?</li>
 <li>If the chain breaks, mark the place.</li>
 </ol>
-<p><strong>Discuss:</strong> where do most chains break, and why?</p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><span>4</span></div></section><section class="slide "><h2>Information architecture is the structure behind the screens</h2><div class="body"><table>
+<p><strong>Discuss:</strong> where do most chains break, and why?</p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>4</b></div></section><section class="slide "><h2>Information architecture is the structure behind the screens</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Part</th>
@@ -320,7 +327,7 @@ Staff at the desk
 </tbody>
 </table>
 <p>If the structure is wrong, better colors will not help. People leave because they <strong>cannot find it</strong>, not because it is ugly.</p>
-<p><span class="cap">Source: Rosenfeld, Morville, and Arango, 2015</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><span>5</span></div></section><section class="slide "><h2>1. Organization: the same content can be grouped in many ways</h2><div class="body"><div class="three">
+<p><span class="cap">Source: Rosenfeld, Morville, and Arango, 2015</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>5</b></div></section><section class="slide "><h2>1. Organization: the same content can be grouped in many ways</h2><div class="body"><div class="three">
 <section id="by-topic" class="col">
 <h3>By topic</h3>
 <p>Clubs, Dormitory, Grades, Library</p>
@@ -338,7 +345,18 @@ Staff at the desk
 </section>
 </div>
 <p>Other ways: by time, by place, by status, or A to Z.</p>
-<p><strong>Avoid mixing them at one level:</strong> "Library, Pay a fee, New students, 2026".</p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><span>6</span></div></section><section class="slide "><h2>2. Labels: use the words people already use</h2><div class="body"><table>
+<p><strong>Avoid mixing them at one level:</strong> "Library, Pay a fee, New students, 2026".</p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>6</b><span>Source: Rosenfeld et al., 2015</span></div></section><section class="slide ex"><div class="time">Example</div><h2>The same eight items, grouped in three ways</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 328" width="1130" height="328" role="img" aria-label="Eight university services grouped by office, by task, and by time">
+<rect x="0" y="2" width="360" height="322" rx="0" fill="#fff" stroke="#7b8784" stroke-width="2" stroke-dasharray="none"/><text x="16" y="34" font-size="23" text-anchor="start" fill="#1f7a6d" font-weight="700">By office</text><text x="344" y="34" font-size="17" text-anchor="end" fill="#55645f" font-weight="400">Which office does this?</text><rect x="10" y="50" width="340" height="60" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="22" y="87" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="700">Finance</text><text x="148" y="75" font-size="18" text-anchor="start" fill="#a8431f" font-weight="700">Pay the fee</text><text x="148" y="100" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Refund</text><rect x="10" y="118" width="340" height="60" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="22" y="155" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="700">Registrar</text><text x="148" y="143" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Class schedule</text><text x="148" y="168" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Certificate</text><rect x="10" y="186" width="340" height="60" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="22" y="223" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="700">Facilities</text><text x="148" y="211" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Repair</text><text x="148" y="236" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Book a room</text><rect x="10" y="254" width="340" height="60" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="22" y="291" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="700">Library</text><text x="148" y="279" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Books due</text><text x="148" y="304" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Study space</text><rect x="384" y="2" width="360" height="322" rx="0" fill="#fff" stroke="#7b8784" stroke-width="2" stroke-dasharray="none"/><text x="400" y="34" font-size="23" text-anchor="start" fill="#1f7a6d" font-weight="700">By task</text><text x="728" y="34" font-size="17" text-anchor="end" fill="#55645f" font-weight="400">What do I want to do?</text><rect x="394" y="50" width="340" height="60" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="406" y="87" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="700">Pay</text><text x="532" y="75" font-size="18" text-anchor="start" fill="#a8431f" font-weight="700">Pay the fee</text><text x="532" y="100" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Refund</text><rect x="394" y="118" width="340" height="60" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="406" y="155" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="700">Ask for</text><text x="532" y="143" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Certificate</text><text x="532" y="168" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Repair</text><rect x="394" y="186" width="340" height="60" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="406" y="223" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="700">Book</text><text x="532" y="211" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Book a room</text><text x="532" y="236" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Study space</text><rect x="394" y="254" width="340" height="60" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="406" y="291" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="700">Check</text><text x="532" y="279" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Class schedule</text><text x="532" y="304" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Books due</text><rect x="768" y="2" width="360" height="322" rx="0" fill="#fff" stroke="#7b8784" stroke-width="2" stroke-dasharray="none"/><text x="784" y="34" font-size="23" text-anchor="start" fill="#1f7a6d" font-weight="700">By time</text><text x="1112" y="34" font-size="17" text-anchor="end" fill="#55645f" font-weight="400">When do I need it?</text><rect x="778" y="50" width="340" height="60" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="790" y="87" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="700">Every day</text><text x="916" y="75" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Class schedule</text><text x="916" y="100" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Study space</text><rect x="778" y="118" width="340" height="60" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="790" y="155" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="700">This week</text><text x="916" y="143" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Books due</text><text x="916" y="168" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Book a room</text><rect x="778" y="186" width="340" height="60" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="790" y="223" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="700">Each term</text><text x="916" y="211" font-size="18" text-anchor="start" fill="#a8431f" font-weight="700">Pay the fee</text><text x="916" y="236" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Certificate</text><rect x="778" y="254" width="340" height="60" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="790" y="291" font-size="19" text-anchor="start" fill="#1e2a2a" font-weight="700">If needed</text><text x="916" y="279" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Repair</text><text x="916" y="304" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Refund</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> follow "Pay the fee" through the three boxes. Which question does a student already know the answer to?
+</figcaption>
+</figure>
+<ul>
+<li>All three are possible. The right one depends on <strong>what people came to do</strong>.</li>
+<li>If people think "I need to pay today", grouping by office makes them learn your organization first.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>7</b><span>Source: Rosenfeld et al., 2015</span></div></section><section class="slide "><h2>2. Labels: use the words people already use</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Label on the screen</th>
@@ -373,7 +391,45 @@ Staff at the desk
 <li>Take labels from your <strong>interview notes</strong> and <strong>card sort</strong>, not from other apps.</li>
 <li>One thing has <strong>one name</strong> everywhere.</li>
 <li>A clear long label is better than a short unclear one.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><span>7</span></div></section><section class="slide small"><h2>3. Navigation answers three questions</h2><div class="body"><div class="big">
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>8</b><span>Source: Rosenfeld et al., 2015</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>Where good labels come from: read your own notes</h2><div class="body"><table>
+<thead>
+<tr>
+<th>What people said</th>
+<th>Word in the first design</th>
+<th>Word after the change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Is it <strong>free</strong>?" (P1, P3)</td>
+<td>Idle</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>"How long until it is <strong>done</strong>?" (P2)</td>
+<td>Remaining cycle time</td>
+<td>Done in 12 min</td>
+</tr>
+<tr>
+<td>"The one on the left is <strong>out of order</strong> again." (P3)</td>
+<td>Fault</td>
+<td>Out of order</td>
+</tr>
+<tr>
+<td>"<strong>When is it quiet?</strong>" (P1)</td>
+<td>Usage statistics</td>
+<td>Quiet hours</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to do it in 10 minutes</strong></p>
+<ol type="1">
+<li>Search your notes for the nouns and verbs that people used.</li>
+<li>Count them. Choose the word that most people used.</li>
+<li>If two words are equal, test both in the tree test.</li>
+</ol>
+<p>If the <strong>place</strong> already has a word, such as a sign on the machine, use the same one.</p>
+<p><span class="cap">Fictional example</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>9</b><span>Source: Rosenfeld et al., 2015</span></div></section><section class="slide small"><h2>3. Navigation answers three questions</h2><div class="body"><div class="big">
 <p>Where am I? What is here? Where can I go?</p>
 </div>
 <ul>
@@ -397,7 +453,7 @@ Staff at the desk
 <b>What is here?</b><br>The title<br><b>Where can I go?</b><br>Back, and the bar
 </div>
 </div>
-<p><span class="fc"><strong>How to read it:</strong> cover one part with your hand. If a question has no answer, that part is missing from your screen.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><span>8</span></div></section><section class="slide "><h2>4. Search and filters</h2><div class="body"><table>
+<p><span class="fc"><strong>How to read it:</strong> cover one part with your hand. If a question has no answer, that part is missing from your screen.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>10</b><span>Source: Rosenfeld et al., 2015; Material Design 3</span></div></section><section class="slide "><h2>4. Search and filters</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Use</th>
@@ -424,7 +480,7 @@ Staff at the desk
 </tbody>
 </table>
 <p>When a filter is on, <strong>show that it is on</strong>. People often think that data has disappeared.</p>
-<p>"No results" must say what to do next: remove a filter, or check the spelling.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><span>9</span></div></section><section class="slide section"><h2>Case study: a dashboard</h2><div class="body"><p>Users do not think in tables, even when the data does.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><span>10</span></div></section><section class="slide "><h2>The database view and the user&#x27;s view</h2><div class="body"><div class="two">
+<p>"No results" must say what to do next: remove a filter, or check the spelling.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>11</b><span>Source: Rosenfeld et al., 2015</span></div></section><section class="slide section"><h2>Case study: a dashboard</h2><div class="body"><p>Users do not think in tables, even when the data does.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>12</b></div></section><section class="slide "><h2>The database view and the user&#x27;s view</h2><div class="body"><div class="two">
 <section id="the-database-has" class="col">
 <h3>The database has</h3>
 <ul>
@@ -445,7 +501,7 @@ Staff at the desk
 <p>They need <strong>three tables to answer one question</strong>.</p>
 </section>
 </div>
-<p>A fictional police province: the chief opens the dashboard on a phone, outside the office, for one or two minutes.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><span>11</span></div></section><section class="slide "><h2>Different users, different first questions</h2><div class="body"><table>
+<p>A fictional police province: the chief opens the dashboard on a phone, outside the office, for one or two minutes.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>13</b></div></section><section class="slide "><h2>Different users, different first questions</h2><div class="body"><table>
 <thead>
 <tr>
 <th>User</th>
@@ -475,12 +531,12 @@ Staff at the desk
 </tr>
 </tbody>
 </table>
-<p>One menu for all three is a <strong>decision you must justify</strong>. It is not a default.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><span>12</span></div></section><section class="slide activity"><div class="time">7 minutes</div><h2>Structure without screens</h2><div class="body"><p>A university app has these items: class schedule, pay tuition, bus times, exam seat, library books due, request a certificate, dormitory repair, clubs, grades, emergency contact.</p>
+<p>One menu for all three is a <strong>decision you must justify</strong>. It is not a default.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>14</b></div></section><section class="slide activity"><div class="time">7 minutes</div><h2>Structure without screens</h2><div class="body"><p>A university app has these items: class schedule, pay tuition, bus times, exam seat, library books due, request a certificate, dormitory repair, clubs, grades, emergency contact.</p>
 <ol type="1">
 <li>In pairs, make 3 to 5 groups and name them.</li>
 <li>Compare with another pair. Which items moved?</li>
 <li>Which item is hardest to place? What does that tell you?</li>
-</ol></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><span>13</span></div></section><section class="slide section"><h2>Testing a structure</h2><div class="body"><p>Before you draw a single screen.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><span>14</span></div></section><section class="slide "><h2>Card sorting: how do people group things?</h2><div class="body"><table>
+</ol></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>15</b></div></section><section class="slide section"><h2>Testing a structure</h2><div class="body"><p>Before you draw a single screen.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>16</b></div></section><section class="slide "><h2>Card sorting: how do people group things?</h2><div class="body"><table>
 <thead>
 <tr>
 <th></th>
@@ -511,7 +567,18 @@ Staff at the desk
 <li>Ask people to <strong>think aloud</strong> while they move the cards</li>
 <li>Look for items that most people put together</li>
 <li>Disagreement is a finding too</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><span>15</span></div></section><section class="slide "><h2>Reading card sort results</h2><div class="body"><figure>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>17</b><span>Source: Spencer, 2009</span></div></section><section class="slide ex"><div class="time">Example</div><h2>What three people did with the same eight cards</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 334" width="1130" height="334" role="img" aria-label="Three participants sorted the same eight cards into named groups">
+<text x="0" y="60" font-size="24" text-anchor="start" fill="#1f7a6d" font-weight="700">C1</text><rect x="54" y="4" width="342" height="100" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="66" y="28" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="700">Now</text><rect x="62" y="37" width="160" height="28" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="142" y="57" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Free machines</text><rect x="228" y="37" width="160" height="28" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="308" y="57" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Next free time</text><rect x="62" y="69" width="160" height="28" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="142" y="89" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Machine details</text><rect x="408" y="4" width="342" height="100" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="420" y="28" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="700">My things</text><rect x="416" y="37" width="160" height="28" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="496" y="57" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">My reminders</text><rect x="582" y="37" width="160" height="28" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="662" y="57" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Set a reminder</text><rect x="762" y="4" width="342" height="100" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="774" y="28" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="700">Help</text><rect x="770" y="37" width="160" height="28" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="850" y="57" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Report a problem</text><rect x="936" y="37" width="160" height="28" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="1016" y="57" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Rules</text><rect x="770" y="69" width="160" height="28" rx="0" fill="#fdf6f2" stroke="#a8431f" stroke-width="2" stroke-dasharray="none"/><text x="850" y="89" font-size="17" text-anchor="middle" fill="#a8431f" font-weight="700">Quiet hours</text><text x="0" y="172" font-size="24" text-anchor="start" fill="#1f7a6d" font-weight="700">C2</text><rect x="54" y="116" width="342" height="100" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="66" y="140" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="700">Machines</text><rect x="62" y="149" width="160" height="28" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="142" y="169" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Free machines</text><rect x="228" y="149" width="160" height="28" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="308" y="169" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Next free time</text><rect x="62" y="181" width="160" height="28" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="142" y="201" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Machine details</text><rect x="228" y="181" width="160" height="28" rx="0" fill="#fdf6f2" stroke="#a8431f" stroke-width="2" stroke-dasharray="none"/><text x="308" y="201" font-size="17" text-anchor="middle" fill="#a8431f" font-weight="700">Quiet hours</text><rect x="408" y="116" width="342" height="100" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="420" y="140" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="700">Reminders</text><rect x="416" y="149" width="160" height="28" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="496" y="169" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">My reminders</text><rect x="582" y="149" width="160" height="28" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="662" y="169" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Set a reminder</text><rect x="762" y="116" width="342" height="100" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="774" y="140" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="700">Problems</text><rect x="770" y="149" width="160" height="28" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="850" y="169" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Report a problem</text><rect x="936" y="149" width="160" height="28" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="1016" y="169" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Rules</text><text x="0" y="284" font-size="24" text-anchor="start" fill="#1f7a6d" font-weight="700">C3</text><rect x="54" y="228" width="342" height="100" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="66" y="252" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="700">Can I go?</text><rect x="62" y="261" width="160" height="28" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="142" y="281" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Free machines</text><rect x="228" y="261" width="160" height="28" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="308" y="281" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Next free time</text><rect x="62" y="293" width="160" height="28" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="142" y="313" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Machine details</text><rect x="408" y="228" width="342" height="100" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="420" y="252" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="700">Plan</text><rect x="416" y="261" width="160" height="28" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="496" y="281" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">My reminders</text><rect x="582" y="261" width="160" height="28" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="662" y="281" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Set a reminder</text><rect x="416" y="293" width="160" height="28" rx="0" fill="#fdf6f2" stroke="#a8431f" stroke-width="2" stroke-dasharray="none"/><text x="496" y="313" font-size="17" text-anchor="middle" fill="#a8431f" font-weight="700">Quiet hours</text><rect x="762" y="228" width="342" height="100" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="774" y="252" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="700">Room</text><rect x="770" y="261" width="160" height="28" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="850" y="281" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Report a problem</text><rect x="936" y="261" width="160" height="28" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="1016" y="281" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Rules</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> one row is one person. The bold words are the names they wrote themselves. Find the orange card in each row. (Fictional example.)
+</figcaption>
+</figure>
+<ul>
+<li><strong>All three</strong> put the first three cards together. That group is safe.</li>
+<li>"Quiet hours" went to <strong>three different places</strong>. Unclear words, or it needs two ways in.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>18</b><span>Source: Spencer, 2009</span></div></section><section class="slide "><h2>Reading card sort results</h2><div class="body"><figure>
 <svg viewBox="0 0 1130 326" width="1130" height="326" role="img" aria-label="Agreement table for five cards sorted by five people">
 <text x="330" y="104" font-size="20" text-anchor="end" fill="#1e2a2a" font-weight="400">Free machines</text><text x="405" y="58" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">Free</text><rect x="348" y="74" width="116" height="44" fill="#f1f5f4" fill-opacity="1.00" stroke="#ccd5d2"/><text x="406" y="103" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400"></text><rect x="468" y="74" width="116" height="44" fill="#1f7a6d" fill-opacity="0.85" stroke="#ccd5d2"/><text x="526" y="103" font-size="19" text-anchor="middle" fill="#fff" font-weight="400">5 of 5</text><rect x="588" y="74" width="116" height="44" fill="#1f7a6d" fill-opacity="0.34" stroke="#ccd5d2"/><text x="646" y="103" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">2 of 5</text><rect x="708" y="74" width="116" height="44" fill="#1f7a6d" fill-opacity="0.17" stroke="#ccd5d2"/><text x="766" y="103" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">1 of 5</text><rect x="828" y="74" width="116" height="44" fill="#1f7a6d" fill-opacity="0.00" stroke="#ccd5d2"/><text x="886" y="103" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">0 of 5</text><text x="330" y="152" font-size="20" text-anchor="end" fill="#1e2a2a" font-weight="400">Next free time</text><text x="525" y="58" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">Next</text><rect x="348" y="122" width="116" height="44" fill="#1f7a6d" fill-opacity="0.85" stroke="#ccd5d2"/><text x="406" y="151" font-size="19" text-anchor="middle" fill="#fff" font-weight="400">5 of 5</text><rect x="468" y="122" width="116" height="44" fill="#f1f5f4" fill-opacity="1.00" stroke="#ccd5d2"/><text x="526" y="151" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400"></text><rect x="588" y="122" width="116" height="44" fill="#1f7a6d" fill-opacity="0.51" stroke="#ccd5d2"/><text x="646" y="151" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">3 of 5</text><rect x="708" y="122" width="116" height="44" fill="#1f7a6d" fill-opacity="0.34" stroke="#ccd5d2"/><text x="766" y="151" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">2 of 5</text><rect x="828" y="122" width="116" height="44" fill="#1f7a6d" fill-opacity="0.00" stroke="#ccd5d2"/><text x="886" y="151" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">0 of 5</text><text x="330" y="200" font-size="20" text-anchor="end" fill="#1e2a2a" font-weight="400">Set a reminder</text><text x="645" y="58" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">Reminder</text><rect x="348" y="170" width="116" height="44" fill="#1f7a6d" fill-opacity="0.34" stroke="#ccd5d2"/><text x="406" y="199" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">2 of 5</text><rect x="468" y="170" width="116" height="44" fill="#1f7a6d" fill-opacity="0.51" stroke="#ccd5d2"/><text x="526" y="199" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">3 of 5</text><rect x="588" y="170" width="116" height="44" fill="#f1f5f4" fill-opacity="1.00" stroke="#ccd5d2"/><text x="646" y="199" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400"></text><rect x="708" y="170" width="116" height="44" fill="#1f7a6d" fill-opacity="0.17" stroke="#ccd5d2"/><text x="766" y="199" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">1 of 5</text><rect x="828" y="170" width="116" height="44" fill="#1f7a6d" fill-opacity="0.17" stroke="#ccd5d2"/><text x="886" y="199" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">1 of 5</text><text x="330" y="248" font-size="20" text-anchor="end" fill="#1e2a2a" font-weight="400">Quiet hours</text><text x="765" y="58" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">Quiet</text><rect x="348" y="218" width="116" height="44" fill="#1f7a6d" fill-opacity="0.17" stroke="#ccd5d2"/><text x="406" y="247" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">1 of 5</text><rect x="468" y="218" width="116" height="44" fill="#1f7a6d" fill-opacity="0.34" stroke="#ccd5d2"/><text x="526" y="247" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">2 of 5</text><rect x="588" y="218" width="116" height="44" fill="#1f7a6d" fill-opacity="0.17" stroke="#ccd5d2"/><text x="646" y="247" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">1 of 5</text><rect x="708" y="218" width="116" height="44" fill="#f1f5f4" fill-opacity="1.00" stroke="#ccd5d2"/><text x="766" y="247" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400"></text><rect x="828" y="218" width="116" height="44" fill="#1f7a6d" fill-opacity="0.00" stroke="#ccd5d2"/><text x="886" y="247" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">0 of 5</text><text x="330" y="296" font-size="20" text-anchor="end" fill="#1e2a2a" font-weight="400">Report a problem</text><text x="885" y="58" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">Report</text><rect x="348" y="266" width="116" height="44" fill="#1f7a6d" fill-opacity="0.00" stroke="#ccd5d2"/><text x="406" y="295" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">0 of 5</text><rect x="468" y="266" width="116" height="44" fill="#1f7a6d" fill-opacity="0.00" stroke="#ccd5d2"/><text x="526" y="295" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">0 of 5</text><rect x="588" y="266" width="116" height="44" fill="#1f7a6d" fill-opacity="0.17" stroke="#ccd5d2"/><text x="646" y="295" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">1 of 5</text><rect x="708" y="266" width="116" height="44" fill="#1f7a6d" fill-opacity="0.00" stroke="#ccd5d2"/><text x="766" y="295" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400">0 of 5</text><rect x="828" y="266" width="116" height="44" fill="#f1f5f4" fill-opacity="1.00" stroke="#ccd5d2"/><text x="886" y="295" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="400"></text><text x="5" y="22" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="700">How many of 5 people put these two cards together?</text><rect x="345" y="71" width="242" height="98" rx="0" fill="none" stroke="#a8431f" stroke-width="4" stroke-dasharray="none"/><text x="965" y="116" font-size="20" text-anchor="start" fill="#a8431f" font-weight="700">One group</text><text x="965" y="142" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Always together</text><path d="M590 112L610 112" stroke="#a8431f" stroke-width="0" fill="none" stroke-dasharray="none"/><text x="965" y="296" font-size="20" text-anchor="start" fill="#a8431f" font-weight="700">Alone</text><text x="965" y="322" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Needs its own place</text>
 </svg>
@@ -522,14 +589,14 @@ Staff at the desk
 <ul>
 <li>Read the table in both directions. The color is the same.</li>
 <li>Middle values, such as 2 or 3 of 5, are where you <strong>ask why</strong>.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><span>16</span></div></section><section class="slide "><h2>Sitemap: draw what you decided</h2><div class="body"><svg viewBox="0 0 1130 330" width="1130" role="img" aria-label="Sitemap: Laundry room home leads to machine details, my reminders, and quiet hours. Machine details leads to set a reminder and report a problem">
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>19</b><span>Source: Spencer, 2009</span></div></section><section class="slide "><h2>Sitemap: draw what you decided</h2><div class="body"><svg viewBox="0 0 1130 330" width="1130" role="img" aria-label="Sitemap: Laundry room home leads to machine details, my reminders, and quiet hours. Machine details leads to set a reminder and report a problem">
 <g fill="none" stroke="#7b8784" stroke-width="2"><path d="M565 72v38M185 110h760M185 110v30M565 110v30M945 110v30M565 206v30M400 236h330M400 236v26M730 236v26"/></g><g fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2"><rect x="405" y="8" width="320" height="64"/><rect x="55" y="140" width="260" height="66"/><rect x="435" y="140" width="260" height="66"/><rect x="815" y="140" width="260" height="66"/><rect x="270" y="262" width="260" height="60"/><rect x="600" y="262" width="260" height="60"/></g><g font-size="22" text-anchor="middle" fill="#1e2a2a"><text x="565" y="47" font-weight="700">Laundry room (free machines)</text><text x="185" y="180">My reminders</text><text x="565" y="180">Machine details</text><text x="945" y="180">Quiet hours</text><text x="400" y="299">Set a reminder</text><text x="730" y="299">Report a problem</text></g>
 </svg>
 <ul>
 <li>One box is one screen. Use the <strong>same labels</strong> as your interface.</li>
 <li>The most important task should need the fewest steps.</li>
 <li>If two boxes always open together, maybe they are one screen.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><span>17</span></div></section><section class="slide "><h2>Tree testing: can people find it?</h2><div class="body"><p>Show only the text menu. No colors, no icons. Give a task: <strong>"Your machine is broken. Where would you go?"</strong></p>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>20</b><span>Source: Rosenfeld et al., 2015</span></div></section><section class="slide "><h2>Tree testing: can people find it?</h2><div class="body"><p>Show only the text menu. No colors, no icons. Give a task: <strong>"Your machine is broken. Where would you go?"</strong></p>
 <table>
 <thead>
 <tr>
@@ -555,7 +622,29 @@ Staff at the desk
 </tbody>
 </table>
 <p>Do not use the words of the menu in your task. "Find Quiet hours" tests reading, not structure.</p>
-<p><span class="cap">Fictional results</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><span>18</span></div></section><section class="slide "><h2>AI in this step</h2><div class="body"><table>
+<p><span class="cap">Fictional results</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>21</b><span>Source: Nielsen Norman Group, 2023</span></div></section><section class="slide ex"><div class="time">Example</div><h2>Follow five people through the menu</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 306" width="1130" height="306" role="img" aria-label="Menu tree with the first choice of five people: three chose My reminders, two chose Quiet hours">
+<text x="0" y="24" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">Task: "You do not like crowds. Find out when to go." 5 people</text><rect x="0" y="130" width="190" height="62" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="95.0" y="168.0" font-size="20" text-anchor="middle" fill="#1e2a2a" font-weight="700">Laundry room</text><path d="M190 161L420 84" stroke="#a8431f" stroke-width="14" fill="none" stroke-dasharray="none"/><rect x="420" y="52" width="240" height="64" rx="0" fill="#fdf6f2" stroke="#a8431f" stroke-width="2" stroke-dasharray="none"/><text x="540.0" y="91.0" font-size="20" text-anchor="middle" fill="#1e2a2a" font-weight="700">My reminders</text><text x="680" y="80" font-size="20" text-anchor="start" fill="#a8431f" font-weight="700">3 of 5 went here first</text><text x="680" y="106" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">"It should tell me when to come." (R2)</text><path d="M190 161L420 176" stroke="#7b8784" stroke-width="1.5" fill="none" stroke-dasharray="none"/><rect x="420" y="144" width="240" height="64" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="2" stroke-dasharray="none"/><text x="540.0" y="183.0" font-size="20" text-anchor="middle" fill="#1e2a2a" font-weight="700">Machine details</text><text x="680" y="172" font-size="20" text-anchor="start" fill="#55645f" font-weight="400">0 of 5</text><text x="680" y="198" font-size="18" text-anchor="start" fill="#55645f" font-weight="400"></text><path d="M190 161L420 268" stroke="#1f7a6d" stroke-width="9" fill="none" stroke-dasharray="none"/><rect x="420" y="236" width="240" height="64" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="540.0" y="275.0" font-size="20" text-anchor="middle" fill="#1e2a2a" font-weight="700">Quiet hours</text><text x="680" y="264" font-size="20" text-anchor="start" fill="#1f7a6d" font-weight="700">2 of 5 went here first</text><text x="680" y="290" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">The answer is here</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> a thicker line means more people. (Fictional example.)
+</figcaption>
+</figure>
+<ul>
+<li>The thick line is where most people went <strong>first</strong>. It is not where we put the answer.</li>
+<li>We do not teach people the "right" way. We move the page to the place where they looked.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>22</b><span>Source: Nielsen Norman Group, 2023</span></div></section><section class="slide ex"><div class="time">Example</div><h2>The sitemap before and after the test</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 322" width="1130" height="322" role="img" aria-label="Sitemap before and after the test. Quiet hours moved under a new group named Plan my laundry">
+<text x="0" y="24" font-size="23" text-anchor="start" fill="#a8431f" font-weight="700">Before</text><rect x="160" y="8" width="230" height="48" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="275.0" y="38.6" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="700">Laundry room</text><path d="M275 56L88.0 104" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><rect x="0" y="104" width="176" height="50" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="88.0" y="135.7" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="700">My reminders</text><path d="M275 56L275.0 104" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><rect x="187" y="104" width="176" height="50" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="275.0" y="135.7" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="700">Machine details</text><path d="M275.0 154L205.0 200" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><rect x="137.0" y="200" width="136" height="46" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="205.0" y="228.6" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="700">Set a reminder</text><path d="M275.0 154L345.0 200" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><rect x="277.0" y="200" width="136" height="46" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="345.0" y="228.6" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="700">Report a problem</text><path d="M275 56L462.0 104" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><rect x="374" y="104" width="176" height="50" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="462.0" y="135.7" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="700">Quiet hours</text><text x="580" y="24" font-size="23" text-anchor="start" fill="#1f7a6d" font-weight="700">After</text><rect x="740" y="8" width="230" height="48" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="855.0" y="38.6" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="700">Laundry room</text><path d="M855 56L714.0 104" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><rect x="580" y="104" width="268" height="50" rx="0" fill="#fdf6f2" stroke="#a8431f" stroke-width="2" stroke-dasharray="none"/><text x="714.0" y="135.7" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="700">Plan my laundry</text><path d="M714.0 154L646.0 200" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><rect x="580" y="200" width="132" height="46" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="646.0" y="228.6" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="700">My reminders</text><path d="M714.0 154L782.0 200" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><rect x="716" y="200" width="132" height="46" rx="0" fill="#fdf6f2" stroke="#a8431f" stroke-width="2" stroke-dasharray="none"/><text x="782.0" y="228.6" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="700">Quiet hours</text><path d="M855 56L993.0 104" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><rect x="859" y="104" width="268" height="50" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="993.0" y="135.7" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="700">Machine details</text><path d="M993.0 154L925.0 200" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><rect x="859" y="200" width="132" height="46" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="925.0" y="228.6" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="700">Set a reminder</text><path d="M993.0 154L1061.0 200" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><rect x="995" y="200" width="132" height="46" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="1061.0" y="228.6" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="700">Report a problem</text><text x="0" y="284" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">1. "Quiet hours" moved: 3 of 5 looked near the reminders first.</text><text x="0" y="314" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">2. New name "Plan my laundry": C3 used the word "Plan" for this group.</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> the orange boxes are the only changes. Everything that worked stayed the same.
+</figcaption>
+</figure>
+<ul>
+<li>Two changes, two reasons: one from the tree test, one from the card sort. Both go in the decision log.</li>
+<li>Test the new tree again with <strong>new</strong> people. The first group already knows the answer.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>23</b><span>Source: Nielsen Norman Group, 2023; Rosenfeld et al., 2015</span></div></section><section class="slide "><h2>AI in this step</h2><div class="body"><table>
 <thead>
 <tr>
 <th>You may</th>
@@ -576,18 +665,18 @@ Staff at the desk
 <td>Accept labels that your users never said</td>
 </tr>
 </tbody>
-</table></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><span>19</span></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
+</table></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>24</b></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
 <li>Structure comes before screens. Test it with text only.</li>
 <li>Group and name things as users do, not as the database does.</li>
 <li>Every menu item has a cost.</li>
 <li>If most people look in the "wrong" place, the place is right and your menu is wrong.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><span>20</span></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>25</b></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
 <li>Rosenfeld, L., Morville, P., &amp; Arango, J. (2015). Information architecture: For the web and beyond (4th ed.). ISBN 9781491911686 <span class="mut">Used for: organization, labels, navigation, search.</span></li>
 <li>Spencer, D. (2009). Card sorting: Designing usable categories. ISBN 9781933820026 <span class="mut">Used for: card sorting.</span></li>
 <li>Nielsen Norman Group. (2023). Tree testing: Evaluate menu labels and categories. nngroup.com/articles/tree-testing <span class="mut">Used for: tree testing.</span></li>
 <li>Google. Material Design 3: Components. m3.material.io/components. Components shown: Material Web 2.5.0, Apache License 2.0, github.com/material-components/material-web <span class="mut">Used for: UI components on the slides.</span></li>
 </ol>
-<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked on 23 December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><span>21</span></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
+<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked in December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 5</span><b>26</b></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
   var s = [].slice.call(document.querySelectorAll('.slide')), i = 0;
   var st = document.getElementById('stage');
   function fit() {

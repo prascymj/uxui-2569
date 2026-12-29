@@ -15,12 +15,16 @@ body{position:fixed;inset:0}
 .slide li>p{margin:0}
 .body{flex:1;min-height:0}
 .foot{position:absolute;left:72px;right:72px;bottom:18px;font-size:15px;color:var(--mut);display:flex;gap:18px}
-.foot span+span{font-weight:700;color:var(--ink)}
+.foot b{color:var(--ink)}
 table{border-collapse:collapse;width:100%;font-size:25px;line-height:1.35;margin:0 0 14px}
 th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
 th{border-bottom:2px solid var(--ink)}
 .small table{font-size:22px}
 .small{font-size:24px}
+.dense{font-size:22px}
+.dense table{font-size:20px}
+.dense th,.dense td{padding:6px 14px 6px 0}
+.dense pre{font-size:18px;padding:12px 16px}
 .sched .two{gap:40px;grid-template-columns:1.06fr 1fr}
 .sched table{font-size:19px;line-height:1.3}
 .sched th,.sched td{padding:7px 10px 7px 0}
@@ -39,7 +43,8 @@ th{border-bottom:2px solid var(--ink)}
 .section p{font-size:27px;color:var(--mut);max-width:900px}
 .activity{background:#fdf6f2}
 .activity .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc2);color:var(--acc2);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
-.activity h2{padding-right:170px}
+.activity h2,.ex h2{padding-right:170px}
+.ex .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc);color:var(--acc);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
 .activity li::marker{color:var(--acc2)}
 .big{font-size:36px;line-height:1.4}
 .mut{color:var(--mut)}
@@ -70,12 +75,13 @@ svg text{font-family:var(--font)}
 .pair>div{flex:none}
 .pair>.txt{flex:1}
 figure{margin:6px 0 0}
-figure+ul{margin-top:18px}
+.slide figure+ul,.slide figure+p{margin-top:16px}
+.wideph{width:330px}
 figure svg{display:block}
 figcaption{font-size:20px;line-height:1.4;margin-top:8px}
 figcaption .src{color:var(--mut)}
-.refs .body{font-size:20px;line-height:1.42}
-.refs li{overflow-wrap:anywhere;margin-bottom:12px}
+.refs .body{font-size:17px;line-height:1.36}
+.refs li{overflow-wrap:anywhere;margin-bottom:7px}
 .fc{display:block;font-size:20px;line-height:1.4;margin-top:12px}
 .cell p{margin:0}
 .demo{display:flex;flex-direction:column;justify-content:center;background:var(--soft);padding:10px 16px;font-size:18px;line-height:1.35}
@@ -181,6 +187,7 @@ figcaption .src{color:var(--mut)}
 .q4>.cell>p{font-size:19px;line-height:1.4;text-align:center}
 .q4 .scr{height:282px;margin-bottom:8px}
 .q4 .scr p{margin:0 0 6px}
+.q4.tall .scr{height:270px}
 .q4 .scr.mid{display:flex;justify-content:center;align-items:center}
 .q4 .scr md-filled-button,.q4 .scr md-outlined-button{margin-top:14px}
 .q4 .n{font-size:38px;font-weight:700;line-height:1.2}
@@ -252,11 +259,11 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tr>
 </tbody>
 </table>
-<p>You need your evidence cards, persona, and journey map from Week 3.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><span>2</span></div></section><section class="slide "><h2>One chain, from evidence to feature</h2><div class="body"><svg viewBox="0 0 1130 170" width="1130" role="img" aria-label="Evidence, theme, point of view, How Might We, user story, feature">
+<p>You need your evidence cards, persona, and journey map from Week 3.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><b>2</b></div></section><section class="slide "><h2>One chain, from evidence to feature</h2><div class="body"><svg viewBox="0 0 1130 170" width="1130" role="img" aria-label="Evidence, theme, point of view, How Might We, user story, feature">
 <g text-anchor="middle" font-size="21" font-weight="700" fill="#1e2a2a"><g fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2"><rect x="2" y="30" width="150" height="80"/><rect x="197" y="30" width="150" height="80"/><rect x="392" y="30" width="150" height="80"/><rect x="587" y="30" width="150" height="80"/><rect x="782" y="30" width="150" height="80"/><rect x="977" y="30" width="150" height="80"/></g><path d="M152 70h34M347 70h34M542 70h34M737 70h34M932 70h34" stroke="#1f7a6d" stroke-width="2"/><path d="M197 70l-12-7v14zM392 70l-12-7v14zM587 70l-12-7v14zM782 70l-12-7v14zM977 70l-12-7v14z" fill="#1f7a6d"/><text x="77" y="77">Evidence</text><text x="272" y="77">Theme</text><text x="467" y="65">Point of</text><text x="467" y="91">view</text><text x="662" y="65">How Might</text><text x="662" y="91">We</text><text x="857" y="77">User story</text><text x="1052" y="77">Feature</text></g>
 </svg>
 <p>After interviews, teams often jump straight to features: "Let's add a map and chat."</p>
-<p>If someone asks, <strong>"Why does this feature exist?"</strong>, you should be able to walk back along this chain to something a real person said or did.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><span>3</span></div></section><section class="slide "><h2>Step 1. Affinity diagram: name what you learned</h2><div class="body"><ol type="1">
+<p>If someone asks, <strong>"Why does this feature exist?"</strong>, you should be able to walk back along this chain to something a real person said or did.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><b>3</b></div></section><section class="slide "><h2>Step 1. Affinity diagram: name what you learned</h2><div class="body"><ol type="1">
 <li>One finding per note, with its code.</li>
 <li>Put related notes together. <strong>Do not name the groups yet.</strong></li>
 <li>When groups are stable, name each one with a <strong>sentence</strong>.</li>
@@ -279,7 +286,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tr>
 </tbody>
 </table>
-<p>A one-word name says what the notes are about. A sentence says <strong>what you learned</strong>.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><span>4</span></div></section><section class="slide "><h2>What an affinity diagram looks like</h2><div class="body"><figure>
+<p>A one-word name says what the notes are about. A sentence says <strong>what you learned</strong>.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><b>4</b><span>Source: Beyer and Holtzblatt, 1998</span></div></section><section class="slide "><h2>What an affinity diagram looks like</h2><div class="body"><figure>
 <svg viewBox="0 0 1130 304" width="1130" height="304" role="img" aria-label="Separate notes are grouped, then each group is named with a sentence">
 <text x="150" y="22" font-size="20" text-anchor="middle" fill="#1e2a2a" font-weight="700">1. Separate notes</text><text x="500" y="22" font-size="20" text-anchor="middle" fill="#1e2a2a" font-weight="700">2. Related notes</text><text x="900" y="22" font-size="20" text-anchor="middle" fill="#1e2a2a" font-weight="700">3. Named with a sentence</text><rect x="20" y="50" width="130" height="56" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="85" y="84" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Three trips</text><rect x="160" y="40" width="130" height="56" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="225" y="74" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Full at 19:00</text><rect x="40" y="130" width="130" height="56" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="105" y="164" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Asks friend</text><rect x="180" y="120" width="130" height="56" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="245" y="154" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">After class</text><rect x="20" y="210" width="130" height="56" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="85" y="244" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Looks from stairs</text><rect x="185" y="200" width="130" height="56" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="250" y="234" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Sunday only</text><path d="M325 150L362.0 150.0" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="372,150 359.0,157.0 359.0,143.0" fill="#1f7a6d"/><path d="M652 150L690.0 150.0" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="700,150 687.0,157.0 687.0,143.0" fill="#1f7a6d"/><rect x="385" y="40" width="256" height="120" rx="0" fill="none" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="7 6"/><text x="405" y="74" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Three trips</text><text x="405" y="106" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Asks friend</text><text x="405" y="138" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Looks from stairs</text><rect x="385" y="176" width="256" height="120" rx="0" fill="none" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="7 6"/><text x="405" y="210" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Full at 19:00</text><text x="405" y="242" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">After class</text><text x="405" y="274" font-size="18" text-anchor="start" fill="#1e2a2a" font-weight="400">Sunday only</text><rect x="712" y="40" width="408" height="120" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="730" y="84" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="700">Students cannot know from their</text><text x="730" y="112" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="700">room if a machine is free</text><text x="730" y="142" font-size="18" text-anchor="start" fill="#1f7a6d" font-weight="400">P1, P2, P3</text><rect x="712" y="176" width="408" height="120" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="730" y="220" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="700">Students plan laundry around</text><text x="730" y="248" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="700">classes, so they all go together</text><text x="730" y="278" font-size="18" text-anchor="start" fill="#1f7a6d" font-weight="400">P1, P2</text>
 </svg>
@@ -289,7 +296,18 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </figure>
 <ul>
 <li>Notes from different people can sit in one group. That is how a <strong>pattern</strong> appears.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><span>5</span></div></section><section class="slide "><h2>Step 2. Point of view: one sentence that decides the direction</h2><div class="body"><div class="big">
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><b>5</b><span>Source: Beyer and Holtzblatt, 1998</span></div></section><section class="slide ex"><div class="time">Example</div><h2>A finished board: ten notes, three groups</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 340" width="1130" height="340" role="img" aria-label="Affinity board with three named groups and one single note">
+<rect x="0" y="2" width="300" height="334" rx="0" fill="none" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="6 5"/><rect x="0" y="2" width="300" height="66" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="150" y="30" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="700">Students walk down without</text><text x="150" y="55" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="700">knowing if a machine is free</text><rect x="10" y="82" width="136" height="112" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="22" y="107" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">Three trips,</text><text x="22" y="130" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">all full</text><text x="136" y="184" font-size="16" text-anchor="end" fill="#1f7a6d" font-weight="700">P1</text><rect x="154" y="82" width="136" height="112" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="166" y="107" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">One failed</text><text x="166" y="130" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">trip last week</text><text x="280" y="184" font-size="16" text-anchor="end" fill="#1f7a6d" font-weight="700">P2</text><rect x="10" y="206" width="136" height="112" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="22" y="231" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">Looks from</text><text x="22" y="254" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">the stairs,</text><text x="22" y="277" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">turns back</text><text x="136" y="308" font-size="16" text-anchor="end" fill="#1f7a6d" font-weight="700">O1</text><rect x="154" y="206" width="136" height="112" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="166" y="231" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">Looks at all</text><text x="166" y="254" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">8 machines,</text><text x="166" y="277" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">leaves</text><text x="280" y="308" font-size="16" text-anchor="end" fill="#1f7a6d" font-weight="700">O3</text><rect x="312" y="2" width="300" height="334" rx="0" fill="none" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="6 5"/><rect x="312" y="2" width="300" height="66" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="462" y="30" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="700">Friends are the</text><text x="462" y="55" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="700">information system</text><rect x="322" y="82" width="136" height="112" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="334" y="107" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">Asks a friend</text><text x="334" y="130" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">on floor 1</text><text x="448" y="184" font-size="16" text-anchor="end" fill="#1f7a6d" font-weight="700">P1</text><rect x="466" y="82" width="136" height="112" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="478" y="107" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">Opens LINE</text><text x="478" y="130" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">before going</text><text x="478" y="153" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">down</text><text x="592" y="184" font-size="16" text-anchor="end" fill="#1f7a6d" font-weight="700">P3</text><rect x="322" y="206" width="136" height="112" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="334" y="231" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">Friend was</text><text x="334" y="254" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">asleep, went</text><text x="334" y="277" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">down anyway</text><text x="448" y="308" font-size="16" text-anchor="end" fill="#1f7a6d" font-weight="700">P1</text><rect x="624" y="2" width="300" height="334" rx="0" fill="none" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="6 5"/><rect x="624" y="2" width="300" height="66" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="774" y="30" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="700">A finished machine</text><text x="774" y="55" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="700">is not a free machine</text><rect x="634" y="82" width="136" height="112" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="646" y="107" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">Nobody came</text><text x="646" y="130" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">for 16</text><text x="646" y="153" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">minutes</text><text x="760" y="184" font-size="16" text-anchor="end" fill="#1f7a6d" font-weight="700">O4</text><rect x="778" y="82" width="136" height="112" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="790" y="107" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">Clothes were</text><text x="790" y="130" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">put on the</text><text x="790" y="153" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">floor</text><text x="904" y="184" font-size="16" text-anchor="end" fill="#1f7a6d" font-weight="700">P1</text><rect x="960" y="82" width="160" height="112" rx="0" fill="#fdf6f2" stroke="#a8431f" stroke-width="1.5" stroke-dasharray="none"/><text x="972" y="107" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">No coins for</text><text x="972" y="130" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">the machine</text><text x="1110" y="184" font-size="16" text-anchor="end" fill="#1f7a6d" font-weight="700">P2</text><text x="1040" y="40" font-size="19" text-anchor="middle" fill="#a8431f" font-weight="700">Alone, for now</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> read the three green sentences first. Then check that the notes below really support them. (Fictional example.)
+</figcaption>
+</figure>
+<ul>
+<li>The code on each note never disappears. You need it in every later step.</li>
+<li>One note is alone. <strong>Keep it.</strong> It may become important after the next interview.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><b>6</b><span>Source: Nielsen Norman Group, 2024</span></div></section><section class="slide "><h2>Step 2. Point of view: one sentence that decides the direction</h2><div class="body"><div class="big">
 <p>[User] <strong>needs</strong> [need] <strong>because</strong> [insight].</p>
 </div>
 <ul>
@@ -304,7 +322,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <figcaption>
 <b>How to read it:</b> read the three boxes as one sentence, then ask the question under each box. If one answer is missing, the sentence is not finished.
 </figcaption>
-</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><span>6</span></div></section><section class="slide "><h2>Weak and strong points of view</h2><div class="body"><table>
+</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><b>7</b><span>Source: Nielsen Norman Group, 2021</span></div></section><section class="slide "><h2>Weak and strong points of view</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Version</th>
@@ -326,7 +344,39 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tr>
 </tbody>
 </table>
-<p><strong>Test:</strong> could another team copy your sentence into their project? If yes, it is too general.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><span>7</span></div></section><section class="slide "><h2>Step 3. How Might We: open the problem</h2><div class="body"><table>
+<p><strong>Test:</strong> could another team copy your sentence into their project? If yes, it is too general.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><b>8</b></div></section><section class="slide ex small"><div class="time">Example</div><h2>How one point of view improved in four versions</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Sentence</th>
+<th>What is still wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Students need a laundry app.</td>
+<td>An app is a solution, not a need</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Students need to save time.</td>
+<td>Who, and when? Everybody needs this</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Students on upper floors need to know if a machine is free, because the room is often full.</td>
+<td>Better. But "often full" is a fact about the room, not about people</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Students on <strong>upper floors</strong> need to <strong>know whether a trip is worth making</strong>, because <strong>they lose time on failed trips and rely on friends for news</strong> (P1, P2, P3).</td>
+<td>Ready</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Where did version 4 come from?</strong> The team went back to the affinity board and read the group names again. "Friends are the information system" was already there.</p>
+<p>Expect to write at least three versions. The first one is often a solution.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><b>9</b><span>Source: Nielsen Norman Group, 2021</span></div></section><section class="slide "><h2>Step 3. How Might We: open the problem</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Question</th>
@@ -356,7 +406,58 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <figcaption>
 <b>How to read it:</b> aim for the middle. If you can think of only one answer, move left. If any answer fits, move right.
 </figcaption>
-</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><span>8</span></div></section><section class="slide "><h2>Step 4. User stories</h2><div class="body"><div class="big">
+</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><b>10</b><span>Source: Nielsen Norman Group, 2021</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>Eight questions from one point of view</h2><div class="body"><table>
+<thead>
+<tr>
+<th>How might we ...</th>
+<th>Keep?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. help students decide before they leave their room?</td>
+<td><strong>Yes</strong></td>
+<td>Goes directly to the cause (step 2 of the journey)</td>
+</tr>
+<tr>
+<td>2. make a failed trip less annoying?</td>
+<td>No</td>
+<td>Treats the pain, not the cause</td>
+</tr>
+<tr>
+<td>3. let the machine tell people when it is free?</td>
+<td><strong>Yes</strong></td>
+<td>Opens ideas without a phone</td>
+</tr>
+<tr>
+<td>4. build a booking system?</td>
+<td>No</td>
+<td>It is a solution, and P2 never plans</td>
+</tr>
+<tr>
+<td>5. make news from friends work for everybody?</td>
+<td><strong>Yes</strong></td>
+<td>Starts from what people already do (P1, P3)</td>
+</tr>
+<tr>
+<td>6. reduce the time a finished machine stays full?</td>
+<td><strong>Yes</strong></td>
+<td>It was 16 minutes in one case (O4, O5)</td>
+</tr>
+<tr>
+<td>7. make laundry fun?</td>
+<td>No</td>
+<td>No evidence that people want this</td>
+</tr>
+<tr>
+<td>8. buy more machines?</td>
+<td>No</td>
+<td>Not a decision that we can make</td>
+</tr>
+</tbody>
+</table>
+<p>Four are kept. Each one leads to <strong>different</strong> ideas. If two questions give the same ideas, keep one.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><b>11</b><span>Source: Nielsen Norman Group, 2021</span></div></section><section class="slide "><h2>Step 4. User stories</h2><div class="body"><div class="big">
 <p><strong>As a</strong> [user], <strong>I want to</strong> [action] <strong>so that</strong> [benefit].</p>
 </div>
 <p>"As a student on an upper floor, I want to see how many machines are free so that I do not make a failed trip." (P1, P2)</p>
@@ -365,7 +466,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <li>It describes the look: "I want a big blue button."</li>
 <li>The benefit repeats the action: "I want to see machines so that I can see machines."</li>
 <li>It has no evidence code.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><span>9</span></div></section><section class="slide "><h2>Step 5. Acceptance criteria: how will we know it works?</h2><div class="body"><p><strong>Given</strong> a situation, <strong>when</strong> the user does something, <strong>then</strong> something can be seen.</p>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><b>12</b><span>Source: Cohn, 2004</span></div></section><section class="slide "><h2>Step 5. Acceptance criteria: how will we know it works?</h2><div class="body"><p><strong>Given</strong> a situation, <strong>when</strong> the user does something, <strong>then</strong> something can be seen.</p>
 <ul>
 <li><strong>Given</strong> I am in my room, <strong>when</strong> I open the first screen, <strong>then</strong> I see the number of free machines without scrolling.</li>
 <li><strong>Given</strong> the status is more than 5 minutes old, <strong>when</strong> I look at the number, <strong>then</strong> I see the time of the last update.</li>
@@ -384,7 +485,26 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tr>
 </tbody>
 </table>
-<p>You will use these criteria again in the <strong>Week 12 usability test</strong>.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><span>10</span></div></section><section class="slide "><h2>Step 6. MoSCoW: decide what comes first</h2><div class="body"><table>
+<p>You will use these criteria again in the <strong>Week 12 usability test</strong>.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><b>13</b><span>Source: Cohn, 2004; Fowler, 2013</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>One complete user story card</h2><div class="body"><div class="two">
+<section id="story-1" class="col">
+<h3>Story 1</h3>
+<p><strong>As a</strong> student on an upper floor, <strong>I want to</strong> see how many machines are free <strong>so that</strong> I do not make a failed trip.</p>
+<p><strong>Evidence:</strong> P1, P2, P3, O1</p>
+<p><strong>From:</strong> How might we help students decide before they leave their room?</p>
+<p><strong>Priority:</strong> Must have</p>
+<p><strong>Not included:</strong> choosing a machine, booking, payment</p>
+</section>
+<section id="acceptance-criteria" class="col">
+<h3>Acceptance criteria</h3>
+<ol type="1">
+<li><strong>Given</strong> I am in my room, <strong>when</strong> I open the first screen, <strong>then</strong> I see the number without scrolling.</li>
+<li><strong>Given</strong> all 8 machines are busy, <strong>when</strong> I open the first screen, <strong>then</strong> I see "0 free" and the next free time.</li>
+<li><strong>Given</strong> the data is more than 5 minutes old, <strong>when</strong> I look at the number, <strong>then</strong> I see when it was updated.</li>
+<li><strong>Given</strong> there is no internet, <strong>when</strong> I open the screen, <strong>then</strong> I see the last known number and its time.</li>
+</ol>
+</section>
+</div>
+<p>Criterion 1 is the happy day. Criteria 2 to 4 are the <strong>difficult days</strong>. A story with only one criterion is usually not finished.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><b>14</b><span>Source: Cohn, 2004; Fowler, 2013</span></div></section><section class="slide "><h2>Step 6. MoSCoW: decide what comes first</h2><div class="body"><table>
 <thead>
 <tr>
 <th>Level</th>
@@ -415,13 +535,34 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tr>
 </tbody>
 </table>
-<p>If everything is a Must have, you have not prioritized.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><span>11</span></div></section><section class="slide activity"><div class="time">10 minutes</div><h2>Check yourself before the team work</h2><div class="body"><p>Write your answers, then compare with the key in the learning pack.</p>
+<p>If everything is a Must have, you have not prioritized.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><b>15</b><span>Source: Nielsen Norman Group, 2021</span></div></section><section class="slide ex"><div class="time">Example</div><h2>The same feature list, before and after one question</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 332" width="1130" height="332" role="img" aria-label="MoSCoW board before with six Must items, and after with two">
+<text x="0" y="24" font-size="24" text-anchor="start" fill="#a8431f" font-weight="700">Before</text><rect x="0" y="38" width="130" height="290" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="1.5" stroke-dasharray="none"/><text x="65" y="64" font-size="20" text-anchor="middle" fill="#1e2a2a" font-weight="700">Must</text><rect x="6" y="76" width="118" height="36" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="65" y="99" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Free machines</text><rect x="6" y="117" width="118" height="36" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="65" y="140" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Reminder</text><rect x="6" y="158" width="118" height="36" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="65" y="181" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Booking</text><rect x="6" y="199" width="118" height="36" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="65" y="222" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Chat</text><rect x="6" y="240" width="118" height="36" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="65" y="263" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Payment</text><rect x="6" y="281" width="118" height="36" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="65" y="304" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Quiet hours</text><rect x="136" y="38" width="130" height="290" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="201" y="64" font-size="20" text-anchor="middle" fill="#1e2a2a" font-weight="700">Should</text><rect x="142" y="76" width="118" height="36" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="201" y="99" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Dark mode</text><rect x="272" y="38" width="130" height="290" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="337" y="64" font-size="20" text-anchor="middle" fill="#1e2a2a" font-weight="700">Could</text><rect x="278" y="76" width="118" height="36" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="337" y="99" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Report a fault</text><rect x="408" y="38" width="130" height="290" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="473" y="64" font-size="20" text-anchor="middle" fill="#1e2a2a" font-weight="700">Won't</text><text x="586" y="24" font-size="24" text-anchor="start" fill="#1f7a6d" font-weight="700">After</text><rect x="586" y="38" width="130" height="290" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="1.5" stroke-dasharray="none"/><text x="651" y="64" font-size="20" text-anchor="middle" fill="#1e2a2a" font-weight="700">Must</text><rect x="592" y="76" width="118" height="36" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="651" y="99" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Free machines</text><rect x="592" y="117" width="118" height="36" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="651" y="132" font-size="15" text-anchor="middle" fill="#1e2a2a" font-weight="400">Last update</text><text x="651" y="148" font-size="15" text-anchor="middle" fill="#1e2a2a" font-weight="400">time</text><rect x="722" y="38" width="130" height="290" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="787" y="64" font-size="20" text-anchor="middle" fill="#1e2a2a" font-weight="700">Should</text><rect x="728" y="76" width="118" height="36" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="787" y="99" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Reminder</text><rect x="728" y="117" width="118" height="36" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="787" y="140" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Report a fault</text><rect x="858" y="38" width="130" height="290" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="923" y="64" font-size="20" text-anchor="middle" fill="#1e2a2a" font-weight="700">Could</text><rect x="864" y="76" width="118" height="36" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="923" y="99" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Quiet hours</text><rect x="994" y="38" width="130" height="290" rx="0" fill="#f1f5f4" stroke="#7b8784" stroke-width="1.5" stroke-dasharray="none"/><text x="1059" y="64" font-size="20" text-anchor="middle" fill="#1e2a2a" font-weight="700">Won't</text><rect x="1000" y="76" width="118" height="36" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="1059" y="99" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Booking</text><rect x="1000" y="117" width="118" height="36" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="1059" y="140" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Chat</text><rect x="1000" y="158" width="118" height="36" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="1059" y="181" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Payment</text><rect x="1000" y="199" width="118" height="36" rx="0" fill="#fff" stroke="#7b8784" stroke-width="1" stroke-dasharray="none"/><text x="1059" y="222" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="400">Dark mode</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> before, six cards are "Must", so the board decides nothing. After, two are left, and one new card appeared: the time of the last update, because P3 did not trust the number.
+</figcaption>
+</figure>
+<ul>
+<li><strong>The question:</strong> "If this is missing on the first day, can a student still decide whether to go down?"</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><b>16</b><span>Source: Nielsen Norman Group, 2021</span></div></section><section class="slide ex"><div class="time">Example</div><h2>The whole chain, filled in</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 254" width="1130" height="254" role="img" aria-label="Evidence, theme, point of view, How Might We, user story, and feature, with laundry room content in each box">
+<rect x="0" y="8" width="176" height="176" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="88" y="40" font-size="21" text-anchor="middle" fill="#1e2a2a" font-weight="700">Evidence</text><text x="88" y="78" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">"I went down</text><text x="88" y="102" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">three times last</text><text x="88" y="126" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">night. All full."</text><text x="88" y="170" font-size="16" text-anchor="middle" fill="#1f7a6d" font-weight="700">P1</text><rect x="190" y="8" width="176" height="176" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="278" y="40" font-size="21" text-anchor="middle" fill="#1e2a2a" font-weight="700">Theme</text><text x="278" y="78" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">Students walk</text><text x="278" y="102" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">down without</text><text x="278" y="126" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">knowing</text><text x="278" y="170" font-size="16" text-anchor="middle" fill="#1f7a6d" font-weight="700">P1, P2, O1, O3</text><path d="M176 96L180.0 96.0" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="190,96 177.0,103.0 177.0,89.0" fill="#1f7a6d"/><rect x="380" y="8" width="176" height="176" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="468" y="40" font-size="21" text-anchor="middle" fill="#1e2a2a" font-weight="700">Point of view</text><text x="468" y="78" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">Need to know</text><text x="468" y="102" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">whether a trip is</text><text x="468" y="126" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">worth making</text><text x="468" y="170" font-size="16" text-anchor="middle" fill="#1f7a6d" font-weight="700">P1, P2, P3</text><path d="M366 96L370.0 96.0" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="380,96 367.0,103.0 367.0,89.0" fill="#1f7a6d"/><rect x="570" y="8" width="176" height="176" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="658" y="40" font-size="21" text-anchor="middle" fill="#1e2a2a" font-weight="700">How Might We</text><text x="658" y="78" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">help students</text><text x="658" y="102" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">decide before</text><text x="658" y="126" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">they leave?</text><text x="658" y="170" font-size="16" text-anchor="middle" fill="#1f7a6d" font-weight="700">Question 1</text><path d="M556 96L560.0 96.0" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="570,96 557.0,103.0 557.0,89.0" fill="#1f7a6d"/><rect x="760" y="8" width="176" height="176" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="848" y="40" font-size="21" text-anchor="middle" fill="#1e2a2a" font-weight="700">User story</text><text x="848" y="78" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">See how many</text><text x="848" y="102" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">machines are</text><text x="848" y="126" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">free</text><text x="848" y="170" font-size="16" text-anchor="middle" fill="#1f7a6d" font-weight="700">Story 1</text><path d="M746 96L750.0 96.0" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="760,96 747.0,103.0 747.0,89.0" fill="#1f7a6d"/><rect x="950" y="8" width="176" height="176" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="1038" y="40" font-size="21" text-anchor="middle" fill="#1e2a2a" font-weight="700">Feature</text><text x="1038" y="78" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">Number of free</text><text x="1038" y="102" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">machines, with</text><text x="1038" y="126" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">update time</text><text x="1038" y="170" font-size="16" text-anchor="middle" fill="#1f7a6d" font-weight="700">Must have</text><path d="M936 96L940.0 96.0" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="950,96 937.0,103.0 937.0,89.0" fill="#1f7a6d"/><path d="M1040 216L100.0 216.0" stroke="#a8431f" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="90,216 103.0,209.0 103.0,223.0" fill="#a8431f"/><text x="565" y="246" font-size="20" text-anchor="middle" fill="#a8431f" font-weight="400">"Why does this feature exist?" Walk back, one box at a time</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> the small green text in each box is what you point at. If one box is empty, the chain is broken there.
+</figcaption>
+</figure>
+<ul>
+<li>Read from left to right to <strong>build</strong>. Read from right to left to <strong>defend</strong>.</li>
+<li>In Week 5, another team points at your last box and asks you to walk back.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><b>17</b><span>Source: Cooper et al., 2014</span></div></section><section class="slide activity"><div class="time">10 minutes</div><h2>Check yourself before the team work</h2><div class="body"><p>Write your answers, then compare with the key in the learning pack.</p>
 <ol type="1">
 <li>What is wrong with this POV? "First-year students need a chatbot because technology is modern."</li>
 <li>Too wide, too narrow, or good? "How might we send a push notification 10 minutes before the parcel desk closes?"</li>
 <li>Rewrite as a user story: "The system must have a search box."</li>
 </ol>
-<p>Part B of the pack has two more questions.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><span>12</span></div></section><section class="slide "><h2>Team work: what to submit by Sunday 31 January</h2><div class="body"><ul>
+<p>Part B of the pack has two more questions.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><b>18</b></div></section><section class="slide "><h2>Team work: what to submit by Sunday 31 January</h2><div class="body"><ul>
 <li>Affinity diagram with codes and sentence names</li>
 <li>One point of view that cites at least 2 participants</li>
 <li>3 to 5 How Might We questions with reasons</li>
@@ -430,18 +571,22 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <li>Each member's name with what they did</li>
 <li>One question to discuss in Week 5</li>
 </ul>
-<p><strong>In Week 5,</strong> another team will choose one of your features and ask you to trace it back to the evidence.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><span>13</span></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
+<p><strong>In Week 5,</strong> another team will choose one of your features and ask you to trace it back to the evidence.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><b>19</b></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
 <li>Name themes with sentences.</li>
 <li>A need is not a feature. An insight is not common knowledge.</li>
 <li>A good How Might We allows several different answers.</li>
 <li>Every story needs evidence and a criterion that someone else can test.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><span>14</span></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><b>20</b></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
 <li>Beyer, H., &amp; Holtzblatt, K. (1998). Contextual design: Defining customer-centered systems. ISBN 9781558604117 <span class="mut">Used for: affinity diagram.</span></li>
 <li>Nielsen Norman Group. (2021). Using "How might we" questions. nngroup.com/articles/how-might-we-questions <span class="mut">Used for: How Might We.</span></li>
 <li>Cohn, M. (2004). User stories applied: For agile software development. ISBN 9780321205681 <span class="mut">Used for: user stories and acceptance tests.</span></li>
 <li>Cooper, A., Reimann, R., Cronin, D., &amp; Noessel, C. (2014). About face: The essentials of interaction design (4th ed.). ISBN 9781118766576 <span class="mut">Used for: from research to requirements.</span></li>
+<li>Nielsen Norman Group. (2024). Affinity diagramming for sorting UX findings and ideas. nngroup.com/articles/affinity-diagram <span class="mut">Used for: a finished board.</span></li>
+<li>Nielsen Norman Group. (2021). Problem statements in UX discovery. nngroup.com/articles/problem-statements <span class="mut">Used for: improving a point of view.</span></li>
+<li>Fowler, M. (2013). GivenWhenThen. martinfowler.com/bliki/GivenWhenThen.html <span class="mut">Used for: Given, When, Then.</span></li>
+<li>Nielsen Norman Group. (2021). 5 prioritization methods in UX roadmapping. nngroup.com/articles/prioritization-methods <span class="mut">Used for: MoSCoW.</span></li>
 </ol>
-<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked on 23 December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><span>15</span></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
+<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked in December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 4</span><b>21</b></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
   var s = [].slice.call(document.querySelectorAll('.slide')), i = 0;
   var st = document.getElementById('stage');
   function fit() {
