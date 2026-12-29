@@ -305,6 +305,7 @@ tr,pre,blockquote,.weeks li{break-inside:avoid}h2,h3{break-after:avoid}
 <li>Use <strong>only your tokens</strong>. If you need a new value, add it to <code>DESIGN.md</code> with a reason first.</li>
 <li><strong>Figma:</strong> make a component with variants. Name the property <code>State</code>. Use auto layout.</li>
 <li><strong>HTML:</strong> put every state on one page, <code>design-system.html</code>, so that you can see them together.</li>
+<li>The loading state must appear <strong>within 0.4 seconds</strong> after the tap, even when the data needs longer.</li>
 <li>Test with the <strong>longest real text</strong> and with a very short one.</li>
 <li>Status and errors must have text, not only color.</li>
 </ul>
@@ -320,16 +321,20 @@ Tokens used:
 Accessibility (role, name for a screen reader, keyboard, contrast, target size):
 Do:
 Don&#39;t:</code></pre>
+<p>Then add <strong>three rules for every screen</strong> to section 3. Each rule can be checked with yes or no:</p>
+<pre class="text"><code>Never: ______
+If ______ is missing, show: ______
+We check it by: ______</code></pre>
 <p>Then do a <strong>stranger test</strong>: give the text to another team, without the picture. Can they say what the empty state shows? If not, your document has a gap.</p>
 <h2 id="step-5-use-them-again-check-and-submit"><span class="st">Step 5</span> Use them again, check, and submit</h2>
 <ol type="1">
 <li>Replace the old parts with the new components on <strong>every</strong> screen.</li>
-<li>Check that nothing changed by accident.</li>
+<li>Check that nothing changed by accident, and that every screen follows your three rules.</li>
 </ol>
 <ul class="task-list">
 <li><label><input type="checkbox" />Inventory table, with at least one merge in the decision log</label></li>
 <li><label><input type="checkbox" />Two components with all states</label></li>
-<li><label><input type="checkbox" /><code>DESIGN.md</code> section 4 for both components</label></li>
+<li><label><input type="checkbox" /><code>DESIGN.md</code> section 4 for both components, and three rules in section 3</label></li>
 <li><label><input type="checkbox" />Design system page (Figma page or <code>design-system.html</code>): tokens and components together</label></li>
 <li><label><input type="checkbox" />Main screens now use the components</label></li>
 </ul>

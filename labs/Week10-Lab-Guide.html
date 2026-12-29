@@ -178,9 +178,9 @@ body{font-size:16.5px}
 body{font-size:11pt}.phase header{position:static}
 tr,pre,blockquote,.weeks li{break-inside:avoid}h2,h3{break-after:avoid}
 }
-</style></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap" aria-label="Course"><a class="home" href="../index.html">UX/UI Design 15031003</a><a href="../index.html">All weeks</a><a href="../Course-Syllabus.html">Syllabus</a><a href="../GitHub-Contribution-Rubric.html">GitHub rubric</a></nav></header><div class="wrap doc"><nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><ol><li><a href="#schedule">Schedule</a></li><li><a href="#step-1-measure">Step 1. Measure</a></li><li><a href="#step-2-four-manual-tests">Step 2. Four manual tests</a></li><li><a href="#step-3-ethics-and-equity-check">Step 3. Ethics and equity check</a></li><li><a href="#step-4-fix-the-top-three">Step 4. Fix the top three</a></li><li><a href="#step-5-report-and-submit">Step 5. Report and submit</a></li><li><a href="#using-ai">Using AI</a></li><li><a href="#before-week-11">Before Week 11</a></li><li><a href="#if-something-goes-wrong">If something goes wrong</a></li></ol></details><a class="go" href="../slides/Week10-Slides.html">Slides of this week</a></nav><main class="read" id="main"><h1 id="week-10-lab-guide-accessibility-and-ethics-check">Week 10 Lab Guide: Accessibility and Ethics Check</h1>
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap" aria-label="Course"><a class="home" href="../index.html">UX/UI Design 15031003</a><a href="../index.html">All weeks</a><a href="../Course-Syllabus.html">Syllabus</a><a href="../GitHub-Contribution-Rubric.html">GitHub rubric</a></nav></header><div class="wrap doc"><nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><ol><li><a href="#schedule">Schedule</a></li><li><a href="#step-1-measure">Step 1. Measure</a></li><li><a href="#step-2-four-manual-tests">Step 2. Four manual tests</a></li><li><a href="#step-3-ask-ai-then-check-the-ai">Step 3. Ask AI, then check the AI</a></li><li><a href="#step-4-ethics-and-equity-check">Step 4. Ethics and equity check</a></li><li><a href="#step-5-fix-the-top-three">Step 5. Fix the top three</a></li><li><a href="#step-6-report-and-submit">Step 6. Report and submit</a></li><li><a href="#using-ai">Using AI</a></li><li><a href="#before-week-11">Before Week 11</a></li><li><a href="#if-something-goes-wrong">If something goes wrong</a></li></ol></details><a class="go" href="../slides/Week10-Slides.html">Slides of this week</a></nav><main class="read" id="main"><h1 id="week-10-lab-guide-accessibility-and-ethics-check">Week 10 Lab Guide: Accessibility and Ethics Check</h1>
 <blockquote>
-<p><strong>In short:</strong> Test your own prototype in 4 ways: keyboard, screen reader, 200% zoom, and grayscale. Check for dark patterns and ask who is left out. Then fix the 3 most important problems, with before and after pictures.</p>
+<p><strong>In short:</strong> Test your own prototype in 4 ways: keyboard, screen reader, 200% zoom, and grayscale. Then ask AI to check the same screen, and check the AI. Check for dark patterns and ask who is left out. Then fix the 3 most important problems, with before and after pictures.</p>
 </blockquote>
 <table class="facts">
 <tbody>
@@ -217,27 +217,31 @@ tr,pre,blockquote,.weeks li{break-inside:avoid}h2,h3{break-after:avoid}
 <tbody>
 <tr>
 <td>1. Measure</td>
-<td>20&nbsp;min</td>
+<td>15&nbsp;min</td>
 </tr>
 <tr>
 <td>2. Four manual tests</td>
 <td>35&nbsp;min</td>
 </tr>
 <tr>
-<td>3. Ethics and equity check</td>
+<td>3. Ask AI, then check the AI</td>
+<td>10&nbsp;min</td>
+</tr>
+<tr>
+<td>4. Ethics and equity check</td>
 <td>15&nbsp;min</td>
 </tr>
 <tr>
-<td>4. Fix the top three</td>
-<td>30&nbsp;min</td>
+<td>5. Fix the top three</td>
+<td>25&nbsp;min</td>
 </tr>
 <tr>
-<td>5. Report and submit</td>
+<td>6. Report and submit</td>
 <td>10&nbsp;min</td>
 </tr>
 </tbody>
 </table>
-<p>Divide steps 1 to 3: two members measure while the others do the manual tests. Then share the results.</p>
+<p>Divide steps 1 and 2: two members measure while the others do the manual tests. Share the results <strong>before</strong> step 3.</p>
 <h2 id="step-1-measure"><span class="st">Step 1</span> Measure</h2>
 <p>Save the <strong>old screens first</strong> as PNG. You need them for the before-and-after view.</p>
 <table>
@@ -284,7 +288,7 @@ tr,pre,blockquote,.weeks li{break-inside:avoid}h2,h3{break-after:avoid}
 </table>
 <ul>
 <li><strong>HTML prototype:</strong> run Lighthouse (Accessibility) in Chrome DevTools, or axe DevTools.</li>
-<li><strong>Figma prototype:</strong> use a contrast plugin and read the size of each button.</li>
+<li><strong>Figma prototype:</strong> use <strong>Check color contrast</strong> in the color window, and read the size of each button.</li>
 </ul>
 <h2 id="step-2-four-manual-tests"><span class="st">Step 2</span> Four manual tests</h2>
 <p>Use <strong>one main task</strong> for all tests.</p>
@@ -343,7 +347,36 @@ tr,pre,blockquote,.weeks li{break-inside:avoid}h2,h3{break-after:avoid}
 </tbody>
 </table>
 <p><strong>Team uses Figma only?</strong> Keyboard and screen reader support is limited in a Figma prototype. Instead, write for each control on the main screen: the <strong>order</strong> of focus, the <strong>role</strong> (button, link, input), and the <strong>name</strong> that a screen reader should say. Do the zoom and grayscale tests as usual.</p>
-<h2 id="step-3-ethics-and-equity-check"><span class="st">Step 3</span> Ethics and equity check</h2>
+<h2 id="step-3-ask-ai-then-check-the-ai"><span class="st">Step 3</span> Ask AI, then check the AI</h2>
+<p>Start only when your notes from steps 1 and 2 are finished. Give one screenshot of your main screen, with no real names or phone numbers, to any AI tool that you can use. Add this text:</p>
+<pre class="text"><code>Check this screen for accessibility and usability problems.
+For each problem, give: the exact place, what you measured or saw, and the WCAG criterion.
+Say &quot;I cannot check this from a picture&quot; when that is true. Do not suggest a new design.</code></pre>
+<p>Compare each answer with <strong>your own</strong> results. Test again if you are not sure.</p>
+<table>
+<thead>
+<tr>
+<th>What the AI said</th>
+<th>What our own test showed</th>
+<th>Correct, wrong, or missed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Nothing</td>
+<td></td>
+<td>Missed</td>
+</tr>
+</tbody>
+</table>
+<p>Then complete: "The AI gave ___ answers: ___ correct, ___ wrong. It missed ___ problems that we found." If it found a real problem that you missed, add it to your list. That is a good result too.</p>
+<p>No AI tool today? Exchange screens with another team and check <strong>their</strong> list in the same way.</p>
+<h2 id="step-4-ethics-and-equity-check"><span class="st">Step 4</span> Ethics and equity check</h2>
 <table>
 <thead>
 <tr>
@@ -386,14 +419,14 @@ tr,pre,blockquote,.weeks li{break-inside:avoid}h2,h3{break-after:avoid}
 </tbody>
 </table>
 <p>Then complete: "The people who may not be able to use our design yet are ______, because ______."</p>
-<h2 id="step-4-fix-the-top-three"><span class="st">Step 4</span> Fix the top three</h2>
+<h2 id="step-5-fix-the-top-three"><span class="st">Step 5</span> Fix the top three</h2>
 <ol type="1">
 <li>Rate each problem: 4 cannot finish the task, 3 serious delay, 2 small delay, 1 appearance.</li>
 <li>Choose the three most important. A small problem that is easy to repair is not automatically important.</li>
 <li>Repair the <strong>cause</strong>. If a token fails, change the token, not one screen.</li>
 <li>Test again in the same way.</li>
 </ol>
-<h2 id="step-5-report-and-submit"><span class="st">Step 5</span> Report and submit</h2>
+<h2 id="step-6-report-and-submit"><span class="st">Step 6</span> Report and submit</h2>
 <p>Create <code>docs/04-testing/a11y-report.md</code>:</p>
 <pre class="text"><code># Accessibility and ethics report
 Prototype and date:
@@ -401,6 +434,9 @@ Tested by:
 
 ## Results
 | No. | Test | Problem | Who is affected | Severity | WCAG or ethics | Fixed? |
+
+## AI check
+| What the AI said | Our own test | Correct, wrong, or missed |
 
 ## Three fixes
 | Before (image) | After (image) | Tested again with | Result |
@@ -410,6 +446,7 @@ People who may be left out, and why:</code></pre>
 <ul class="task-list">
 <li><label><input type="checkbox" />Measurement table</label></li>
 <li><label><input type="checkbox" />Notes from the four manual tests, or the Figma alternative</label></li>
+<li><label><input type="checkbox" />AI check table, with the three numbers</label></li>
 <li><label><input type="checkbox" />Ethics and equity table</label></li>
 <li><label><input type="checkbox" />Three fixes with before and after images</label></li>
 <li><label><input type="checkbox" />Section "Not solved yet" is not empty</label></li>
@@ -418,6 +455,7 @@ People who may be left out, and why:</code></pre>
 <h2 id="using-ai">Using AI</h2>
 <ul>
 <li><strong>Allowed:</strong> explaining a report from a tool, or suggesting repairs for one problem.</li>
+<li><strong>Allowed in step 3:</strong> asking AI to check a screen <strong>after</strong> your own tests, when you check every answer.</li>
 <li><strong>Not allowed:</strong> asking AI whether your design is accessible, and using the answer as the result.</li>
 </ul>
 <h2 id="before-week-11">Before Week 11</h2>
