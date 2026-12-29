@@ -22,7 +22,7 @@ h2,h3{break-after:avoid}
 }
 </style></head><body><h1 id="week-1-lab-guide-team-tools-and-heuristic-evaluation">Week 1 Lab Guide: Team, Tools, and Heuristic Evaluation</h1>
 <blockquote>
-<p><strong>In short:</strong> Form a team of 4 to 5 people. Choose a topic where you can reach real users. Set up Figma, GitHub, and the starter kit, then evaluate one real screen with heuristics. Everyone makes a first commit from their own account before the lab ends.</p>
+<p><strong>In short:</strong> Form a team of 4 to 5 people. Choose a topic where you can reach real users. Set up Figma, GitHub, and the starter kit. Then, alone, evaluate one screen of your own work from last semester with heuristics, and submit it before the lab ends.</p>
 </blockquote>
 <table>
 <tbody>
@@ -32,7 +32,7 @@ h2,h3{break-after:avoid}
 </tr>
 <tr>
 <td>Work</td>
-<td>Team, with an individual part in step 4</td>
+<td>Team (steps 1 to 3), individual (steps 4 and 5)</td>
 </tr>
 <tr>
 <td>CLO</td>
@@ -40,11 +40,11 @@ h2,h3{break-after:avoid}
 </tr>
 <tr>
 <td>Bring</td>
-<td>Laptop with Git installed (git-scm.com), phone, GitHub account, Figma account</td>
+<td>Laptop with Git installed (git-scm.com), phone, GitHub account, Figma account, <strong>one app, website, or prototype that you made last semester</strong> (it must open, or bring screenshots)</td>
 </tr>
 <tr>
 <td>Output</td>
-<td>Team and topic record, evaluation notes</td>
+<td>Team and topic record (team), evaluation file (individual)</td>
 </tr>
 </tbody>
 </table>
@@ -70,11 +70,11 @@ h2,h3{break-after:avoid}
 <td>10 min</td>
 </tr>
 <tr>
-<td>4. Evaluate a screen</td>
+<td>4. Evaluate your own work, alone</td>
 <td>40 min</td>
 </tr>
 <tr>
-<td>5. Share and submit</td>
+<td>5. Submit</td>
 <td>10 min</td>
 </tr>
 </tbody>
@@ -185,9 +185,10 @@ h2,h3{break-after:avoid}
 <li><strong>Check:</strong> every member opens the file and draws one rectangle. If you cannot draw, you do not have edit access yet.</li>
 <li>One member puts the link in <code>README.md</code>, with the same commands as in step 2.</li>
 </ol>
-<h2 id="step-4-evaluate-a-screen-with-heuristics">Step 4. Evaluate a screen with heuristics</h2>
-<p>Choose one real service that all members can open, such as a food ordering app or a public website. Do not use a page that shows personal data.</p>
-<p><strong>Alone (20 minutes).</strong> Do one task from start to end, for example "find out if the library is open on the next public holiday". Choose a task that needs more than one screen. Write your table on paper or in your own document first, not in the team file. Record each problem:</p>
+<h2 id="step-4-evaluate-your-own-work-from-last-semester">Step 4. Evaluate your own work from last semester</h2>
+<p><strong>Individual work.</strong> Do it alone, and submit your own file <strong>before you leave the lab</strong>.</p>
+<p>Open one app, website, or prototype that <strong>you made last semester</strong>, alone or with a group. Choose one screen and one task, for example "a new user creates an account". If a teammate worked on the same project, each person chooses a <strong>different screen</strong>. If you have no work from last semester, tell the instructor at the start of the lab.</p>
+<p>You know your own work too well. Pretend that you see it for the first time, and do the task from start to end. Record each problem:</p>
 <table>
 <thead>
 <tr>
@@ -215,7 +216,29 @@ h2,h3{break-after:avoid}
 </tr>
 </tbody>
 </table>
-<p>Find at least <strong>4 problems</strong> and <strong>1 thing that works well</strong>.</p>
+<p>Find at least <strong>4 problems</strong> and <strong>1 thing that works well</strong>. Then write one sentence on how to fix the most serious problem.</p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 min</td>
+<td>Choose the screen and the task. Take a screenshot.</td>
+</tr>
+<tr>
+<td>25 min</td>
+<td>Do the task and record the problems</td>
+</tr>
+<tr>
+<td>10 min</td>
+<td>Write your file and send it to GitHub</td>
+</tr>
+</tbody>
+</table>
 <p><strong>The 10 heuristics</strong> (examples are in the <a href="../slides/Week01-Slides.html">Week 1 slides</a>):</p>
 <ol type="1">
 <li>Visibility of system status</li>
@@ -255,24 +278,55 @@ h2,h3{break-after:avoid}
 </tr>
 </tbody>
 </table>
-<p><strong>Together (20 minutes).</strong> Combine the lists. Mark the problems that more than one person found. Agree on the three most serious ones, and write one sentence for each on how to fix it.</p>
-<p>Then copy your tables into <code>docs/01-research/heuristic-evaluation.md</code>, <strong>one person at a time</strong>, as in step 2: <code>git pull</code>, paste your table, save, then:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add docs/01-research/heuristic-evaluation.md</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Add my heuristic evaluation&quot;</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div>
-<p>You evaluate alone first because different people notice different problems. If you talk first, everybody sees the same ones.</p>
-<h2 id="step-5-share-and-submit">Step 5. Share and submit</h2>
-<p>Show your most serious problem to the next team in one minute. Every member's first commit must be on GitHub <strong>before you leave</strong>. Commit the rest to the <code>main</code> branch by <strong>Sunday 10 January 2027, 23:59</strong>.</p>
+<h3 id="write-your-own-file">Write your own file</h3>
+<p>Create a new file <code>docs/01-research/heuristic-&lt;GitHub username&gt;.md</code> in the team repository. Put your screenshot in the folder <code>docs/01-research/images/</code>. Hide real names, photos, and other personal data in the screenshot first. Copy this into your file:</p>
+<pre class="text"><code># Heuristic evaluation by &lt;GitHub username&gt;
+
+- My work: name, and the course it was for
+- What I made in it:
+- Screen and task:
+
+![My screen](images/&lt;GitHub username&gt;-1.png)
+
+| No. | Where | What happens | Heuristic | Severity 1 to 4 |
+|---|---|---|---|---|
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+| 4 | | | | |
+
+- Works well:
+- How to fix the most serious problem:</code></pre>
+<p>Then send it from <strong>your own</strong> account:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add docs/01-research</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Add my heuristic evaluation&quot;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull <span class="at">--no-rebase</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div>
+<p>You do not need to wait for a turn, because every member has a different file. If <code>git push</code> is rejected, run the last two commands again. If Git does not work on your computer, open the folder on the GitHub website and use <strong>Add file</strong>, then <strong>Upload files</strong>.</p>
+<p>The kit also has a file <code>heuristic-evaluation.md</code> for a team. You do not need it this week.</p>
+<h2 id="step-5-submit">Step 5. Submit</h2>
+<p><strong>Before you leave the lab (16:50), each person:</strong></p>
+<ol type="1">
+<li>Opens the class <strong>submission sheet</strong> (Google Sheets). The instructor gives the link in the lab.</li>
+<li>Chooses the tab of their section and fills in <strong>one row</strong>: team, student ID, GitHub username, team repository link, and the link to their own evaluation file.</li>
+<li>Ticks "I submitted".</li>
+</ol>
+<p>To get the link to your file, open the file on GitHub and copy the address from the browser.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />My file is on GitHub, sent from my own account, with 4 problems, 1 thing that works well, and a screenshot</label></li>
+<li><label><input type="checkbox" />My row in the submission sheet is complete</label></li>
+<li><label><input type="checkbox" />My row is in the team table in <code>README.md</code></label></li>
+<li><label><input type="checkbox" />The instructor (<code>prascymj</code>) is a collaborator in the repository</label></li>
+</ul>
+<p><strong>The team, by Sunday 10 January 2027, 23:59</strong>, on the <code>main</code> branch:</p>
 <ul class="task-list">
 <li><label><input type="checkbox" />Team and topic record in <code>README.md</code>, with a backup topic</label></li>
-<li><label><input type="checkbox" />One commit from every member's own account</label></li>
 <li><label><input type="checkbox" />Figma link that opens for a person outside the team</label></li>
-<li><label><input type="checkbox" />Evaluation notes in <code>docs/01-research/heuristic-evaluation.md</code>: each member's table and the team's top three</label></li>
 </ul>
 <h2 id="using-ai">Using AI</h2>
 <ul>
 <li><strong>Allowed:</strong> asking for an explanation of a heuristic, or checking your grammar.</li>
-<li><strong>Not allowed:</strong> asking AI to evaluate the screen for you today. The purpose is to train your own eyes.</li>
+<li><strong>Not allowed:</strong> asking AI to evaluate your screen today. The purpose is to train your own eyes.</li>
 </ul>
 <h2 id="before-week-2">Before Week 2</h2>
 <ul>
@@ -337,15 +391,15 @@ h2,h3{break-after:avoid}
 <li>Keep <strong>both</strong> rows. Delete only the three lines that start with <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>.</li>
 <li>Save the file. Then run:</li>
 </ol>
-<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add README.md</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Merge team table&quot;</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add README.md</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Merge team table&quot;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div>
 <p>If the conflict is in another file, write that file name after <code>git add</code>.</p>
 <h3 id="fix-a-wrong-email">Fix a wrong email</h3>
 <p>First, set the correct email:</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">&quot;you@example.com&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">&quot;you@example.com&quot;</span></span></code></pre></div>
 <p><strong>If you did not push yet</strong>, correct the last commit, then push:</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">--amend</span> <span class="at">--reset-author</span> <span class="at">--no-edit</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">--amend</span> <span class="at">--reset-author</span> <span class="at">--no-edit</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div>
 <p><strong>If you already pushed</strong>, do not change the old commit. Make a small useful change, for example complete your role in the table, and commit and push it. The new commit has the correct email.</p>
 </body></html>
