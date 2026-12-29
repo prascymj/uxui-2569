@@ -1,30 +1,188 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 12 Lab Guide: Test Plan and Pilot Test</title><style>body{max-width:840px;margin:0 auto;padding:28px 20px 72px;font:17px/1.65 "Sarabun","Noto Sans Thai","Sukhumvit Set","Helvetica Neue",Arial,sans-serif;color:#1e2a2a;background:#fff}
-h1{font-size:1.75rem;line-height:1.25;margin:.2em 0 .6em}
-h2{font-size:1.3rem;margin:2em 0 .5em;padding-top:.7em;border-top:1px solid #ccd5d2}
-h3{font-size:1.1rem;margin:1.6em 0 .4em}
-a{color:#1a675c}
-table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.95rem}
-th,td{border-bottom:1px solid #ccd5d2;padding:.45em .8em .45em 0;text-align:left;vertical-align:top;overflow-wrap:break-word}
-th{border-bottom:2px solid #1e2a2a}
-thead th:empty{padding:0;border:0}
-blockquote{margin:1em 0;padding:.7em 1em;background:#f1f5f4}
-blockquote p{margin:0}
-blockquote p+p{margin-top:.6em}
-code{font:.88em Menlo,Consolas,monospace;background:#f1f5f4;padding:.05em .25em;overflow-wrap:anywhere}
-pre{background:#f1f5f4;padding:1em;white-space:pre-wrap}
-pre code{padding:0;background:none}
-ul.task-list{list-style:none;padding-left:.1em}
-@media(max-width:600px){table{display:block;overflow-x:auto}}
-@media print{
-body{max-width:none;padding:0;font-size:11pt}
-tr,pre,blockquote{break-inside:avoid}
-h2,h3{break-after:avoid}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 12 Lab Guide: Test Plan and Pilot Test</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap"><style>/* Course website: home page and reading pages (labs, packs, syllabus, rubric). Slides use deck.css. */
+:root{
+--ink:#1b2624;--mut:#51605b;--line:#d3dbd8;--ink-line:#8c9a95;--band:#edf2f0;--acc:#1a675c;--acc-d:#114a42;--mark:#9c3d1b;--paper:#fff;
+--head:"Bricolage Grotesque","Sarabun","Noto Sans Thai","Helvetica Neue",Arial,sans-serif;
+--text:"Atkinson Hyperlegible Next","Sarabun","Noto Sans Thai","Helvetica Neue",Arial,sans-serif;
+--r:3px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--text)}
+a{color:var(--acc);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:2px}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.15;letter-spacing:-.012em;text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px;z-index:2}
+
+/* top bar */
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:0 28px;align-items:center;min-height:60px}
+.top a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}
+.top a:hover{text-decoration:underline}
+.top .home{font:700 1.05rem var(--head);margin-right:auto}
+.top a[aria-current]{color:var(--acc);font-weight:700}
+
+/* buttons */
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 18px;border:1px solid var(--acc);border-radius:var(--r);background:var(--paper);color:var(--acc);font-weight:600;text-decoration:none;white-space:nowrap}
+.go:hover{background:var(--acc);color:#fff}
+.go.main{background:var(--acc);color:#fff}
+.go.main:hover{background:var(--acc-d)}
+
+/* home: opening */
+.open{padding:56px 0 0}
+.open h1{font-size:clamp(2.3rem,5.6vw,4.1rem);font-weight:700;margin:0;max-width:15em;letter-spacing:-.03em;line-height:1.02}
+.open p{margin:18px 0 0;max-width:36em;font-size:1.15rem;color:var(--mut)}
+
+/* home: this week */
+#now{display:grid;grid-template-columns:auto 1fr auto;gap:8px 36px;align-items:center;margin:40px 0 0;padding:26px 32px;background:var(--band);border-radius:var(--r)}
+#now[hidden]{display:none}
+#now .when{font-weight:700;color:var(--acc)}
+#now .num{display:block;font:700 4.2rem/1 var(--head);letter-spacing:-.04em;color:var(--ink)}
+#now h2{font-size:1.65rem;margin:0 0 6px}
+#now .acts{display:flex;flex-wrap:wrap;gap:12px}
+#now .acts:empty{display:none}
+
+/* home: one screen grows up */
+.grow{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;margin:52px 0 0;padding:0;list-style:none}
+.grow a{display:block;color:inherit;text-decoration:none}
+.grow svg{display:block;width:100%;max-width:150px;height:auto}
+.grow b{display:block;margin-top:14px;font:700 1.1rem/1.2 var(--head)}
+.grow a:hover b{text-decoration:underline}
+.grow span{color:var(--mut);font-size:.95rem}
+.grow .cur b{color:var(--acc)}
+.grow .cur a::after{content:"";display:block;width:100%;max-width:150px;height:4px;background:var(--acc);margin-top:10px}
+
+/* home: weeks */
+.bar{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between;margin:76px 0 0;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.bar h2{font-size:2rem;margin:0}
+.seg{display:flex;align-items:center;gap:0;border:0;margin:0;padding:0}
+.seg legend{float:left;padding:0 14px 0 0;color:var(--mut)}
+.seg label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink-line);margin-left:-1px;cursor:pointer;white-space:nowrap}
+.seg label:first-of-type{border-radius:var(--r) 0 0 var(--r)}
+.seg label:last-of-type{border-radius:0 var(--r) var(--r) 0}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.seg label:has(:checked){background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
+.seg label:has(:focus-visible){outline:3px solid var(--acc);outline-offset:3px;z-index:1}
+.phase{display:grid;grid-template-columns:230px 1fr;gap:0 48px;padding:34px 0 10px;border-bottom:1px solid var(--line)}
+.phase header{position:sticky;top:24px;align-self:start;padding:14px 0 28px}
+.phase header h3{font-size:1.35rem;margin:0 0 6px}
+.phase header p{margin:0;color:var(--mut);font-size:.98rem;line-height:1.45}
+.weeks{list-style:none;margin:0;padding:0}
+.weeks li{display:grid;grid-template-columns:3.2rem 1fr auto;gap:2px 18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.weeks li:last-child{border-bottom:0}
+.weeks .n{font:700 1.9rem/1 var(--head);letter-spacing:-.03em;color:var(--mut)}
+.weeks h4{font-size:1.16rem;margin:0;letter-spacing:-.005em;line-height:1.25}
+.weeks .acts{display:flex;gap:10px}
+.weeks .acts .go{min-width:88px}
+.weeks .acts .go:last-child{min-width:148px}
+.dates{color:var(--mut);font-size:.98rem;margin:3px 0 0}
+.dates span+span::before{content:", "}
+.weeks .self .dates b,.weeks .exam h4{color:var(--mark)}
+.weeks li.cur{background:var(--band);margin:0 -18px;padding-left:18px;padding-right:18px;border-radius:var(--r);border-bottom-color:transparent}
+.weeks li.cur .n{color:var(--acc)}
+.tag{display:inline-block;margin-left:10px;padding:1px 8px;border:1px solid var(--acc);border-radius:var(--r);color:var(--acc);font:600 .85rem/1.5 var(--text);letter-spacing:0;vertical-align:2px;white-space:nowrap}
+[data-sec="01"] .s2,[data-sec="02"] .s1{display:none}
+[data-sec="01"] .dates .s1::before,[data-sec="02"] .dates .s2::before{content:""}
+.end{padding:36px 0 72px;color:var(--mut);max-width:44em}
+.end p{margin:0 0 10px}
+
+/* reading pages */
+.doc{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 64px;padding-top:44px;padding-bottom:80px}
+.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:.96rem;line-height:1.35}
+.toc summary{font:700 1rem var(--head);cursor:pointer;min-height:44px;display:flex;align-items:center;list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:7px 0;color:var(--mut);text-decoration:none}
+.toc a:hover{color:var(--ink);text-decoration:underline}
+.toc a[aria-current]{color:var(--acc);font-weight:700}
+.toc .go{display:flex;margin:16px 0 4px;color:var(--acc);padding:6px 12px}
+.toc .go:hover{color:#fff;text-decoration:none}
+.read{max-width:760px}
+.read h1{font-size:clamp(1.95rem,4.4vw,2.9rem);letter-spacing:-.026em;line-height:1.06;margin:0 0 24px}
+.read h2{font-size:1.6rem;margin:2.4em 0 .7em}
+.read h2 .st{display:block;font:700 1rem/1.4 var(--text);letter-spacing:0;color:var(--acc)}
+.read h3{font-size:1.2rem;margin:1.9em 0 .5em}
+.read p,.read ul,.read ol,.read pre{margin:0 0 1em}
+.read ul,.read ol{padding-left:1.4em}
+.read li{margin:.3em 0}
+.read li::marker{color:var(--acc);font-weight:700}
+.read blockquote{margin:0 0 28px;padding:20px 24px;background:var(--band);border-radius:var(--r);font-size:1.08rem}
+.read blockquote>:last-child{margin-bottom:0}
+.read table{border-collapse:collapse;width:100%;margin:0 0 1.5em;font-size:.98rem;line-height:1.45}
+.read th,.read td{text-align:left;vertical-align:top;padding:10px 18px 10px 0;border-bottom:1px solid var(--line);overflow-wrap:break-word}
+.read th{border-bottom:2px solid var(--ink)}
+.read thead th:empty{padding:0;border:0}
+.read .facts td:first-child{width:7.2em;font-weight:700}
+.read code{font:.9em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--band);padding:.1em .32em;border-radius:2px;overflow-wrap:anywhere}
+.read pre{position:relative;background:var(--band);padding:16px 18px;border-radius:var(--r);white-space:pre-wrap}
+.read pre code{padding:0;background:none}
+.read pre.can{padding-right:92px}
+.read .copy{position:absolute;right:8px;top:8px;min-height:36px;padding:4px 12px;font:600 .88rem var(--text);background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:var(--r);cursor:pointer}
+.read .copy:hover{background:var(--acc);color:#fff}
+.read ul.task-list{list-style:none;padding-left:0}
+.read .task-list li{padding-left:1.9em;text-indent:-1.9em}
+.read .task-list input{width:18px;height:18px;margin:0 .7em 0 0;vertical-align:-3px;accent-color:var(--acc)}
+.read img,.read svg{max-width:100%;height:auto}
+.read hr{border:0;border-top:1px solid var(--line);margin:2.4em 0}
+.pn{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;margin-top:64px;padding-top:20px;border-top:2px solid var(--ink)}
+.pn a{display:block;padding:8px 0;font-weight:600;max-width:20em}
+.pn small{display:block;font-size:.95rem;font-weight:400;color:var(--mut)}
+.pn a:last-child{margin-left:auto;text-align:right}
+
+@media(max-width:900px){
+.phase{grid-template-columns:1fr;padding-top:26px}
+.phase header{position:static;padding:0 0 8px}
+.doc{grid-template-columns:minmax(0,1fr);padding-top:20px}
+.toc{position:static;max-height:none;margin:0 0 28px;border:1px solid var(--line);border-radius:var(--r);padding:4px 16px 8px}
+.toc details:not([open]){margin-bottom:-4px}
+.toc summary{justify-content:space-between;color:var(--acc)}
+.toc summary::after{content:"Show"}
+.toc details[open] summary::after{content:"Hide"}
+.toc a:not(.go){padding:11px 0;border-top:1px solid var(--line)}
 }
-</style></head><body><nav style="margin:0 0 16px"><a href="../index.html" style="display:inline-block;padding:10px 0">Back to all weeks</a></nav><h1 id="week-12-lab-guide-test-plan-and-pilot-test">Week 12 Lab Guide: Test Plan and Pilot Test</h1>
+@media(max-width:640px){
+body{font-size:16.5px}
+.wrap{padding-left:20px;padding-right:20px}
+.top .wrap{gap:0 20px;padding-top:4px;padding-bottom:4px}
+.top .home{width:100%;margin:0;min-height:36px}
+.top a{min-height:40px}
+.open{padding-top:32px}
+.open p{font-size:1.05rem}
+#now{grid-template-columns:auto 1fr;gap:10px 20px;margin-top:28px;padding:20px}
+#now .num{font-size:3.2rem}
+#now h2{font-size:1.3rem}
+#now .acts{grid-column:1/-1}
+#now .acts .go{flex:1}
+.grow{gap:10px;margin-top:36px}
+.grow b{font-size:.84rem;margin-top:8px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.grow span{font-size:.8rem;display:block;line-height:1.3}
+.bar{margin-top:52px}
+.bar h2{font-size:1.65rem}
+.seg{flex-wrap:wrap}
+.seg legend{width:100%;padding:0 0 6px}
+.weeks li{grid-template-columns:2.4rem 1fr;gap:4px 12px}
+.weeks .n{align-self:start;font-size:1.6rem;padding-top:1px}
+.weeks .acts{grid-column:2;margin-top:8px}
+.weeks li.cur{margin:0 -12px;padding-left:12px;padding-right:12px}
+.read table:not(.facts){display:block;overflow-x:auto}
+.read table:not(.facts) :is(th,td):nth-child(n+3){min-width:9em}
+.read h2{font-size:1.4rem}
+.read blockquote{padding:16px 18px}
+.read .facts td:first-child{width:5.4em}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+.top,.toc,.pn,.copy,.seg,#now,.skip,.acts{display:none!important}
+.doc{display:block;padding:0}.wrap{max-width:none;padding:0}.read{max-width:none}
+body{font-size:11pt}.phase header{position:static}
+tr,pre,blockquote,.weeks li{break-inside:avoid}h2,h3{break-after:avoid}
+}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap" aria-label="Course"><a class="home" href="../index.html">UX/UI Design 15031003</a><a href="../index.html">All weeks</a><a href="../Course-Syllabus.html">Syllabus</a><a href="../GitHub-Contribution-Rubric.html">GitHub rubric</a></nav></header><div class="wrap doc"><nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><ol><li><a href="#schedule">Schedule</a></li><li><a href="#step-1-write-the-test-plan-and-tasks">Step 1. Write the test plan and tasks</a></li><li><a href="#step-2-prepare-consent-and-materials">Step 2. Prepare consent and materials</a></li><li><a href="#step-3-run-the-pilot-test">Step 3. Run the pilot test</a></li><li><a href="#step-4-revise-the-plan">Step 4. Revise the plan</a></li><li><a href="#step-5-schedule-five-testers-and-submit">Step 5. Schedule five testers and submit</a></li><li><a href="#using-ai">Using AI</a></li><li><a href="#before-week-13">Before Week 13</a></li><li><a href="#if-something-goes-wrong">If something goes wrong</a></li></ol></details><a class="go" href="../slides/Week12-Slides.html">Slides of this week</a></nav><main class="read" id="main"><h1 id="week-12-lab-guide-test-plan-and-pilot-test">Week 12 Lab Guide: Test Plan and Pilot Test</h1>
 <blockquote>
 <p><strong>In short:</strong> Write a 1-page test plan with 3 to 4 tasks and a consent text. Run a pilot test with 1 person from another team and improve the plan. Then book 5 real testers and finish the tests by Sunday 11 April.</p>
 </blockquote>
-<table>
+<table class="facts">
 <tbody>
 <tr>
 <td>Date</td>
@@ -59,27 +217,27 @@ h2,h3{break-after:avoid}
 <tbody>
 <tr>
 <td>1. Write the test plan and tasks</td>
-<td>35 min</td>
+<td>35&nbsp;min</td>
 </tr>
 <tr>
 <td>2. Prepare consent and materials</td>
-<td>15 min</td>
+<td>15&nbsp;min</td>
 </tr>
 <tr>
 <td>3. Run the pilot test</td>
-<td>35 min</td>
+<td>35&nbsp;min</td>
 </tr>
 <tr>
 <td>4. Revise the plan</td>
-<td>15 min</td>
+<td>15&nbsp;min</td>
 </tr>
 <tr>
 <td>5. Schedule five testers and submit</td>
-<td>10 min</td>
+<td>10&nbsp;min</td>
 </tr>
 </tbody>
 </table>
-<h2 id="step-1-write-the-test-plan-and-tasks">Step 1. Write the test plan and tasks</h2>
+<h2 id="step-1-write-the-test-plan-and-tasks"><span class="st">Step 1</span> Write the test plan and tasks</h2>
 <p>Complete <code>docs/04-testing/test-plan.md</code>.</p>
 <table>
 <thead>
@@ -125,7 +283,7 @@ h2,h3{break-after:avoid}
 <td>"You are in your room and waiting for a pair of shoes. Decide whether to go down now, and tell me why."</td>
 <td>Home</td>
 <td>Says whether it is ready, without help</td>
-<td>2 min</td>
+<td>2&nbsp;min</td>
 <td>US-01</td>
 </tr>
 <tr>
@@ -144,7 +302,7 @@ h2,h3{break-after:avoid}
 <li><label><input type="checkbox" />It gives a reason, not an instruction</label></li>
 <li><label><input type="checkbox" />Two observers would agree whether it was successful</label></li>
 </ul>
-<h2 id="step-2-prepare-consent-and-materials">Step 2. Prepare consent and materials</h2>
+<h2 id="step-2-prepare-consent-and-materials"><span class="st">Step 2</span> Prepare consent and materials</h2>
 <p>Read aloud:</p>
 <pre class="text"><code>Thank you for helping us. We are students in the UX/UI Design course.
 We are testing our design, not you. There are no wrong answers.
@@ -247,7 +405,7 @@ Is it all right to start? [Is it all right to record?]</code></pre>
 </tbody>
 </table>
 <p>Source: Brooke (1996). If you translate it, use the same translation for all testers and say in your report that it is your own translation.</p>
-<h2 id="step-3-run-the-pilot-test">Step 3. Run the pilot test</h2>
+<h2 id="step-3-run-the-pilot-test"><span class="st">Step 3</span> Run the pilot test</h2>
 <p>Pair with another team. One of their members is your tester (15 minutes), and then change (15 minutes). Use 5 minutes for the change.</p>
 <ol type="1">
 <li>Start with consent.</li>
@@ -257,7 +415,7 @@ Is it all right to start? [Is it all right to record?]</code></pre>
 <li>Ask: "What was the most difficult moment?"</li>
 </ol>
 <p>The pilot tests <strong>your plan</strong>. Do not count this person as one of your five testers.</p>
-<h2 id="step-4-revise-the-plan">Step 4. Revise the plan</h2>
+<h2 id="step-4-revise-the-plan"><span class="st">Step 4</span> Revise the plan</h2>
 <table>
 <thead>
 <tr>
@@ -295,7 +453,7 @@ Is it all right to start? [Is it all right to record?]</code></pre>
 </tbody>
 </table>
 <p>Change at least one thing, and write the reason.</p>
-<h2 id="step-5-schedule-five-testers-and-submit">Step 5. Schedule five testers and submit</h2>
+<h2 id="step-5-schedule-five-testers-and-submit"><span class="st">Step 5</span> Schedule five testers and submit</h2>
 <table>
 <thead>
 <tr>
@@ -391,4 +549,28 @@ Is it all right to start? [Is it all right to record?]</code></pre>
 </tr>
 </tbody>
 </table>
-</body></html>
+<nav class="pn" aria-label="Other weeks"><a href="../labs/Week11-Lab-Guide.html"><small>Before: Week 11</small>UI Components and Design Systems</a><a href="../labs/Week13-Lab-Guide.html"><small>Next: Week 13</small>Project Presentation 1: Design Progress</a></nav></main></div><script>(function () {
+  var d = document.querySelector(".toc details");
+  if (d && matchMedia("(max-width:900px)").matches) d.open = false;
+  // Copy buttons for commands and templates
+  [].forEach.call(document.querySelectorAll(".read pre"), function (pre) {
+    if (!navigator.clipboard) return;
+    var b = document.createElement("button"), text = pre.textContent.replace(/\n$/, "");
+    b.type = "button"; b.className = "copy"; b.textContent = "Copy"; b.setAttribute("aria-live", "polite");
+    b.addEventListener("click", function () {
+      navigator.clipboard.writeText(text).then(function () { b.textContent = "Copied"; }, function () { b.textContent = "Select it"; });
+      setTimeout(function () { b.textContent = "Copy"; }, 1800);
+    });
+    pre.classList.add("can"); pre.appendChild(b);
+  });
+  // Mark the section on screen in the list of contents
+  var links = [].slice.call(document.querySelectorAll(".toc ol a"));
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  function mark() {
+    var k = -1;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 140) k = i; });
+    links.forEach(function (a, i) { if (i === k) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+  }
+  addEventListener("scroll", mark, { passive: true }); mark();
+})();
+</script></body></html>

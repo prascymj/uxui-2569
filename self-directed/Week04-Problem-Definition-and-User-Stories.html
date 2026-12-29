@@ -1,187 +1,188 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Week 4 Self-Directed Learning Pack: Problem Definition and User
-Stories</title>
-  <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
-    html {
-      color: #1a1a1a;
-      background-color: #fdfdfd;
-    }
-    body {
-      margin: 0 auto;
-      max-width: 36em;
-      padding-left: 50px;
-      padding-right: 50px;
-      padding-top: 50px;
-      padding-bottom: 50px;
-      hyphens: auto;
-      overflow-wrap: break-word;
-      text-rendering: optimizeLegibility;
-      font-kerning: normal;
-    }
-    @media (max-width: 600px) {
-      body {
-        font-size: 0.9em;
-        padding: 12px;
-      }
-      h1 {
-        font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
-    p {
-      margin: 1em 0;
-    }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
-    }
-    img {
-      max-width: 100%;
-    }
-    svg {
-      height: auto;
-      max-width: 100%;
-    }
-    h1, h2, h3, h4, h5, h6 {
-      margin-top: 1.4em;
-    }
-    h5, h6 {
-      font-size: 1em;
-      font-style: italic;
-    }
-    h6 {
-      font-weight: normal;
-    }
-    ol, ul {
-      padding-left: 1.7em;
-      margin-top: 1em;
-    }
-    li > ol, li > ul {
-      margin-top: 0;
-    }
-    blockquote {
-      margin: 1em 0 1em 1.7em;
-      padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
-      color: #606060;
-    }
-    code {
-      white-space: pre-wrap;
-      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
-      font-size: 85%;
-      margin: 0;
-      hyphens: manual;
-    }
-    pre {
-      margin: 1em 0;
-      overflow: auto;
-    }
-    pre code {
-      padding: 0;
-      overflow: visible;
-      overflow-wrap: normal;
-    }
-    .sourceCode {
-     background-color: transparent;
-     overflow: visible;
-    }
-    hr {
-      border: none;
-      border-top: 1px solid #1a1a1a;
-      height: 1px;
-      margin: 1em 0;
-    }
-    table {
-      margin: 1em 0;
-      border-collapse: collapse;
-      width: 100%;
-      overflow-x: auto;
-      display: block;
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-    table caption {
-      margin-bottom: 0.75em;
-    }
-    tbody {
-      margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
-    }
-    th {
-      border-top: 1px solid #1a1a1a;
-      padding: 0.25em 0.5em 0.25em 0.5em;
-    }
-    td {
-      padding: 0.125em 0.5em 0.25em 0.5em;
-    }
-    header {
-      margin-bottom: 4em;
-      text-align: center;
-    }
-    #TOC li {
-      list-style: none;
-    }
-    #TOC ul {
-      padding-left: 1.3em;
-    }
-    #TOC > ul {
-      padding-left: 0;
-    }
-    #TOC a:not(:hover) {
-      text-decoration: none;
-    }
-    span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
-    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    /* The extra [class] is a hack that increases specificity enough to
-       override a similar rule in reveal.js */
-    ul.task-list[class]{list-style: none;}
-    ul.task-list li input[type="checkbox"] {
-      font-size: inherit;
-      width: 0.8em;
-      margin: 0 0.8em 0.2em -1.6em;
-      vertical-align: middle;
-    }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
-  </style>
-  <style>
-  body{max-width:820px;margin:0 auto;padding:24px 18px 64px;font:16px/1.7 "Noto Sans Thai","IBM Plex Sans Thai",Sarabun,"Helvetica Neue",Arial,sans-serif;color:#25302f;background:#fff}
-  h1{font-size:1.7rem;line-height:1.3}h2{font-size:1.3rem;margin-top:2.2em;border-bottom:1px solid #d5dad9;padding-bottom:.3em}h3{font-size:1.08rem;margin-top:1.7em}
-  table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.94rem;display:table}th,td{border:1px solid #d5dad9;padding:.45em .65em;text-align:left;vertical-align:top;overflow-wrap:break-word}th{background:#f3f5f4}thead th:empty{padding:0;border:0}
-  blockquote{margin:1em 0;padding:.6em 1em;border:1px solid #d5dad9;border-radius:3px;background:#f8f9f8;color:inherit}
-  code{background:#f3f5f4;padding:.1em .3em;border-radius:2px;font-size:.9em;overflow-wrap:anywhere}ul.task-list{list-style:none;padding-left:.2em}hr{border:0;margin:0;height:0}
-  @media(max-width:600px){table{display:block;overflow-x:auto}}
-  @media print{body{max-width:none;padding:0;font-size:11pt}tr{break-inside:avoid}}
-  </style>
-</head>
-<body><nav style="margin:0 0 16px"><a href="../index.html" style="display:inline-block;padding:10px 0">Back to all weeks</a></nav>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 4 Self-Directed Learning Pack: Problem Definition and User
+Stories</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap"><style>/* Course website: home page and reading pages (labs, packs, syllabus, rubric). Slides use deck.css. */
+:root{
+--ink:#1b2624;--mut:#51605b;--line:#d3dbd8;--ink-line:#8c9a95;--band:#edf2f0;--acc:#1a675c;--acc-d:#114a42;--mark:#9c3d1b;--paper:#fff;
+--head:"Bricolage Grotesque","Sarabun","Noto Sans Thai","Helvetica Neue",Arial,sans-serif;
+--text:"Atkinson Hyperlegible Next","Sarabun","Noto Sans Thai","Helvetica Neue",Arial,sans-serif;
+--r:3px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--text)}
+a{color:var(--acc);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:2px}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.15;letter-spacing:-.012em;text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px;z-index:2}
+
+/* top bar */
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:0 28px;align-items:center;min-height:60px}
+.top a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}
+.top a:hover{text-decoration:underline}
+.top .home{font:700 1.05rem var(--head);margin-right:auto}
+.top a[aria-current]{color:var(--acc);font-weight:700}
+
+/* buttons */
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 18px;border:1px solid var(--acc);border-radius:var(--r);background:var(--paper);color:var(--acc);font-weight:600;text-decoration:none;white-space:nowrap}
+.go:hover{background:var(--acc);color:#fff}
+.go.main{background:var(--acc);color:#fff}
+.go.main:hover{background:var(--acc-d)}
+
+/* home: opening */
+.open{padding:56px 0 0}
+.open h1{font-size:clamp(2.3rem,5.6vw,4.1rem);font-weight:700;margin:0;max-width:15em;letter-spacing:-.03em;line-height:1.02}
+.open p{margin:18px 0 0;max-width:36em;font-size:1.15rem;color:var(--mut)}
+
+/* home: this week */
+#now{display:grid;grid-template-columns:auto 1fr auto;gap:8px 36px;align-items:center;margin:40px 0 0;padding:26px 32px;background:var(--band);border-radius:var(--r)}
+#now[hidden]{display:none}
+#now .when{font-weight:700;color:var(--acc)}
+#now .num{display:block;font:700 4.2rem/1 var(--head);letter-spacing:-.04em;color:var(--ink)}
+#now h2{font-size:1.65rem;margin:0 0 6px}
+#now .acts{display:flex;flex-wrap:wrap;gap:12px}
+#now .acts:empty{display:none}
+
+/* home: one screen grows up */
+.grow{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;margin:52px 0 0;padding:0;list-style:none}
+.grow a{display:block;color:inherit;text-decoration:none}
+.grow svg{display:block;width:100%;max-width:150px;height:auto}
+.grow b{display:block;margin-top:14px;font:700 1.1rem/1.2 var(--head)}
+.grow a:hover b{text-decoration:underline}
+.grow span{color:var(--mut);font-size:.95rem}
+.grow .cur b{color:var(--acc)}
+.grow .cur a::after{content:"";display:block;width:100%;max-width:150px;height:4px;background:var(--acc);margin-top:10px}
+
+/* home: weeks */
+.bar{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between;margin:76px 0 0;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.bar h2{font-size:2rem;margin:0}
+.seg{display:flex;align-items:center;gap:0;border:0;margin:0;padding:0}
+.seg legend{float:left;padding:0 14px 0 0;color:var(--mut)}
+.seg label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink-line);margin-left:-1px;cursor:pointer;white-space:nowrap}
+.seg label:first-of-type{border-radius:var(--r) 0 0 var(--r)}
+.seg label:last-of-type{border-radius:0 var(--r) var(--r) 0}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.seg label:has(:checked){background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
+.seg label:has(:focus-visible){outline:3px solid var(--acc);outline-offset:3px;z-index:1}
+.phase{display:grid;grid-template-columns:230px 1fr;gap:0 48px;padding:34px 0 10px;border-bottom:1px solid var(--line)}
+.phase header{position:sticky;top:24px;align-self:start;padding:14px 0 28px}
+.phase header h3{font-size:1.35rem;margin:0 0 6px}
+.phase header p{margin:0;color:var(--mut);font-size:.98rem;line-height:1.45}
+.weeks{list-style:none;margin:0;padding:0}
+.weeks li{display:grid;grid-template-columns:3.2rem 1fr auto;gap:2px 18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.weeks li:last-child{border-bottom:0}
+.weeks .n{font:700 1.9rem/1 var(--head);letter-spacing:-.03em;color:var(--mut)}
+.weeks h4{font-size:1.16rem;margin:0;letter-spacing:-.005em;line-height:1.25}
+.weeks .acts{display:flex;gap:10px}
+.weeks .acts .go{min-width:88px}
+.weeks .acts .go:last-child{min-width:148px}
+.dates{color:var(--mut);font-size:.98rem;margin:3px 0 0}
+.dates span+span::before{content:", "}
+.weeks .self .dates b,.weeks .exam h4{color:var(--mark)}
+.weeks li.cur{background:var(--band);margin:0 -18px;padding-left:18px;padding-right:18px;border-radius:var(--r);border-bottom-color:transparent}
+.weeks li.cur .n{color:var(--acc)}
+.tag{display:inline-block;margin-left:10px;padding:1px 8px;border:1px solid var(--acc);border-radius:var(--r);color:var(--acc);font:600 .85rem/1.5 var(--text);letter-spacing:0;vertical-align:2px;white-space:nowrap}
+[data-sec="01"] .s2,[data-sec="02"] .s1{display:none}
+[data-sec="01"] .dates .s1::before,[data-sec="02"] .dates .s2::before{content:""}
+.end{padding:36px 0 72px;color:var(--mut);max-width:44em}
+.end p{margin:0 0 10px}
+
+/* reading pages */
+.doc{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 64px;padding-top:44px;padding-bottom:80px}
+.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:.96rem;line-height:1.35}
+.toc summary{font:700 1rem var(--head);cursor:pointer;min-height:44px;display:flex;align-items:center;list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:7px 0;color:var(--mut);text-decoration:none}
+.toc a:hover{color:var(--ink);text-decoration:underline}
+.toc a[aria-current]{color:var(--acc);font-weight:700}
+.toc .go{display:flex;margin:16px 0 4px;color:var(--acc);padding:6px 12px}
+.toc .go:hover{color:#fff;text-decoration:none}
+.read{max-width:760px}
+.read h1{font-size:clamp(1.95rem,4.4vw,2.9rem);letter-spacing:-.026em;line-height:1.06;margin:0 0 24px}
+.read h2{font-size:1.6rem;margin:2.4em 0 .7em}
+.read h2 .st{display:block;font:700 1rem/1.4 var(--text);letter-spacing:0;color:var(--acc)}
+.read h3{font-size:1.2rem;margin:1.9em 0 .5em}
+.read p,.read ul,.read ol,.read pre{margin:0 0 1em}
+.read ul,.read ol{padding-left:1.4em}
+.read li{margin:.3em 0}
+.read li::marker{color:var(--acc);font-weight:700}
+.read blockquote{margin:0 0 28px;padding:20px 24px;background:var(--band);border-radius:var(--r);font-size:1.08rem}
+.read blockquote>:last-child{margin-bottom:0}
+.read table{border-collapse:collapse;width:100%;margin:0 0 1.5em;font-size:.98rem;line-height:1.45}
+.read th,.read td{text-align:left;vertical-align:top;padding:10px 18px 10px 0;border-bottom:1px solid var(--line);overflow-wrap:break-word}
+.read th{border-bottom:2px solid var(--ink)}
+.read thead th:empty{padding:0;border:0}
+.read .facts td:first-child{width:7.2em;font-weight:700}
+.read code{font:.9em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--band);padding:.1em .32em;border-radius:2px;overflow-wrap:anywhere}
+.read pre{position:relative;background:var(--band);padding:16px 18px;border-radius:var(--r);white-space:pre-wrap}
+.read pre code{padding:0;background:none}
+.read pre.can{padding-right:92px}
+.read .copy{position:absolute;right:8px;top:8px;min-height:36px;padding:4px 12px;font:600 .88rem var(--text);background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:var(--r);cursor:pointer}
+.read .copy:hover{background:var(--acc);color:#fff}
+.read ul.task-list{list-style:none;padding-left:0}
+.read .task-list li{padding-left:1.9em;text-indent:-1.9em}
+.read .task-list input{width:18px;height:18px;margin:0 .7em 0 0;vertical-align:-3px;accent-color:var(--acc)}
+.read img,.read svg{max-width:100%;height:auto}
+.read hr{border:0;border-top:1px solid var(--line);margin:2.4em 0}
+.pn{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;margin-top:64px;padding-top:20px;border-top:2px solid var(--ink)}
+.pn a{display:block;padding:8px 0;font-weight:600;max-width:20em}
+.pn small{display:block;font-size:.95rem;font-weight:400;color:var(--mut)}
+.pn a:last-child{margin-left:auto;text-align:right}
+
+@media(max-width:900px){
+.phase{grid-template-columns:1fr;padding-top:26px}
+.phase header{position:static;padding:0 0 8px}
+.doc{grid-template-columns:minmax(0,1fr);padding-top:20px}
+.toc{position:static;max-height:none;margin:0 0 28px;border:1px solid var(--line);border-radius:var(--r);padding:4px 16px 8px}
+.toc details:not([open]){margin-bottom:-4px}
+.toc summary{justify-content:space-between;color:var(--acc)}
+.toc summary::after{content:"Show"}
+.toc details[open] summary::after{content:"Hide"}
+.toc a:not(.go){padding:11px 0;border-top:1px solid var(--line)}
+}
+@media(max-width:640px){
+body{font-size:16.5px}
+.wrap{padding-left:20px;padding-right:20px}
+.top .wrap{gap:0 20px;padding-top:4px;padding-bottom:4px}
+.top .home{width:100%;margin:0;min-height:36px}
+.top a{min-height:40px}
+.open{padding-top:32px}
+.open p{font-size:1.05rem}
+#now{grid-template-columns:auto 1fr;gap:10px 20px;margin-top:28px;padding:20px}
+#now .num{font-size:3.2rem}
+#now h2{font-size:1.3rem}
+#now .acts{grid-column:1/-1}
+#now .acts .go{flex:1}
+.grow{gap:10px;margin-top:36px}
+.grow b{font-size:.84rem;margin-top:8px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.grow span{font-size:.8rem;display:block;line-height:1.3}
+.bar{margin-top:52px}
+.bar h2{font-size:1.65rem}
+.seg{flex-wrap:wrap}
+.seg legend{width:100%;padding:0 0 6px}
+.weeks li{grid-template-columns:2.4rem 1fr;gap:4px 12px}
+.weeks .n{align-self:start;font-size:1.6rem;padding-top:1px}
+.weeks .acts{grid-column:2;margin-top:8px}
+.weeks li.cur{margin:0 -12px;padding-left:12px;padding-right:12px}
+.read table:not(.facts){display:block;overflow-x:auto}
+.read table:not(.facts) :is(th,td):nth-child(n+3){min-width:9em}
+.read h2{font-size:1.4rem}
+.read blockquote{padding:16px 18px}
+.read .facts td:first-child{width:5.4em}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+.top,.toc,.pn,.copy,.seg,#now,.skip,.acts{display:none!important}
+.doc{display:block;padding:0}.wrap{max-width:none;padding:0}.read{max-width:none}
+body{font-size:11pt}.phase header{position:static}
+tr,pre,blockquote,.weeks li{break-inside:avoid}h2,h3{break-after:avoid}
+}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap" aria-label="Course"><a class="home" href="../index.html">UX/UI Design 15031003</a><a href="../index.html">All weeks</a><a href="../Course-Syllabus.html">Syllabus</a><a href="../GitHub-Contribution-Rubric.html">GitHub rubric</a></nav></header><div class="wrap doc"><nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><ol><li><a href="#part-a-read-individual-about-60-minutes">Part A. Read
+(individual, about 60 minutes)</a></li><li><a href="#part-b-check-yourself-individual-about-30-minutes">Part B. Check
+yourself (individual, about 30 minutes)</a></li><li><a href="#part-c-team-work-about-2-hours-30-minutes">Part C. Team work
+(about 2 hours 30 minutes)</a></li><li><a href="#part-d-submit">Part D. Submit</a></li><li><a href="#answer-key-for-part-b">Answer key for Part B</a></li></ol></details><a class="go" href="../slides/Week04-Slides.html">Slides of this week</a></nav><main class="read" id="main">
 <h1
 id="week-4-self-directed-learning-pack-problem-definition-and-user-stories">Week
 4 Self-Directed Learning Pack: Problem Definition and User Stories</h1>
@@ -190,7 +191,7 @@ id="week-4-self-directed-learning-pack-problem-definition-and-user-stories">Week
 <blockquote>
 <p><strong>In short:</strong> There is no class this week for Section 01 or 02. Read the content and take the self-test. Then do 4 steps with your team: group your findings, write a POV, write HMW questions, and write user stories that use evidence from your real interviews. Hand in by Sunday 31 January 2027, 23:59.</p>
 </blockquote>
-<table>
+<table class="facts">
 <tbody>
 <tr>
 <td>Replaces</td>
@@ -226,7 +227,7 @@ evidence.</li>
 feature list.</li>
 </ol>
 <hr />
-<h2 id="part-a-read-individual-about-60-minutes">Part A: Read
+<h2 id="part-a-read-individual-about-60-minutes"><span class="st">Part A</span> Read
 (individual, about 60 minutes)</h2>
 <p>All examples use a fictional project, <strong>a parcel desk app for a
 student dormitory</strong>. Parcels arrive at a desk on the ground
@@ -400,7 +401,7 @@ use."</li>
 </table>
 <p>If everything is a Must have, you have not prioritized.</p>
 <hr />
-<h2 id="part-b-check-yourself-individual-about-30-minutes">Part B: Check
+<h2 id="part-b-check-yourself-individual-about-30-minutes"><span class="st">Part B</span> Check
 yourself (individual, about 30 minutes)</h2>
 <p>Write your answers before you open the answer key at the end.</p>
 <ol type="1">
@@ -415,7 +416,7 @@ fast."</li>
 Your POV is about failed trips. What should you do with this note?</li>
 </ol>
 <hr />
-<h2 id="part-c-team-work-about-2-hours-30-minutes">Part C: Team work
+<h2 id="part-c-team-work-about-2-hours-30-minutes"><span class="st">Part C</span> Team work
 (about 2 hours 30 minutes)</h2>
 <p>Work together in Figma or FigJam, online or in person. File names
 refer to the course starter kit.</p>
@@ -431,7 +432,7 @@ refer to the course starter kit.</p>
 <tbody>
 <tr>
 <td>1. Affinity diagram</td>
-<td>45 min</td>
+<td>45&nbsp;min</td>
 <td>Put all findings from your interviews on notes with participant
 codes. Make 3 to 6 groups and name each with a sentence.</td>
 <td>PNG in <code>docs/01-research/</code>, Figma link in
@@ -439,28 +440,28 @@ codes. Make 3 to 6 groups and name each with a sentence.</td>
 </tr>
 <tr>
 <td>2. POV</td>
-<td>25 min</td>
+<td>25&nbsp;min</td>
 <td>Each member writes one POV alone (5 min). Compare, then agree on
 one.</td>
 <td><code>docs/01-research/pov.md</code></td>
 </tr>
 <tr>
 <td>3. HMW</td>
-<td>20 min</td>
+<td>20&nbsp;min</td>
 <td>Write at least 8 questions, then keep 3 to 5. Write why you kept
 each one.</td>
 <td><code>docs/01-research/pov.md</code></td>
 </tr>
 <tr>
 <td>4. User stories</td>
-<td>40 min</td>
+<td>40&nbsp;min</td>
 <td>Write 5 to 8 user stories. Each one cites evidence and has at least
 1 testable criterion.</td>
 <td><code>docs/02-requirements/01-spec/user-stories.md</code></td>
 </tr>
 <tr>
 <td>5. Feature list</td>
-<td>20 min</td>
+<td>20&nbsp;min</td>
 <td>List the features and give each a MoSCoW level.</td>
 <td><code>docs/03-design/feature-list.md</code></td>
 </tr>
@@ -479,7 +480,7 @@ or writing the POV for you.</li>
 <code>docs/05-retrospectives/ai-use-statement.md</code>.</li>
 </ul>
 <hr />
-<h2 id="part-d-submit">Part D: Submit</h2>
+<h2 id="part-d-submit"><span class="st">Part D</span> Submit</h2>
 <ul class="task-list">
 <li><label><input type="checkbox" />Affinity diagram with participant
 codes and sentence names</label></li>
@@ -516,5 +517,28 @@ the first screen, then the number of parcels ready for me appears within
 <li>Keep it in the affinity diagram, in its own group or a "not used
 now" area. Do not force it into this POV, and do not delete it.</li>
 </ol>
-</body>
-</html>
+<nav class="pn" aria-label="Other weeks"><a href="../labs/Week03-Lab-Guide.html"><small>Before: Week 3</small>Persona and User Journey Map</a><a href="../labs/Week05-Lab-Guide.html"><small>Next: Week 5</small>Information Architecture</a></nav></main></div><script>(function () {
+  var d = document.querySelector(".toc details");
+  if (d && matchMedia("(max-width:900px)").matches) d.open = false;
+  // Copy buttons for commands and templates
+  [].forEach.call(document.querySelectorAll(".read pre"), function (pre) {
+    if (!navigator.clipboard) return;
+    var b = document.createElement("button"), text = pre.textContent.replace(/\n$/, "");
+    b.type = "button"; b.className = "copy"; b.textContent = "Copy"; b.setAttribute("aria-live", "polite");
+    b.addEventListener("click", function () {
+      navigator.clipboard.writeText(text).then(function () { b.textContent = "Copied"; }, function () { b.textContent = "Select it"; });
+      setTimeout(function () { b.textContent = "Copy"; }, 1800);
+    });
+    pre.classList.add("can"); pre.appendChild(b);
+  });
+  // Mark the section on screen in the list of contents
+  var links = [].slice.call(document.querySelectorAll(".toc ol a"));
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  function mark() {
+    var k = -1;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 140) k = i; });
+    links.forEach(function (a, i) { if (i === k) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+  }
+  addEventListener("scroll", mark, { passive: true }); mark();
+})();
+</script></body></html>
