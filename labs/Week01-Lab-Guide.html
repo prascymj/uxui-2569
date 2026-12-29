@@ -244,7 +244,7 @@ tr,pre,blockquote,.weeks li{break-inside:avoid}h2,h3{break-after:avoid}
 <h2 id="step-1-set-up-your-own-repository"><span class="st">Step 1</span> Set up your own repository</h2>
 <ol type="1">
 <li>On github.com, press <strong>New repository</strong>. Name it <code>uxui-&lt;section&gt;-&lt;GitHub username&gt;</code>, for example <code>uxui-01-member-a</code>. Choose <strong>Private</strong>. Turn on <strong>Add a README</strong>. Then create it.</li>
-<li>Open <strong>Settings</strong>, then <strong>Collaborators</strong>, and add the instructor (<code>prascymj</code>).</li>
+<li>Open <strong>Settings</strong>, then <strong>Collaborators</strong>. Press <strong>Add people</strong>, type <code>prascymj</code>, and add the instructor. The page then shows the invitation as pending. That is correct: the instructor accepts it after the lab.</li>
 <li>Clone your repository. The first time, Git opens a browser window to sign in to GitHub.</li>
 </ol>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/<span class="op">&lt;</span>GitHub username<span class="op">&gt;</span>/uxui-<span class="op">&lt;</span>section<span class="op">&gt;</span>-<span class="op">&lt;</span>GitHub username<span class="op">&gt;</span>.git</span>
@@ -255,7 +255,7 @@ tr,pre,blockquote,.weeks li{break-inside:avoid}h2,h3{break-after:avoid}
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">&quot;Your Name&quot;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">&quot;you@example.com&quot;</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email</span></code></pre></div>
-<p>The email must be one that is registered in <strong>your own</strong> GitHub account. If it is not, GitHub cannot credit your work to you.</p>
+<p>The email must be one that is registered in <strong>your own</strong> GitHub account. If it is not, GitHub cannot credit your work to you. If your email is private on GitHub, use the address that ends with <code>users.noreply.github.com</code>. You find it in GitHub under <strong>Settings</strong>, then <strong>Emails</strong>.</p>
 <ol start="5" type="1">
 <li>Open <code>README.md</code> in a text editor. Write your section and your GitHub username. Save the file. Then send it to GitHub:</li>
 </ol>
@@ -491,7 +491,7 @@ tr,pre,blockquote,.weeks li{break-inside:avoid}h2,h3{break-after:avoid}
 <p>The course starter kit is a <strong>guideline, not a rulebook</strong>. Change it to fit your team. You are graded on your work, not on how much of the kit you use.</p>
 <ol type="1">
 <li><strong>One member</strong> opens <a href="https://github.com/prascymj/uxui-starter-kit-2569">github.com/prascymj/uxui-starter-kit-2569</a>, presses <strong>Use this template</strong>, then <strong>Create a new repository</strong>. Name it <code>uxui-&lt;section&gt;-&lt;team&gt;</code> and choose <strong>Private</strong>.</li>
-<li>The same member opens <strong>Settings</strong>, then <strong>Collaborators</strong>, and adds every member and the instructor (<code>prascymj</code>).</li>
+<li>The same member opens <strong>Settings</strong>, then <strong>Collaborators</strong>, presses <strong>Add people</strong>, and adds every member and the instructor (<code>prascymj</code>).</li>
 <li>The other members <strong>accept the invitation</strong> from their email or from github.com/notifications. Before you accept, the repository shows "404".</li>
 <li>The first member writes the topic and the backup topic in <code>README.md</code>.</li>
 <li>Every member clones the team repository into a <strong>different folder</strong> from their own repository, and sets their name and email again, as in step 1, item 4.</li>
@@ -536,6 +536,10 @@ tr,pre,blockquote,.weeks li{break-inside:avoid}h2,h3{break-after:avoid}
 <tr>
 <td>My commit shows the name of another account</td>
 <td>This computer still has the Git settings of another account or another person. Set your own name and email as in step 1, item 4. Then see "Fix a wrong email" below.</td>
+</tr>
+<tr>
+<td><code>push</code> is declined, and the message says <code>GH007</code> or "private email address"</td>
+<td>Your email is private on GitHub. Open GitHub, <strong>Settings</strong>, <strong>Emails</strong>, and copy the address that ends with <code>users.noreply.github.com</code>. Use it in "Fix a wrong email" below, in the part "If you did not push yet".</td>
 </tr>
 <tr>
 <td>The repository shows "404"</td>
