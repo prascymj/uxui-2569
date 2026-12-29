@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Week 4 Self-Directed Learning Pack: Problem Definition and User
+Stories</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body{max-width:820px;margin:0 auto;padding:24px 18px 64px;font:16px/1.7 "Noto Sans Thai","IBM Plex Sans Thai",Sarabun,"Helvetica Neue",Arial,sans-serif;color:#25302f;background:#fff}
+  h1{font-size:1.7rem;line-height:1.3}h2{font-size:1.3rem;margin-top:2.2em;border-bottom:1px solid #d5dad9;padding-bottom:.3em}h3{font-size:1.08rem;margin-top:1.7em}
+  table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.94rem;display:table}th,td{border:1px solid #d5dad9;padding:.45em .65em;text-align:left;vertical-align:top;overflow-wrap:break-word}th{background:#f3f5f4}thead th:empty{padding:0;border:0}
+  blockquote{margin:1em 0;padding:.6em 1em;border:1px solid #d5dad9;border-radius:3px;background:#f8f9f8;color:inherit}
+  code{background:#f3f5f4;padding:.1em .3em;border-radius:2px;font-size:.9em;overflow-wrap:anywhere}ul.task-list{list-style:none;padding-left:.2em}hr{border:0;margin:0;height:0}
+  @media(max-width:600px){table{display:block;overflow-x:auto}}
+  @media print{body{max-width:none;padding:0;font-size:11pt}tr{break-inside:avoid}}
+  </style>
+</head>
+<body>
+<h1
+id="week-4-self-directed-learning-pack-problem-definition-and-user-stories">Week
+4 Self-Directed Learning Pack: Problem Definition and User Stories</h1>
+<p><strong>15031003 User Interface and User Experience Design, Semester
+2/2569</strong></p>
+<blockquote>
+<p><strong>In short:</strong> There is no class this week for Section 01 or 02. Read the content and take the self-test. Then do 4 steps with your team: group your findings, write a POV, write HMW questions, and write user stories that use evidence from your real interviews. Hand in by Sunday 31 January 2027, 23:59.</p>
+<p><strong>สรุปภาษาไทย:</strong> สัปดาห์นี้ไม่มีเรียนในห้องทั้ง Section 01 และ 02
+ให้อ่านเนื้อหา ทำแบบทดสอบตนเอง แล้วทำงานกลุ่ม 4 ขั้น คือ จัดกลุ่มข้อค้นพบ เขียน POV เขียน
+HMW และเขียน user story ที่อ้างหลักฐานจากการสัมภาษณ์จริง ส่งภายในวันอาทิตย์ที่ 31
+มกราคม 2570 เวลา 23:59 น.</p>
+</blockquote>
+<table>
+<tbody>
+<tr>
+<td>Replaces</td>
+<td>Lecture and lab of Mon 25 Jan (Section 02) and Wed 27 Jan 2027
+(Section 01)</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>About 4 hours: 1 h 30 min individual, 2 h 30 min team</td>
+</tr>
+<tr>
+<td>You need</td>
+<td>Your Week 2 interview notes and Week 3 evidence cards, persona, and
+journey map</td>
+</tr>
+<tr>
+<td>Submit</td>
+<td>One submission per team, by <strong>Sun 31 Jan 2027, 23:59</strong>,
+committed to the <code>main</code> branch of your team repository</td>
+</tr>
+<tr>
+<td>CLO</td>
+<td>CLO 1</td>
+</tr>
+</tbody>
+</table>
+<p>After this week you can:</p>
+<ol type="1">
+<li>Group interview findings into themes.</li>
+<li>Write one point of view statement that is supported by
+evidence.</li>
+<li>Turn it into How Might We questions, user stories, and a prioritized
+feature list.</li>
+</ol>
+<hr />
+<h2 id="part-a-read-individual-about-60-minutes">Part A: Read
+(individual, about 60 minutes)</h2>
+<p>All examples use a fictional project, <strong>a parcel desk app for a
+student dormitory</strong>. Parcels arrive at a desk on the ground
+floor, staff put them on a shelf, and residents come down to collect
+them. The people and quotes are invented for teaching. Your own work
+must use your real interviews.</p>
+<h3 id="a1-why-define-the-problem-first">A1. Why define the problem
+first</h3>
+<p>After interviews, teams often jump to features: "Let's make an app
+with a map and chat." The features may be good, but nobody can say which
+problem they solve. This week connects each step to the one before
+it:</p>
+<p><strong>evidence → theme → point of view → How Might We → user story
+→ feature</strong></p>
+<p>If someone asks "Why does this feature exist?", you should be able to
+walk back along this chain to something a real user said or did.</p>
+<h3 id="a2-affinity-diagram-from-notes-to-themes">A2. Affinity diagram:
+from notes to themes</h3>
+<ol type="1">
+<li>Write one finding per note. Keep the participant code (P1, P2,
+P3).</li>
+<li>Put notes that belong together next to each other. Do not name the
+groups yet.</li>
+<li>When the groups are stable, name each one with a <strong>sentence
+that says what you learned</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Weak group name</th>
+<th>Better group name</th>
+<th>Why it is better</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parcels</td>
+<td>Residents walk down to the desk without knowing if their parcel has
+arrived</td>
+<td>It says what happens, so it can lead to a design</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>Residents plan pickup around classes, not around desk hours</td>
+<td>It explains behavior</td>
+</tr>
+</tbody>
+</table>
+<p>Example notes in one group:</p>
+<ul>
+<li>P1: "I went down three times yesterday. Nothing for me."</li>
+<li>P2: Checks the shelf on the way back from class, even when no
+message has come.</li>
+<li>P3: "My roommate tells me when she sees my name on a box."</li>
+</ul>
+<h3 id="a3-point-of-view-pov">A3. Point of view (POV)</h3>
+<p>Form: <strong>[User] needs [need] because [insight].</strong></p>
+<ul>
+<li>The <strong>need</strong> is something the user wants to be able to
+do. It is not a feature.</li>
+<li>The <strong>insight</strong> is something you learned from research,
+not something everybody already knows.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Problem or strength</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Residents need an app because they get parcels."</td>
+<td>"An app" is a solution. The reason gives no insight.</td>
+</tr>
+<tr>
+<td>"Residents need to see parcel status."</td>
+<td>Closer, but there is no reason, so we cannot judge other ideas.</td>
+</tr>
+<tr>
+<td>"Residents who live on upper floors need to know whether a trip to
+the parcel desk is worth making, because they lose time on failed trips
+and rely on friends for news (P1, P2, P3)."</td>
+<td>Clear user, clear need, real insight, evidence cited</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a4-how-might-we-hmw">A4. How Might We (HMW)</h3>
+<p>An HMW question opens the problem to many answers.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Judgment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How might we make parcel pickup better?</td>
+<td>Too wide. Any idea fits.</td>
+</tr>
+<tr>
+<td>How might we add a map of the shelves to the home page?</td>
+<td>Too narrow. The answer is already inside.</td>
+</tr>
+<tr>
+<td>How might we help residents decide whether to go down before they
+leave their room?</td>
+<td>Good. An app, a notice in the elevator, or a message could all
+answer it.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a5-user-stories-and-acceptance-criteria">A5. User stories and
+acceptance criteria</h3>
+<p>Form: <strong>As a [user], I want to [action] so that
+[benefit].</strong></p>
+<p>Then add criteria that another person could test, using
+<strong>Given, When, Then</strong>.</p>
+<blockquote>
+<p><strong>US-01.</strong> As a resident on an upper floor, I want to
+see how many parcels are ready for me so that I do not make a failed
+trip. <em>(Evidence: P1, P2)</em></p>
+<ul>
+<li>Given I am in my room, when I open the first screen, then I can see
+the number of parcels ready for me without scrolling.</li>
+<li>Given the status is more than 1 hour old, when I look at the number,
+then I can see the time of the last update.</li>
+</ul>
+</blockquote>
+<p>Common mistakes:</p>
+<ul>
+<li><strong>The story describes the look:</strong> "I want a big blue
+button." Color and layout come later.</li>
+<li><strong>The benefit repeats the action:</strong> "I want to see
+parcels so that I can see parcels."</li>
+<li><strong>The criterion cannot be tested:</strong> "It is easy to
+use."</li>
+</ul>
+<h3 id="a6-priority-with-moscow">A6. Priority with MoSCoW</h3>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Question to ask</th>
+<th>Parcel desk example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Must have</td>
+<td>Does the product fail without it?</td>
+<td>See the number of parcels ready for me</td>
+</tr>
+<tr>
+<td>Should have</td>
+<td>Is it important, but can we manage without it at first?</td>
+<td>Get a second message if I forget a parcel for 3 days</td>
+</tr>
+<tr>
+<td>Could have</td>
+<td>Is it nice if there is time?</td>
+<td>See which hours the desk is usually quiet</td>
+</tr>
+<tr>
+<td>Won't have (this time)</td>
+<td>Did we agree to leave it out?</td>
+<td>Pay for cash-on-delivery parcels in the app</td>
+</tr>
+</tbody>
+</table>
+<p>If everything is a Must have, you have not prioritized.</p>
+<hr />
+<h2 id="part-b-check-yourself-individual-about-30-minutes">Part B: Check
+yourself (individual, about 30 minutes)</h2>
+<p>Write your answers before you open the answer key at the end.</p>
+<ol type="1">
+<li>What is wrong with this POV? "First-year students need a chatbot
+because technology is modern."</li>
+<li>Is this HMW too wide, too narrow, or good? "How might we send a push
+notification 10 minutes before the parcel desk closes?"</li>
+<li>Rewrite as a user story: "The system must have a search box."</li>
+<li>Rewrite this criterion so that it can be tested: "The page loads
+fast."</li>
+<li>An interview note says: "P2 said the area around the desk is hot."
+Your POV is about failed trips. What should you do with this note?</li>
+</ol>
+<hr />
+<h2 id="part-c-team-work-about-2-hours-30-minutes">Part C: Team work
+(about 2 hours 30 minutes)</h2>
+<p>Work together in Figma or FigJam, online or in person. File names
+refer to the course starter kit.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Time</th>
+<th>What to do</th>
+<th>Save in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Affinity diagram</td>
+<td>45 min</td>
+<td>Put all findings from your interviews on notes with participant
+codes. Make 3 to 6 groups and name each with a sentence.</td>
+<td>PNG in <code>docs/01-research/</code>, Figma link in
+<code>README.md</code></td>
+</tr>
+<tr>
+<td>2. POV</td>
+<td>25 min</td>
+<td>Each member writes one POV alone (5 min). Compare, then agree on
+one.</td>
+<td><code>docs/01-research/pov.md</code></td>
+</tr>
+<tr>
+<td>3. HMW</td>
+<td>20 min</td>
+<td>Write at least 8 questions, then keep 3 to 5. Write why you kept
+each one.</td>
+<td><code>docs/01-research/pov.md</code></td>
+</tr>
+<tr>
+<td>4. User stories</td>
+<td>40 min</td>
+<td>Write 5 to 8 user stories. Each one cites evidence and has at least
+1 testable criterion.</td>
+<td><code>docs/02-requirements/01-spec/user-stories.md</code></td>
+</tr>
+<tr>
+<td>5. Feature list</td>
+<td>20 min</td>
+<td>List the features and give each a MoSCoW level.</td>
+<td><code>docs/03-design/feature-list.md</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>No interview evidence yet?</strong> Finish at least 3
+interviews first. Do not fill the gap with invented users.</p>
+<h3 id="using-ai">Using AI</h3>
+<ul>
+<li><strong>Allowed:</strong> suggesting other wordings for HMW
+questions, checking whether a story follows the form, and pointing out
+criteria that cannot be tested.</li>
+<li><strong>Not allowed:</strong> inventing users, quotes, or numbers,
+or writing the POV for you.</li>
+<li>Record what you used AI for in
+<code>docs/05-retrospectives/ai-use-statement.md</code>.</li>
+</ul>
+<hr />
+<h2 id="part-d-submit">Part D: Submit</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />Affinity diagram with participant
+codes and sentence names</label></li>
+<li><label><input type="checkbox" />One POV that cites at least 2
+participants</label></li>
+<li><label><input type="checkbox" />3 to 5 HMW questions with the reason
+for keeping each</label></li>
+<li><label><input type="checkbox" />5 to 8 user stories with evidence
+and testable criteria</label></li>
+<li><label><input type="checkbox" />Feature list with MoSCoW levels, and
+not everything is a Must have</label></li>
+<li><label><input type="checkbox" />Each member's name with what they
+did</label></li>
+<li><label><input type="checkbox" />One question your team wants to
+discuss in Week 5</label></li>
+</ul>
+<p><strong>In Week 5:</strong> you will exchange work with another team.
+They will choose one feature and ask you to trace it back to the
+evidence.</p>
+<hr />
+<h2 id="answer-key-for-part-b">Answer key for Part B</h2>
+<ol type="1">
+<li>"A chatbot" is a solution, not a need, and "technology is modern" is
+not an insight about these users. There is also no evidence.</li>
+<li>Too narrow. The solution, the channel, and the time are already
+decided. Better: "How might we help residents collect a parcel while the
+desk is open?"</li>
+<li>One possible answer: "As a staff member at the desk, I want to find
+a parcel by room number so that the resident does not have to wait." The
+right version depends on your evidence for why people search.</li>
+<li>One possible answer: "Given a normal mobile connection, when I open
+the first screen, then the number of parcels ready for me appears within
+2 seconds."</li>
+<li>Keep it in the affinity diagram, in its own group or a "not used
+now" area. Do not force it into this POV, and do not delete it.</li>
+</ol>
+</body>
+</html>

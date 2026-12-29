@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Week 8 Self-Directed Learning Pack: Design Specification and
+Responsive Design</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body{max-width:820px;margin:0 auto;padding:24px 18px 64px;font:16px/1.7 "Noto Sans Thai","IBM Plex Sans Thai",Sarabun,"Helvetica Neue",Arial,sans-serif;color:#25302f;background:#fff}
+  h1{font-size:1.7rem;line-height:1.3}h2{font-size:1.3rem;margin-top:2.2em;border-bottom:1px solid #d5dad9;padding-bottom:.3em}h3{font-size:1.08rem;margin-top:1.7em}
+  table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.94rem;display:table}th,td{border:1px solid #d5dad9;padding:.45em .65em;text-align:left;vertical-align:top;overflow-wrap:break-word}th{background:#f3f5f4}thead th:empty{padding:0;border:0}
+  blockquote{margin:1em 0;padding:.6em 1em;border:1px solid #d5dad9;border-radius:3px;background:#f8f9f8;color:inherit}
+  code{background:#f3f5f4;padding:.1em .3em;border-radius:2px;font-size:.9em;overflow-wrap:anywhere}ul.task-list{list-style:none;padding-left:.2em}hr{border:0;margin:0;height:0}
+  @media(max-width:600px){table{display:block;overflow-x:auto}}
+  @media print{body{max-width:none;padding:0;font-size:11pt}tr{break-inside:avoid}}
+  </style>
+</head>
+<body>
+
+<h1
+id="week-8-self-directed-learning-pack-design-specification-and-responsive-design">Week
+8 Self-Directed Learning Pack: Design Specification and Responsive
+Design</h1>
+<p><strong>15031003 User Interface and User Experience Design, Semester
+2/2569</strong></p>
+<blockquote>
+<p><strong>In short:</strong> There is no class this week for Section 01 or 02. Read about design tokens and responsive design. Then your team writes parts 1 to 3 of DESIGN.md and designs 1 main screen for mobile and desktop in Figma. Hand in by Sunday 28 February 2027, 23:59. Review questions for the midterm are at the end (Friday 5 March 2027, 09:00 to 12:00).</p>
+<p><strong>สรุปภาษาไทย:</strong> สัปดาห์นี้ไม่มีเรียนในห้องทั้ง Section 01 และ 02
+ให้อ่านเรื่อง design token และ responsive design จากนั้นทีมเขียน DESIGN.md ส่วนที่
+1 ถึง 3 และออกแบบหน้าจอหลัก 1 หน้า ทั้งขนาดมือถือและเดสก์ท็อปใน Figma
+ส่งภายในวันอาทิตย์ที่ 28 กุมภาพันธ์ 2570 เวลา 23:59 น.
+ท้ายเอกสารมีคำถามทบทวนสอบกลางภาค (สอบวันศุกร์ที่ 5 มีนาคม 2570 เวลา 09:00 ถึง
+12:00 น.)</p>
+</blockquote>
+<table>
+<tbody>
+<tr>
+<td>Replaces</td>
+<td>Lecture and lab of Mon 22 Feb (Section 02) and Wed 24 Feb 2027
+(Section 01)</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>About 4 hours: 1 h 45 min individual, 2 h 15 min team</td>
+</tr>
+<tr>
+<td>You need</td>
+<td>Week 6 wireframes, Week 7 mood board and draft style
+specification</td>
+</tr>
+<tr>
+<td>Submit</td>
+<td>One submission per team, by <strong>Sun 28 Feb 2027, 23:59</strong>,
+in the course submission channel</td>
+</tr>
+<tr>
+<td>CLO</td>
+<td>CLO 2, CLO 3</td>
+</tr>
+</tbody>
+</table>
+<p>After this week you can:</p>
+<ol type="1">
+<li>Write design decisions as tokens with a value and a reason.</li>
+<li>Adapt one screen from mobile to desktop without losing what
+matters.</li>
+<li>Explain the main ideas of Weeks 1 to 8 for the midterm
+examination.</li>
+</ol>
+<hr />
+<h2 id="part-a-read-individual-about-60-minutes">Part A: Read
+(individual, about 60 minutes)</h2>
+<h3 id="a1-why-write-the-design-down">A1. Why write the design down</h3>
+<p>In Week 7 you chose colors, type, and spacing. If those choices live
+only in one person's Figma file, the next screen will look different,
+and an AI tool will fill the gaps with its own defaults. A
+<strong>design specification</strong> records the choices so that
+teammates, developers, and AI tools can follow them.</p>
+<p>In this course the specification is one file,
+<code>DESIGN.md</code>.</p>
+<h3 id="a2-design-tokens">A2. Design tokens</h3>
+<p>A token is a <strong>name for a design decision</strong>. You use the
+name, not the raw value.</p>
+<table>
+<thead>
+<tr>
+<th>Without tokens</th>
+<th>With tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text is <code>#1F2933</code> on 14 screens</td>
+<td>Text uses <code>--color-text</code></td>
+</tr>
+<tr>
+<td>To change it, find and edit every place</td>
+<td>Change one value</td>
+</tr>
+<tr>
+<td>Nobody knows why it was chosen</td>
+<td>The table gives the reason</td>
+</tr>
+</tbody>
+</table>
+<p>Name tokens by <strong>role</strong>, not by appearance.
+<code>--color-danger</code> still makes sense if red becomes orange.
+<code>--red</code> does not.</p>
+<p>Every token needs a reason that comes from users, context, or
+evidence:</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Value</th>
+<th>Weak reason</th>
+<th>Better reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--color-text</code></td>
+<td><code>#1F2933</code></td>
+<td>Looks nice</td>
+<td>Contrast on white is 14.76:1, readable in a bright corridor</td>
+</tr>
+<tr>
+<td><code>--color-muted</code></td>
+<td><code>#52606D</code></td>
+<td>Modern gray</td>
+<td>Contrast on white is 6.46:1, so small labels still pass 4.5:1</td>
+</tr>
+<tr>
+<td><code>--font-body</code></td>
+<td>Noto Sans Thai</td>
+<td>Popular</td>
+<td>Has Thai and Latin letters, and our users read both</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Check contrast before you choose.</strong> A lighter gray
+such as <code>#9AA5B1</code> on white is only 2.5:1. It looks soft in a
+mock-up, but it fails the 4.5:1 minimum for normal text in WCAG 2.2
+Level AA.</p>
+<h3 id="a3-responsive-design-start-from-priority-not-from-size">A3.
+Responsive design: start from priority, not from size</h3>
+<p>Responsive design does not mean shrinking the desktop page. Ask in
+this order:</p>
+<ol type="1">
+<li><strong>What must the user see first?</strong> Keep this at the top
+on every size.</li>
+<li><strong>What can move below, or behind a tap?</strong></li>
+<li><strong>What extra help can a wide screen give?</strong> For
+example, a list and its details side by side.</li>
+</ol>
+<p>Four common patterns:</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>On mobile</th>
+<th>On desktop</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stack to columns</td>
+<td>Blocks one under another</td>
+<td>Blocks side by side</td>
+<td>Home pages, summaries</td>
+</tr>
+<tr>
+<td>List to list and detail</td>
+<td>Tap an item to open a new page</td>
+<td>List on the left, details on the right</td>
+<td>Messages, orders, bookings</td>
+</tr>
+<tr>
+<td>Navigation change</td>
+<td>Bottom bar or menu button</td>
+<td>Side bar or top menu</td>
+<td>Products with several sections</td>
+</tr>
+<tr>
+<td>Table to cards</td>
+<td>Each row becomes a card</td>
+<td>Full table</td>
+<td>Data with many columns</td>
+</tr>
+</tbody>
+</table>
+<p>Rules to follow:</p>
+<ul>
+<li>Design the <strong>mobile size first</strong> when most users are on
+a phone. Check this with your evidence.</li>
+<li>Choose breakpoints where <strong>your content</strong> stops
+working, not from a list of phone models.</li>
+<li>Do not hide important information on mobile. If it matters, it
+matters on both.</li>
+<li>Touch targets in this course are at least 44 x 44 px. WCAG 2.2 Level
+AA asks for at least 24 x 24 px, with some exceptions.</li>
+<li>The page should not need sideways scrolling at 320 px wide. Large
+tables and maps are an exception.</li>
+<li>Do not add letter spacing to Thai text, and give it more line height
+than English so that vowels and tone marks do not touch.</li>
+</ul>
+<h3 id="a4-example-one-screen-at-two-sizes">A4. Example: one screen at
+two sizes</h3>
+<p>Fictional parcel desk app for a dormitory, the screen for residents.
+The most important question is "Is a trip to the desk worth making
+now?"</p>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Content</th>
+<th>Mobile (390 px)</th>
+<th>Desktop (1280 px)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Number of parcels ready for me</td>
+<td>Top of the screen, large</td>
+<td>Top left, large</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Whether the desk is open now, and until when</td>
+<td>Directly under the number</td>
+<td>Beside the number</td>
+</tr>
+<tr>
+<td>3</td>
+<td>List of parcels with shelf and status</td>
+<td>Cards below</td>
+<td>Table on the left, two thirds of the width</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Past parcels</td>
+<td>Closed section, open with a tap</td>
+<td>Panel on the right, always open</td>
+</tr>
+</tbody>
+</table>
+<p>The order of importance is the same at both sizes. Only the
+arrangement changes.</p>
+<hr />
+<h2 id="part-b-team-work-about-2-hours-15-minutes">Part B: Team work
+(about 2 hours 15 minutes)</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Time</th>
+<th>What to do</th>
+<th>Save in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Identity</td>
+<td>20 min</td>
+<td>Complete section 1 of the specification: three tone words, why they
+fit your users, and what you avoid on purpose.</td>
+<td><code>docs/03-design/DESIGN.md</code></td>
+</tr>
+<tr>
+<td>2. Tokens</td>
+<td>40 min</td>
+<td>Complete section 2. Every token has a value <strong>and</strong> a
+reason. Measure the contrast of every text and background pair.</td>
+<td><code>docs/03-design/DESIGN.md</code></td>
+</tr>
+<tr>
+<td>3. Constraints</td>
+<td>15 min</td>
+<td>Complete section 3: main device and size, language, accessibility
+limits, and limits from your research.</td>
+<td><code>docs/03-design/DESIGN.md</code></td>
+</tr>
+<tr>
+<td>4. Two sizes</td>
+<td>50 min</td>
+<td>Write a priority table like A4 for one key screen. Then draw it in
+Figma at 390 px and 1280 px, using only your tokens.</td>
+<td>Figma link</td>
+</tr>
+<tr>
+<td>5. Decision log</td>
+<td>10 min</td>
+<td>Record at least 3 decisions with evidence.</td>
+<td><code>docs/03-design/decision-log.md</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="using-ai">Using AI</h3>
+<ul>
+<li><strong>Allowed:</strong> calculating contrast, checking whether the
+table is complete, and suggesting at least 3 options when you are stuck
+on <strong>one</strong> item.</li>
+<li><strong>Not allowed:</strong> letting AI write your identity or
+choose your tokens.</li>
+<li>The kit command <code>/check-design</code> checks completeness and
+contrast. If it does not work on your computer, use any contrast checker
+and complete the table by hand.</li>
+</ul>
+<h3 id="submit">Submit</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" /><code>DESIGN.md</code> sections 1 to
+3, with no empty reasons</label></li>
+<li><label><input type="checkbox" />Contrast value for each text and
+background pair</label></li>
+<li><label><input type="checkbox" />Priority table for one key
+screen</label></li>
+<li><label><input type="checkbox" />Figma link with the 390 px and 1280
+px versions, open for viewing</label></li>
+<li><label><input type="checkbox" />At least 3 rows in the decision
+log</label></li>
+<li><label><input type="checkbox" />Each member's name with what they
+did</label></li>
+</ul>
+<p><strong>In Week 9:</strong> we use these screens in the design review
+and as the starting point for the high-fidelity prototype.</p>
+<hr />
+<h2 id="part-c-midterm-review-individual-about-45-minutes">Part C:
+Midterm review (individual, about 45 minutes)</h2>
+<p>These questions are for review. They do not show the form of the
+examination. Answer without notes first, then read the key.</p>
+<ol type="1">
+<li>(Week 1) Explain the difference between UX and UI with one example
+from an app you use.</li>
+<li>(Week 1) A form deletes everything the user typed after one error.
+Which usability heuristics does it break? Name two.</li>
+<li>(Week 2) Change this leading question: "You find the booking page
+confusing, right?"</li>
+<li>(Week 2) Name three things a participant must know before agreeing
+to an interview.</li>
+<li>(Week 3) A team made a persona by asking AI to imagine a typical
+student. What is the problem?</li>
+<li>(Week 4) Write a POV for a fictional user of your university
+library, and mark the need and the insight.</li>
+<li>(Week 5) In a tree test, most people look for "Request a
+certificate" under "Student Services", but you put it under "Documents".
+What do you do?</li>
+<li>(Week 6) Why sketch several ideas by hand before using AI?</li>
+<li>(Week 7) A screen has five elements of the same size and color. What
+problem will users have, and how would you fix it?</li>
+<li>(Week 8) Why is <code>--color-danger</code> a better token name than
+<code>--red</code>?</li>
+</ol>
+<hr />
+<h2 id="answer-key-for-part-c">Answer key for Part C</h2>
+<ol type="1">
+<li>UX is the whole experience of reaching a goal. UI is the screens and
+controls used on the way. Example: in a food delivery app, clear buttons
+are UI, and knowing honestly when the food will arrive is UX.</li>
+<li>Any two with a reason, such as error prevention, user control and
+freedom, or helping users recognize, diagnose, and recover from
+errors.</li>
+<li>For example: "Tell me about the last time you used the booking
+page."</li>
+<li>Any three, such as the purpose, what is recorded, how the data is
+kept and used, that taking part is voluntary, and that they can stop at
+any time.</li>
+<li>It is not based on evidence. It shows the assumptions in the AI
+model and the team, so designs based on it may solve a problem that real
+users do not have.</li>
+<li>Check your answer: the need is not a feature, and the insight
+explains why.</li>
+<li>Move the item to where people look, or add a link there, and then
+test again. The result shows how users think, so do not train users to
+follow your structure.</li>
+<li>To explore different directions before one polished answer fixes
+your thinking, and so that the ideas come from your own evidence.</li>
+<li>They cannot tell what matters first. Create hierarchy: make the main
+item larger or stronger, reduce the others, and group related items with
+spacing.</li>
+<li>It names the role. The value can change without making the name
+wrong, and everyone knows when to use it.</li>
+</ol>
+</body>
+</html>

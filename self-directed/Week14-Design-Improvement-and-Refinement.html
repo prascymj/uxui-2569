@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Week 14 Self-Directed Learning Pack: Design Improvement and
+Prototype Refinement</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body{max-width:820px;margin:0 auto;padding:24px 18px 64px;font:16px/1.7 "Noto Sans Thai","IBM Plex Sans Thai",Sarabun,"Helvetica Neue",Arial,sans-serif;color:#25302f;background:#fff}
+  h1{font-size:1.7rem;line-height:1.3}h2{font-size:1.3rem;margin-top:2.2em;border-bottom:1px solid #d5dad9;padding-bottom:.3em}h3{font-size:1.08rem;margin-top:1.7em}
+  table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.94rem;display:table}th,td{border:1px solid #d5dad9;padding:.45em .65em;text-align:left;vertical-align:top;overflow-wrap:break-word}th{background:#f3f5f4}thead th:empty{padding:0;border:0}
+  blockquote{margin:1em 0;padding:.6em 1em;border:1px solid #d5dad9;border-radius:3px;background:#f8f9f8;color:inherit}
+  code{background:#f3f5f4;padding:.1em .3em;border-radius:2px;font-size:.9em;overflow-wrap:anywhere}ul.task-list{list-style:none;padding-left:.2em}hr{border:0;margin:0;height:0}
+  @media(max-width:600px){table{display:block;overflow-x:auto}}
+  @media print{body{max-width:none;padding:0;font-size:11pt}tr{break-inside:avoid}}
+  </style>
+</head>
+<body>
+
+<h1
+id="week-14-self-directed-learning-pack-design-improvement-and-prototype-refinement">Week
+14 Self-Directed Learning Pack: Design Improvement and Prototype
+Refinement</h1>
+<p><strong>15031003 User Interface and User Experience Design, Semester
+2/2569</strong></p>
+<blockquote>
+<p><strong>In short:</strong> This week is Songkran. There is no class for Section 01 or 02. Finish testing with 5 users, rank the problems, calculate the SUS score, improve the prototype, and prepare the final presentation. Hand in by Sunday 18 April 2027, 23:59. Try to finish the user tests before the holiday.</p>
+<p><strong>สรุปภาษาไทย:</strong> สัปดาห์นี้ตรงกับสงกรานต์ ไม่มีเรียนในห้องทั้ง
+Section 01 และ 02 ให้ทดสอบกับผู้ใช้ให้ครบ 5 คน จัดลำดับปัญหา คำนวณคะแนน SUS แก้
+prototype และเตรียมนำเสนอครั้งสุดท้าย ส่งภายในวันอาทิตย์ที่ 18 เมษายน 2570 เวลา
+23:59 น. (แนะนำให้ทดสอบกับผู้ใช้ให้เสร็จก่อนหยุดสงกรานต์)</p>
+</blockquote>
+<table>
+<tbody>
+<tr>
+<td>Replaces</td>
+<td>Lecture and lab of Mon 12 Apr (Section 02) and Wed 14 Apr 2027
+(Section 01)</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>About 4 hours: 1 h 15 min individual, 2 h 45 min team. User testing
+is part of your weekly self-study time.</td>
+</tr>
+<tr>
+<td>You need</td>
+<td>Week 12 test plan, Week 13 feedback and improvement list, your
+current prototype</td>
+</tr>
+<tr>
+<td>Submit</td>
+<td>One submission per team, by <strong>Sun 18 Apr 2027, 23:59</strong>,
+in the course submission channel</td>
+</tr>
+<tr>
+<td>CLO</td>
+<td>CLO 1, CLO 2, CLO 3, CLO 4</td>
+</tr>
+</tbody>
+</table>
+<p>After this week you can:</p>
+<ol type="1">
+<li>Turn test notes into a findings table with severity ratings.</li>
+<li>Calculate and explain a SUS score.</li>
+<li>Show a design improvement with before-and-after evidence.</li>
+</ol>
+<h3 id="suggested-schedule">Suggested schedule</h3>
+<table>
+<thead>
+<tr>
+<th>Dates</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>By Sun 11 Apr</td>
+<td>Finish testing with 5 users. Many people travel from 12 April.</td>
+</tr>
+<tr>
+<td>Mon 12 to Thu 15 Apr</td>
+<td>Individual reading and self-check. No team work is needed during
+Songkran.</td>
+</tr>
+<tr>
+<td>Fri 16 to Sun 18 Apr</td>
+<td>Team work and submission</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="part-a-read-individual-about-45-minutes">Part A: Read
+(individual, about 45 minutes)</h2>
+<p>All example data is fictional. The examples come from a parcel desk
+app for a dormitory.</p>
+<h3 id="a1-from-notes-to-findings">A1. From notes to findings</h3>
+<p>A <strong>finding</strong> says what happened, to how many people,
+and where. It is not yet a solution.</p>
+<table>
+<thead>
+<tr>
+<th>Note or opinion</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"The button is bad."</td>
+<td>3 of 5 testers did not notice the "Get code" button on the parcel
+page (T1, T3, T4).</td>
+</tr>
+<tr>
+<td>"T2 was confused."</td>
+<td>T2 read "Held" as "sent back to the shop" and went back to the
+list.</td>
+</tr>
+<tr>
+<td>"Users like it."</td>
+<td>5 of 5 testers found the number of parcels ready for them within 10
+seconds.</td>
+</tr>
+</tbody>
+</table>
+<p>Record what worked as well. You need to know what
+<strong>not</strong> to change.</p>
+<h3 id="a2-severity">A2. Severity</h3>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Meaning</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>The user cannot complete the task</td>
+<td>Fix before the presentation</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The user completes it with serious delay or help</td>
+<td>Fix before the presentation</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Small delay or confusion</td>
+<td>Fix if there is time</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Appearance only</td>
+<td>Write it down for later</td>
+</tr>
+</tbody>
+</table>
+<p>Think about three things: <strong>how many</strong> people had the
+problem, <strong>how much</strong> it hurt the task, and <strong>whether
+it happens again</strong> each time. A problem seen once can still be
+level 4 if it stops the task completely.</p>
+<h3 id="a3-sus-score">A3. SUS score</h3>
+<p>The System Usability Scale has 10 statements, each answered from 1
+(strongly disagree) to 5 (strongly agree).</p>
+<ol type="1">
+<li>For statements 1, 3, 5, 7, 9: take the answer <strong>minus
+1</strong>.</li>
+<li>For statements 2, 4, 6, 8, 10: take <strong>5 minus</strong> the
+answer.</li>
+<li>Add the 10 results and multiply by <strong>2.5</strong>.</li>
+</ol>
+<p>Example for one tester:</p>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>Sum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Answer</td>
+<td>4</td>
+<td>2</td>
+<td>5</td>
+<td>1</td>
+<td>4</td>
+<td>2</td>
+<td>4</td>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>Result</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td>31</td>
+</tr>
+</tbody>
+</table>
+<p>Score: 31 x 2.5 = <strong>77.5</strong></p>
+<p>Calculate the score of each person first, then the average.</p>
+<p>How to read it honestly:</p>
+<ul>
+<li>SUS is <strong>not a percentage</strong>. 77.5 does not mean "77.5%
+usable".</li>
+<li>A score of about 68 is often used as the average for
+comparison.</li>
+<li>Five testers are enough to find many problems, but too few to prove
+a score. Report the lowest and highest scores together with the
+average.</li>
+<li>SUS tells you <strong>how good it feels</strong>, not <strong>what
+to fix</strong>. The findings table tells you what to fix.</li>
+</ul>
+<h3 id="a4-before-and-after">A4. Before and after</h3>
+<p>A good improvement slide answers four questions:</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What was the problem?</td>
+<td>3 of 5 testers did not notice "Get code" (severity 3)</td>
+</tr>
+<tr>
+<td>What did you change?</td>
+<td>Moved it under the shelf number and changed the label to "Show my
+pickup code"</td>
+</tr>
+<tr>
+<td>Why should this help?</td>
+<td>Testers looked at the shelf number first</td>
+</tr>
+<tr>
+<td>Did it help?</td>
+<td>Checked again with 2 people: both used it without help</td>
+</tr>
+</tbody>
+</table>
+<p>If you did not test again, say so: "We have not tested this change
+yet." That is better than claiming it works.</p>
+<h3 id="a5-ethics-in-reporting">A5. Ethics in reporting</h3>
+<ul>
+<li>Use codes (T1, T2), not names. Do not show faces without
+permission.</li>
+<li>Report problems that you did not fix.</li>
+<li>Do not remove a tester because the result was bad.</li>
+<li>Check your changes for dark patterns. Do not raise the success rate
+by hiding the cancel option or choosing for the user.</li>
+</ul>
+<hr />
+<h2 id="part-b-check-yourself-individual-about-30-minutes">Part B: Check
+yourself (individual, about 30 minutes)</h2>
+<ol type="1">
+<li>A tester gave these answers: 5, 1, 4, 2, 4, 1, 5, 2, 4, 2. Calculate
+the SUS score.</li>
+<li>Turn this into a finding: "Nobody understood the filter."</li>
+<li>One of 5 testers could not submit the form because the keyboard
+covered the button. Which severity level is it, and why?</li>
+<li>A team writes: "SUS is 80, so 80% of users are satisfied." What are
+the two mistakes?</li>
+<li>(Review, Week 10) A page makes "Accept all" large and green, and
+"Reject" small and gray. What is the ethical issue?</li>
+<li>(Review, Week 11) Name four states that a list component should
+have.</li>
+</ol>
+<hr />
+<h2 id="part-c-team-work-about-2-hours-45-minutes">Part C: Team work
+(about 2 hours 45 minutes)</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Time</th>
+<th>What to do</th>
+<th>Save in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Findings table</td>
+<td>40 min</td>
+<td>Combine the notes of all 5 testers. Write findings with counts and
+rate severity. Each member rates alone first, then compare.</td>
+<td><code>docs/04-testing/test-plan.md</code></td>
+</tr>
+<tr>
+<td>2. SUS</td>
+<td>15 min</td>
+<td>Calculate each score, the average, the lowest, and the highest.</td>
+<td><code>docs/04-testing/02-test-result/</code></td>
+</tr>
+<tr>
+<td>3. Choose</td>
+<td>10 min</td>
+<td>Choose the 3 most important problems, using test findings and Week
+13 feedback.</td>
+<td><code>docs/03-design/decision-log.md</code></td>
+</tr>
+<tr>
+<td>4. Revise</td>
+<td>60 min</td>
+<td>Copy the old screens first, then fix the 3 problems using your own
+components and tokens.</td>
+<td>Figma or prototype link</td>
+</tr>
+<tr>
+<td>5. Evidence and slides</td>
+<td>40 min</td>
+<td>Make a before-and-after view for each fix and complete the
+presentation.</td>
+<td>Slides</td>
+</tr>
+</tbody>
+</table>
+<p><strong>If you could not reach 5 testers,</strong> report the real
+number and explain why. Never invent a tester.</p>
+<h3 id="presentation-outline-for-week-15">Presentation outline for Week
+15</h3>
+<ol type="1">
+<li>The user and the problem, with evidence</li>
+<li>Main design decisions and why</li>
+<li>Demonstration of the final prototype</li>
+<li>Test results: success rate, SUS, and the top 3 findings</li>
+<li>Before and after</li>
+<li>What is still not solved, and how the team used AI</li>
+</ol>
+<h3 id="using-ai">Using AI</h3>
+<ul>
+<li><strong>Allowed:</strong> summarizing your own test notes, checking
+SUS calculations, and helping to build the revised screens.</li>
+<li><strong>Not allowed:</strong> simulating testers, inventing results,
+or deciding severity for you.</li>
+</ul>
+<h3 id="submit">Submit</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Findings table with counts,
+severity, and planned change</label></li>
+<li><label><input type="checkbox" />SUS scores for each tester, with the
+average and range</label></li>
+<li><label><input type="checkbox" />Before-and-after view of 3
+improvements</label></li>
+<li><label><input type="checkbox" />Link to the revised prototype, open
+for viewing</label></li>
+<li><label><input type="checkbox" />Presentation slides</label></li>
+<li><label><input type="checkbox" />AI-use statement and each member's
+contribution</label></li>
+</ul>
+<hr />
+<h2 id="answer-key-for-part-b">Answer key for Part B</h2>
+<ol type="1">
+<li>Odd statements: 4 + 3 + 3 + 4 + 3 = 17. Even statements: 4 + 3 + 4 +
+3 + 3 = 17. Total 34 x 2.5 = <strong>85</strong>.</li>
+<li>For example: "4 of 5 testers opened the filter but closed it without
+choosing anything (T1, T2, T3, T5)." Use your real count, and say what
+people did.</li>
+<li>Level 4, because the task cannot be completed. Only one person had
+the problem, but others with the same phone or keyboard are likely to
+have it too.</li>
+<li>SUS is not a percentage, and it does not count satisfied users. It
+is a score from 0 to 100 for perceived usability.</li>
+<li>The design pushes people toward one choice by making the other hard
+to notice. Both choices should be equally easy to see and use.</li>
+<li>Loading, empty, error, and success (with data).</li>
+</ol>
+</body>
+</html>

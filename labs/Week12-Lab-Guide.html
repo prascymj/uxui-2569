@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 12 Lab Guide: Test Plan and Pilot Test</title><style>body{max-width:840px;margin:0 auto;padding:28px 20px 72px;font:17px/1.65 "Sarabun","Noto Sans Thai","Sukhumvit Set","Helvetica Neue",Arial,sans-serif;color:#1e2a2a;background:#fff}
+h1{font-size:1.75rem;line-height:1.25;margin:.2em 0 .6em}
+h2{font-size:1.3rem;margin:2em 0 .5em;padding-top:.7em;border-top:1px solid #ccd5d2}
+h3{font-size:1.1rem;margin:1.6em 0 .4em}
+a{color:#1a675c}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.95rem}
+th,td{border-bottom:1px solid #ccd5d2;padding:.45em .8em .45em 0;text-align:left;vertical-align:top;overflow-wrap:break-word}
+th{border-bottom:2px solid #1e2a2a}
+thead th:empty{padding:0;border:0}
+blockquote{margin:1em 0;padding:.7em 1em;background:#f1f5f4}
+blockquote p{margin:0}
+blockquote p+p{margin-top:.6em}
+code{font:.88em Menlo,Consolas,monospace;background:#f1f5f4;padding:.05em .25em;overflow-wrap:anywhere}
+pre{background:#f1f5f4;padding:1em;white-space:pre-wrap}
+pre code{padding:0;background:none}
+ul.task-list{list-style:none;padding-left:.1em}
+@media(max-width:600px){table{display:block;overflow-x:auto}}
+@media print{
+body{max-width:none;padding:0;font-size:11pt}
+tr,pre,blockquote{break-inside:avoid}
+h2,h3{break-after:avoid}
+}
+</style></head><body><h1 id="week-12-lab-guide-test-plan-and-pilot-test">Week 12 Lab Guide: Test Plan and Pilot Test</h1>
+<blockquote>
+<p><strong>In short:</strong> Write a 1-page test plan with 3 to 4 tasks and a consent text. Run a pilot test with 1 person from another team and improve the plan. Then book 5 real testers and finish the tests by Sunday 11 April.</p>
+<p><strong>สรุปภาษาไทย:</strong> เขียนแผนทดสอบ 1 หน้า งาน 3 ถึง 4 งาน และข้อความขอความยินยอม แล้วทดลองทดสอบ (pilot) กับคนจากทีมอื่น 1 คน แก้แผน จากนั้นนัดผู้ทดสอบจริง 5 คนให้เสร็จภายในวันอาทิตย์ที่ 11 เมษายน</p>
+</blockquote>
+<table>
+<tbody>
+<tr>
+<td>Date</td>
+<td>Section 02: Mon 29 Mar, Section 01: Wed 31 Mar 2027, 15:00 to 16:50, Room S1 302</td>
+</tr>
+<tr>
+<td>Work</td>
+<td>Team</td>
+</tr>
+<tr>
+<td>CLO</td>
+<td>CLO 1, CLO 4</td>
+</tr>
+<tr>
+<td>Bring</td>
+<td>Prototype that works from start to end, user stories with criteria, phone</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Test plan, consent form, pilot notes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schedule">Schedule</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Write the test plan and tasks</td>
+<td>35 min</td>
+</tr>
+<tr>
+<td>2. Prepare consent and materials</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td>3. Run the pilot test</td>
+<td>35 min</td>
+</tr>
+<tr>
+<td>4. Revise the plan</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td>5. Schedule five testers and submit</td>
+<td>10 min</td>
+</tr>
+</tbody>
+</table>
+<h2 id="step-1-write-the-test-plan-and-tasks">Step 1. Write the test plan and tasks</h2>
+<p>Complete <code>docs/04-testing/test-plan.md</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Your plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What we want to learn (1 to 2 questions)</td>
+<td></td>
+</tr>
+<tr>
+<td>Prototype version and device</td>
+<td></td>
+</tr>
+<tr>
+<td>Who we need, and how we find them</td>
+<td></td>
+</tr>
+<tr>
+<td>Roles: moderator, note taker, timer</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Write <strong>3 to 4 tasks</strong>. At least one task covers a difficult state, for example "the parcel is not on the shelf".</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Situation (read aloud)</th>
+<th>Starts at</th>
+<th>Success means</th>
+<th>Stop after</th>
+<th>User story</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>"You are in your room and waiting for a pair of shoes. Decide whether to go down now, and tell me why."</td>
+<td>Home</td>
+<td>Says whether it is ready, without help</td>
+<td>2 min</td>
+<td>US-01</td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Check every task</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />It does not use a word that is on the button or menu</label></li>
+<li><label><input type="checkbox" />It gives a reason, not an instruction</label></li>
+<li><label><input type="checkbox" />Two observers would agree whether it was successful</label></li>
+</ul>
+<h2 id="step-2-prepare-consent-and-materials">Step 2. Prepare consent and materials</h2>
+<p>Read aloud:</p>
+<pre class="text"><code>Thank you for helping us. We are students in the UX/UI Design course.
+We are testing our design, not you. There are no wrong answers.
+You will try a few tasks on this phone. It takes about 20 minutes.
+Please say what you are looking at and thinking. I may not answer questions during a task.
+We write notes with a code, not your name. [We would like to record the screen and your voice.]
+You can stop at any time, without giving a reason.
+Is it all right to start? [Is it all right to record?]</code></pre>
+<p>The same text in Thai (ตัวอย่างภาษาไทย):</p>
+<pre class="text"><code>ขอบคุณที่มาช่วยครับ/ค่ะ พวกเราเป็นนักศึกษาวิชา UX/UI Design
+เราทดสอบงานออกแบบ ไม่ได้ทดสอบคุณ ไม่มีคำตอบที่ผิด
+จะให้ลองทำงานสั้น ๆ บนโทรศัพท์เครื่องนี้ ใช้เวลาประมาณ 20 นาที
+ระหว่างทำ ช่วยพูดออกมาว่ากำลังมองอะไรและคิดอะไร บางคำถามเราอาจยังไม่ตอบจนกว่าจะทำเสร็จ
+เราจดบันทึกโดยใช้รหัส ไม่ใช้ชื่อ [และขออนุญาตบันทึกหน้าจอและเสียง]
+คุณหยุดเมื่อไรก็ได้ โดยไม่ต้องบอกเหตุผล
+เริ่มได้ไหมครับ/คะ [และขอบันทึกได้ไหม]</code></pre>
+<p>Print the note sheet, one for each tester:</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Time</th>
+<th>Success: yes, help, no</th>
+<th>What they did</th>
+<th>What they said</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>SUS questionnaire</strong> (1 = strongly disagree, 5 = strongly agree), given after the last task:</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Statement</th>
+<th>1 to 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>I think that I would like to use this system frequently.</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>I found the system unnecessarily complex.</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>I thought the system was easy to use.</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>I think that I would need the support of a technical person to be able to use this system.</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>I found the various functions in this system were well integrated.</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>I thought there was too much inconsistency in this system.</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>I would imagine that most people would learn to use this system very quickly.</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>I found the system very cumbersome to use.</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>I felt very confident using the system.</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>I needed to learn a lot of things before I could get going with this system.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Source: Brooke (1996). If you translate it, use the same translation for all testers and say in your report that it is your own translation.</p>
+<h2 id="step-3-run-the-pilot-test">Step 3. Run the pilot test</h2>
+<p>Pair with another team. One of their members is your tester (15 minutes), and then change (15 minutes). Use 5 minutes for the change.</p>
+<ol type="1">
+<li>Start with consent.</li>
+<li>Give one task at a time. <strong>Do not explain the prototype.</strong></li>
+<li>The moderator talks. The note taker writes. The timer is silent.</li>
+<li>After the last task, give the SUS questionnaire.</li>
+<li>Ask: "What was the most difficult moment?"</li>
+</ol>
+<p>The pilot tests <strong>your plan</strong>. Do not count this person as one of your five testers.</p>
+<h2 id="step-4-revise-the-plan">Step 4. Revise the plan</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Yes or no</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Did the tester understand every task?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Did the prototype break?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Did we help by accident?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Was the time enough?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Could we decide success or failure clearly?</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Change at least one thing, and write the reason.</p>
+<h2 id="step-5-schedule-five-testers-and-submit">Step 5. Schedule five testers and submit</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Who (role, no name)</th>
+<th>Date and time</th>
+<th>Place</th>
+<th>Moderator</th>
+<th>Note taker</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>T2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>T3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>T4</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>T5</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Finish by Sunday 11 April 2027.</strong> Many people travel for Songkran from 12 April.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Test plan with 3 to 4 tasks and success criteria</label></li>
+<li><label><input type="checkbox" />Consent statement and note sheet</label></li>
+<li><label><input type="checkbox" />Pilot notes, and a list of changes</label></li>
+<li><label><input type="checkbox" />Schedule for five testers</label></li>
+</ul>
+<h2 id="using-ai">Using AI</h2>
+<ul>
+<li><strong>Allowed:</strong> checking whether a task gives away the answer; summarizing your own anonymous notes.</li>
+<li><strong>Not allowed:</strong> simulating a tester, or filling in results that you do not have.</li>
+</ul>
+<h2 id="before-week-13">Before Week 13</h2>
+<p>Prepare <strong>presentation 1</strong>: problem, persona and journey, main design decisions, and a working prototype. See the Week 13 lab guide for the outline. All members speak.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The tester asks "Is this right?"</td>
+<td>"What do you think? Please do what you would do alone."</td>
+</tr>
+<tr>
+<td>The prototype stops working</td>
+<td>Write it down, restart at the next task, and repair it before the next tester.</td>
+</tr>
+<tr>
+<td>The tester finishes everything in 10 seconds</td>
+<td>Your task may give away the answer. Check the words.</td>
+</tr>
+<tr>
+<td>You cannot find five people</td>
+<td>Tell the instructor before 7 April. Report the real number.</td>
+</tr>
+</tbody>
+</table>
+</body></html>

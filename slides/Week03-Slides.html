@@ -1,0 +1,491 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 3: Persona and User Journey Map</title><style>*{box-sizing:border-box}
+:root{--ink:#1e2a2a;--mut:#55645f;--line:#ccd5d2;--soft:#f1f5f4;--acc:#1f7a6d;--acc2:#a8431f;--font:"Sarabun","Noto Sans Thai","Sukhumvit Set","Helvetica Neue",Arial,sans-serif}
+html,body{margin:0;height:100%;background:#dfe5e3;font-family:var(--font);color:var(--ink);overflow:hidden}
+body{position:fixed;inset:0}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0;background:#fff}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:48px 72px 56px;background:#fff;font-size:28px;line-height:1.42;overflow:hidden}
+.slide.on{display:flex}
+.slide h2{font-size:40px;line-height:1.2;margin:0 0 22px;font-weight:700;max-width:1120px}
+.slide h3{font-size:29px;margin:0 0 8px;font-weight:700}
+.slide p{margin:0 0 14px}
+.slide ul,.slide ol{margin:0 0 14px;padding-left:1.15em}
+.slide li{margin:0 0 9px}
+.slide li::marker{color:var(--acc)}
+.slide li>p{margin:0}
+.body{flex:1;min-height:0}
+.foot{position:absolute;left:72px;right:72px;bottom:18px;font-size:15px;color:var(--mut);display:flex;gap:18px}
+.foot span+span{font-weight:700;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:25px;line-height:1.35;margin:0 0 14px}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
+th{border-bottom:2px solid var(--ink)}
+.small table{font-size:22px}
+.small{font-size:24px}
+.sched .two{gap:40px;grid-template-columns:1.06fr 1fr}
+.sched table{font-size:19px;line-height:1.3}
+.sched th,.sched td{padding:7px 10px 7px 0}
+.sched td:nth-child(2),.sched td:nth-child(3),.sched th{white-space:nowrap}
+.sched p{font-size:23px;margin:0 0 6px}
+.two,.three{display:grid;gap:44px;grid-template-columns:1fr 1fr}
+.three{grid-template-columns:repeat(3,1fr);gap:32px}
+.wide{grid-template-columns:1.35fr 1fr}
+.title{background:var(--soft);justify-content:center}
+.title h2{font-size:62px;line-height:1.12;margin-bottom:22px}
+.title .wk{font-size:30px;color:var(--acc);font-weight:700;margin-bottom:10px}
+.title .dt{font-size:23px;color:var(--mut)}
+.section{background:#e3eeeb;justify-content:center}
+.section .body{flex:none}
+.section h2{font-size:54px}
+.section p{font-size:27px;color:var(--mut);max-width:900px}
+.activity{background:#fdf6f2}
+.activity .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc2);color:var(--acc2);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
+.activity h2{padding-right:170px}
+.activity li::marker{color:var(--acc2)}
+.big{font-size:36px;line-height:1.4}
+.mut{color:var(--mut)}
+.good{font-weight:700;color:var(--acc)}
+.bad{font-weight:700;color:var(--acc2)}
+.cap{font-size:18px;color:var(--mut)}
+code{font-family:Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);padding:.05em .25em}
+pre{font-size:21px;line-height:1.45;background:var(--soft);padding:16px 20px;margin:0 0 14px;white-space:pre-wrap}
+pre code{background:none;padding:0;font-size:1em}
+svg text{font-family:var(--font)}
+#notes{display:none;position:fixed;left:0;right:0;bottom:0;max-height:38%;overflow:auto;background:#1e2a2a;color:#fff;font-size:19px;line-height:1.55;padding:16px 26px;z-index:9}
+#notes.on{display:block}
+#nav{position:fixed;right:12px;bottom:10px;z-index:8;opacity:.25}
+#nav:hover,#nav:focus-within{opacity:1}
+@media(hover:none){#nav{opacity:.9}}
+#nav button{font:16px var(--font);min-width:44px;height:36px;border:1px solid #89958f;background:#fff;border-radius:3px;cursor:pointer}
+.phone{zoom:1.32;width:270px;border:2px solid #33413f;border-radius:14px;padding:16px 14px;font-size:15px;line-height:1.4;background:#fff;color:#1f2933;min-height:370px}
+.phone.sm{min-height:0}
+.phone h4{font-size:19px;line-height:1.3;margin:0 0 8px}
+.phone p{margin:0 0 8px}
+.m-num{font-size:46px;line-height:1.1;font-weight:700}
+.m-in{border:1px solid #7b8794;border-radius:3px;padding:7px 9px;margin:3px 0 10px;background:#fff}
+.m-btn{background:#1f7a6d;color:#fff;text-align:center;padding:10px;border-radius:3px;font-weight:700;margin:6px 0}
+.m-btn.alt{background:#fff;color:#1f2933;border:1px solid #7b8794}
+.m-row{display:flex;justify-content:space-between;border-bottom:1px solid #d5dce0;padding:8px 0}
+.m-err{color:#a61b1b;font-size:14px;margin:-6px 0 10px}
+.pair{display:flex;gap:44px;align-items:flex-start}
+.pair>div{flex:none}
+.pair>.txt{flex:1}
+figure{margin:6px 0 0}
+figure+ul{margin-top:18px}
+figure svg{display:block}
+figcaption{font-size:20px;line-height:1.4;margin-top:8px}
+figcaption .src{color:var(--mut)}
+.refs .body{font-size:20px;line-height:1.42}
+.refs li{overflow-wrap:anywhere;margin-bottom:12px}
+.fc{display:block;font-size:20px;line-height:1.4;margin-top:12px}
+.cell p{margin:0}
+.demo{display:flex;flex-direction:column;justify-content:center;background:var(--soft);padding:10px 16px;font-size:18px;line-height:1.35}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 20px}
+.gal .demo{height:92px}
+.gal p{font-size:18px;line-height:1.35;margin-top:5px}
+.u-btn{background:var(--acc);color:#fff;font-weight:700;text-align:center;padding:7px 10px;border-radius:3px}
+.u-btn.alt{background:#fff;color:var(--ink);border:1px solid #7b8784}
+.u-btn.off{background:#dde3e1;color:#55645f}
+.u-lab{font-size:17px;margin-bottom:3px}
+.u-in{border:1px solid #7b8784;border-radius:3px;background:#fff;padding:5px 10px}
+.u-sel{position:relative}
+.u-sel::after{content:"";position:absolute;right:12px;top:11px;width:8px;height:8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.u-opt{display:flex;align-items:center;gap:10px;margin:3px 0}
+.u-ck,.u-ra{width:20px;height:20px;border:2px solid #55645f;background:#fff;display:flex;align-items:center;justify-content:center;border-radius:3px}
+.u-ck.on{background:var(--acc);border-color:var(--acc)}
+.u-ra{border-radius:50%}
+.u-ra.on{border:6px solid var(--acc)}
+.u-row{display:flex;justify-content:space-between;align-items:center}
+.u-row.ln{border-bottom:1px solid var(--line);padding:4px 0}
+.u-sw{width:46px;height:26px;border-radius:13px;background:var(--acc);position:relative}
+.u-sw::after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.u-tabs{display:flex;border-bottom:1px solid #7b8784}
+.u-tabs>*{padding:6px 14px}
+.u-tabs b{border-bottom:4px solid var(--acc)}
+.u-bar{height:12px;background:#cbd5d2;border-radius:3px;overflow:hidden}
+.u-bar i{display:block;height:100%;width:70%;background:var(--acc)}
+.u-toast{display:flex;justify-content:space-between;background:var(--ink);color:#fff;padding:9px 14px;border-radius:3px}
+.u-dlg{border:1px solid #7b8784;background:#fff;border-radius:3px;padding:7px 12px;font-size:17px}
+.u-dlg div{display:flex;justify-content:flex-end;gap:18px;margin-top:5px;color:var(--acc);font-weight:700}
+.u-dlg .d{color:var(--acc2)}
+.u-nav{display:flex;justify-content:space-between;background:#fff;border-top:2px solid #7b8784;padding:9px 12px;font-size:17px}
+.u-nav b{color:var(--acc)}
+.u-num{font-size:30px;font-weight:700;line-height:1.15}
+.u-ban{background:#a8431f;color:#fff;padding:8px;font-weight:700}
+.u-err{color:#a61b1b}
+.heu{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.heu h5{font-size:20px;line-height:1.25;margin:0 0 5px;height:50px}
+.heu p{font-size:18px;line-height:1.3;color:var(--mut);height:49px}
+.no,.yes{font-size:18px;line-height:1.35;border:2px solid var(--acc2);border-radius:3px;padding:8px 10px;height:162px;margin-top:10px}
+.yes{border-color:var(--acc)}
+.no em,.yes em{display:block;font-style:normal;font-weight:700;color:var(--acc2);margin-bottom:5px}
+.yes em{color:var(--acc)}
+.no .u-btn,.yes .u-btn{margin-top:7px}
+.ai3{display:grid;grid-template-columns:1fr 330px 1fr;gap:40px}
+.ai3 h3{font-size:25px}
+.phone.ai{zoom:1.18;width:280px;min-height:0;font-size:14px}
+.hero{background:linear-gradient(120deg,#6d3bd1,#b04fd8);color:#fff;padding:16px 12px;text-align:center;width:100%}
+.hero b{display:block;font-size:1.25em;line-height:1.3}
+.hero span{display:inline-block;background:#fff;color:#4b2596;padding:4px 14px;border-radius:14px;margin-top:9px;font-weight:700}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+.trio div{border:1px solid var(--line);border-radius:8px;padding:8px 5px;text-align:center;font-size:12px;line-height:1.35}
+.trio b{display:block;font-size:14px}
+.vote{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 26px}
+.vote .demo{height:170px;background:#fff;border:1px solid var(--line);font-size:22px;overflow:hidden}
+.vote p{font-size:22px;line-height:1.35;margin-top:7px}
+.sh{display:flex;gap:16px}
+.sh span{flex:1;text-align:center;padding:26px 6px;border-radius:18px;box-shadow:0 5px 14px rgba(0,0,0,.28)}
+.kb{width:230px;height:170px;margin:0 auto;border:solid #33413f;border-width:0 2px;padding:10px 12px 0;position:relative;font-size:18px}
+.kb .u-btn{margin-top:8px}
+.kb .keys{position:absolute;left:0;right:0;bottom:-10px;height:84px;background:#cfd6d4;display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding:7px}
+.kb .keys i{background:#fff;border-radius:3px}
+.m3{--md-ref-typeface-plain:var(--font);--md-ref-typeface-brand:var(--font);--md-list-item-one-line-container-height:42px;--md-list-container-color:transparent;--md-list-item-leading-space:4px;--md-list-item-trailing-space:4px;--md-list-item-top-space:6px;--md-list-item-bottom-space:6px}
+.gal.m3,.heu.m3,.ui3{--md-filled-button-label-text-size:17px;--md-outlined-button-label-text-size:17px;--md-text-button-label-text-size:17px;--md-primary-tab-label-text-size:18px;--md-filter-chip-label-text-size:17px;--md-outlined-text-field-input-text-size:19px;--md-outlined-text-field-label-text-size:18px;--md-outlined-text-field-label-text-populated-size:15px;--md-outlined-select-text-field-input-text-size:19px;--md-outlined-select-text-field-label-text-size:18px;--md-outlined-select-text-field-label-text-populated-size:15px;--md-navigation-bar-label-text-size:15px;}
+.m3 md-list{padding:0;min-width:0}
+.m3 md-list-item{border-bottom:1px solid var(--line)}
+.m3 md-outlined-text-field,.m3 md-outlined-select{width:100%;min-width:0;--md-outlined-text-field-top-space:10px;--md-outlined-text-field-bottom-space:10px;--md-outlined-field-top-space:10px;--md-outlined-field-bottom-space:10px}
+.gal.m3{gap:10px 20px}
+.gal.m3 .demo{height:104px;background:#fef7ff;border:1px solid var(--line);padding:8px 16px}
+.gal.m3 .u-opt{gap:12px;margin:6px 0}
+.gal.m3 md-tabs{--md-primary-tab-container-color:transparent}
+.gal.m3 md-navigation-bar{--md-navigation-bar-container-color:transparent;--md-navigation-bar-container-height:80px}
+.gal.m3 md-dialog{max-width:420px}
+.heu.m3 md-filled-button,.heu.m3 md-outlined-button{width:100%;margin-top:7px;--md-filled-button-leading-space:8px;--md-filled-button-trailing-space:8px;--md-outlined-button-leading-space:8px;--md-outlined-button-trailing-space:8px}
+.heu.m3 md-outlined-text-field{margin-top:8px}
+.phone .m3 md-filled-button,.phone.m3 md-filled-button,.phone.m3 md-outlined-button,.phone.m3 md-text-button{width:100%;margin-top:12px}
+.m3.form md-outlined-text-field,.phone.m3 md-outlined-text-field{margin:9px 0 3px}
+.m3{--md-list-item-two-line-container-height:54px}
+.m3 md-navigation-bar{--md-navigation-bar-container-color:transparent;--md-navigation-bar-container-height:80px}
+.m3 md-tabs{--md-primary-tab-container-color:transparent}
+.m3 md-list-item [slot=end]{white-space:nowrap}
+.gray{--md-sys-color-primary:#1e2a2a;--md-sys-color-outline:#1e2a2a}
+.scr{border:2px solid #33413f;border-radius:8px;padding:12px 14px;background:#fff;font-size:18px;line-height:1.35}
+.scr md-filled-button,.scr md-outlined-button{width:100%}
+.navx{display:grid;grid-template-columns:1fr 460px 1fr;gap:26px;align-items:center;font-size:20px;line-height:1.35}
+.navx>:first-child{text-align:right}
+.navx .scr{padding:4px 10px 0}
+.navx .top{display:flex;align-items:center;gap:70px;font-size:21px;border-bottom:1px solid var(--line)}
+.navx .top md-text-button{width:auto;margin:0}
+.lg{--md-list-item-one-line-container-height:60px;--md-list-item-label-text-size:26px;font-size:26px;margin-bottom:16px}
+.lg [slot=end]{font-size:26px}
+.short{min-height:0}
+.wide3{display:grid;grid-template-columns:135px 1fr 215px;border:2px solid #33413f;border-radius:4px;font-size:18px;line-height:1.35;height:380px}
+.wide3>div{padding:16px 14px;border-right:1px solid var(--line)}
+.wide3>:last-child{border:0}
+.wide3 .side{background:#fef7ff}
+.wide3 h4{font-size:24px;margin:0 0 10px}
+.wide3 p{margin:0 0 8px}
+.wide3 md-filled-button{width:100%;margin-top:10px}
+.wide3 .side md-list-item:nth-child(2){background:#e8def8;border-radius:4px}
+.q4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.q4 h5{font-size:21px;margin:0 0 8px;text-align:center}
+.q4>.cell>p{font-size:19px;line-height:1.4;text-align:center}
+.q4 .scr{height:282px;margin-bottom:8px}
+.q4 .scr p{margin:0 0 6px}
+.q4 .scr.mid{display:flex;justify-content:center;align-items:center}
+.q4 .scr md-filled-button,.q4 .scr md-outlined-button{margin-top:14px}
+.q4 .n{font-size:38px;font-weight:700;line-height:1.2}
+.tst .scr{height:176px}
+.ring{outline:3px solid #625b71;outline-offset:3px;border-radius:24px;margin-top:14px}
+.ring md-filled-button{margin:0!important;display:flex}
+.sr{display:flex;align-items:center;gap:12px;margin:12px 0 18px}
+.zm{font-size:36px;font-weight:700;white-space:nowrap;overflow:hidden;margin:14px -14px 14px 0}
+.gs{filter:grayscale(1)}
+.dt2{width:22px;height:22px;border-radius:50%}
+.sts .scr{height:236px}
+.sts .mt{margin:18px 0 12px}
+.sk{height:26px;background:#e6e0e9;margin:12px 0}
+.autox{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:4px}
+.autox>div{display:flex;flex-direction:column;align-items:flex-start;gap:9px;font-size:20px}
+.autox .fix{width:150px}
+.q3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 30px;margin-bottom:20px}
+.q3 .scr{height:110px;display:flex;align-items:center;justify-content:center;padding:12px 40px}
+.q3 .scr>*{margin:0;flex:1}
+.q3 .cell p{font-size:21px;margin-top:5px;text-align:center}
+.st{margin-bottom:12px}
+.st .scr{height:84px}
+.q3 md-circular-progress{--md-circular-progress-size:26px}
+.dir{min-height:270px}
+.anat{position:relative;height:252px}
+.anat svg{position:absolute;left:0;top:0}
+.anat .row{position:absolute;left:300px;top:90px;width:530px;height:110px;border:2px solid var(--ink);background:#fff;--md-list-item-two-line-container-height:106px;--md-list-item-label-text-size:26px;--md-list-item-supporting-text-size:20px;--md-list-item-leading-space:22px;--md-list-item-trailing-space:22px}
+.anat .row [slot=end]{text-align:right;font-size:18px;line-height:1.5}
+.anat .row b{font-size:26px;color:var(--acc)}
+.anat md-list-item{border:0}
+@media print{
+@page{size:1280px 720px;margin:0}
+html,body{overflow:visible;height:auto;background:#fff}
+body{position:static}
+#stage{position:static;transform:none!important;height:auto}
+.slide{display:flex;position:relative;inset:auto;height:720px;width:1280px;break-after:page}
+#nav,#notes{display:none!important}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head><body><main id="stage"><section class="slide title"><div class="wk">Week 3</div><h2>Persona and User Journey Map</h2><div class="dt">Section 02: Mon 18 Jan 2027, Section 01: Wed 20 Jan 2027</div><div class="dt">15031003 User Interface and User Experience Design, Semester 2/2569<br>Dr. Prasara Jakkaew, School of Applied Digital Technology, Mae Fah Luang University</div></section><section class="slide "><h2>Today</h2><div class="body"><div class="two">
+<section id="lecture" class="col">
+<h3>Lecture</h3>
+<ol type="1">
+<li>From notes to evidence</li>
+<li>Strong and weak evidence</li>
+<li>Empathy map</li>
+<li>Persona</li>
+<li>Current-state journey map</li>
+</ol>
+</section>
+<section id="after-today-you-can" class="col">
+<h3>After today you can</h3>
+<ul>
+<li>Turn a page of notes into evidence cards</li>
+<li>Build a persona that points back to real people</li>
+<li>Find the most important pain point in a journey</li>
+</ul>
+<p><strong>Lab:</strong> make all three from your own interviews</p>
+</section>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>2</span></div></section><section class="slide "><h2>Your notes are not useful yet</h2><div class="body"><p>Three interviews give you about ten pages. Nobody will read them again.</p>
+<p><strong>Synthesis</strong> means making them smaller without losing the truth:</p>
+<svg viewBox="0 0 1130 190" width="1130" role="img" aria-label="Notes become evidence cards, then an empathy map, then a persona and a journey map">
+<g font-size="23" text-anchor="middle" fill="#1e2a2a"><g fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2"><rect x="4" y="30" width="230" height="90"/><rect x="302" y="30" width="230" height="90"/><rect x="600" y="30" width="230" height="90"/><rect x="898" y="30" width="228" height="90"/></g><path d="M234 75h58M532 75h58M830 75h58" stroke="#1f7a6d" stroke-width="2"/><path d="M302 75l-12-7v14zM600 75l-12-7v14zM898 75l-12-7v14z" fill="#1f7a6d"/><text x="119" y="83" font-weight="700">Raw notes</text><text x="417" y="83" font-weight="700">Evidence cards</text><text x="715" y="83" font-weight="700">Empathy map</text><text x="1012" y="69" font-weight="700">Persona and</text><text x="1012" y="98" font-weight="700">journey map</text><g font-size="19" fill="#55645f"><text x="119" y="152">What we heard</text><text x="417" y="152">One finding each</text><text x="715" y="152">Patterns together</text><text x="1012" y="152">Who, and when it hurts</text></g></g>
+</svg></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>3</span></div></section><section class="slide "><h2>An evidence card holds one finding</h2><div class="body"><div class="two">
+<div class="col">
+<p><strong>Finding:</strong> Students cannot see from their room if a machine is free.</p>
+<p><strong>Quote:</strong> "I went down three times last night. All full." (P1)</p>
+<p><strong>Count:</strong> 3 of 3 participants</p>
+<p><strong>Context:</strong> Floors 3 to 5, evening</p>
+</div>
+<section id="rules" class="col">
+<h3>Rules</h3>
+<ul>
+<li>One finding on one card</li>
+<li>Exact words, original language</li>
+<li>Always a code: P1, P2, O1</li>
+<li>A real count: "2 of 3", not "most"</li>
+<li>If you do not know, write <strong>[NEEDS INTERVIEW]</strong></li>
+</ul>
+</section>
+</div>
+<p><span class="cap">P = participant, O = observation, D = document. Fictional example.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>4</span></div></section><section class="slide "><h2>Strong or weak evidence?</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Strength</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1 showed us five messages to a friend asking "Is it full?"</td>
+<td>Strong</td>
+<td>Real behavior, and we saw it</td>
+</tr>
+<tr>
+<td>P2: "Last Sunday I waited 40 minutes."</td>
+<td>Strong</td>
+<td>A specific past event</td>
+</tr>
+<tr>
+<td>P3: "I usually check first."</td>
+<td>Medium</td>
+<td>A general claim</td>
+</tr>
+<tr>
+<td>P1: "Yes, I would use your app."</td>
+<td>Weak</td>
+<td>The future, and politeness</td>
+</tr>
+<tr>
+<td>"Everyone knows laundry is annoying."</td>
+<td>None</td>
+<td>Our own opinion</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<svg viewBox="0 0 1130 134" width="1130" height="134" role="img" aria-label="Evidence from weak to strong: opinion, future, general claim, past event, seen behavior">
+<path d="M20 50H1110" stroke="#7b8784" stroke-width="3"/><circle cx="110" cy="50" r="9" fill="#a8431f"/><text x="110" y="100" font-size="21" text-anchor="middle" fill="#1e2a2a" font-weight="700">Opinion</text><text x="110" y="126" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">"Everyone knows..."</text><circle cx="338" cy="50" r="12" fill="#a8431f"/><text x="338" y="100" font-size="21" text-anchor="middle" fill="#1e2a2a" font-weight="700">Future</text><text x="338" y="126" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">"I would use it."</text><circle cx="566" cy="50" r="15" fill="#7b8784"/><text x="566" y="100" font-size="21" text-anchor="middle" fill="#1e2a2a" font-weight="700">General</text><text x="566" y="126" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">"I usually..."</text><circle cx="794" cy="50" r="18" fill="#1f7a6d"/><text x="794" y="100" font-size="21" text-anchor="middle" fill="#1e2a2a" font-weight="700">Past event</text><text x="794" y="126" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">"Last Sunday I..."</text><circle cx="1022" cy="50" r="21" fill="#1f7a6d"/><text x="1022" y="100" font-size="21" text-anchor="middle" fill="#1e2a2a" font-weight="700">Seen</text><text x="1022" y="126" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">We watched it happen</text><text x="20" y="20" font-size="18" text-anchor="start" fill="#a8431f" font-weight="400">Weaker</text><text x="1110" y="20" font-size="18" text-anchor="end" fill="#1f7a6d" font-weight="400">Stronger</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> a larger dot means stronger evidence. Move to the right by asking: "When was the last time?" and "Can you show me?"
+</figcaption>
+</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>5</span></div></section><section class="slide activity"><div class="time">8 minutes</div><h2>Sort the evidence</h2><div class="body"><p>Rate each as strong, medium, weak, or none. Be ready to explain.</p>
+<ol type="1">
+<li>"I think students would like dark mode." (team member)</li>
+<li>P3 opened LINE and asked a friend before leaving the room. (observed)</li>
+<li>P3: "Maybe I would pay for a faster machine."</li>
+<li>A notice in the laundry room: "Do not leave clothes after 22:00." (photo)</li>
+<li>P1: "On Monday my clothes were taken out and put on the floor."</li>
+<li>ChatGPT: "Students often feel stressed about laundry."</li>
+</ol></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>6</span></div></section><section class="slide "><h2>Empathy map: four views of the same people</h2><div class="body"><svg viewBox="0 0 1130 440" width="1130" role="img" aria-label="Empathy map with four areas: says, thinks, does, feels">
+<g stroke="#1f7a6d" stroke-width="2" fill="none"><rect x="2" y="2" width="1126" height="436"/><path d="M565 2v436M2 220h1126"/></g><g font-size="26" font-weight="700" fill="#1f7a6d"><text x="24" y="40">Says</text><text x="588" y="40">Thinks</text><text x="24" y="258">Does</text><text x="588" y="258">Feels</text></g><g font-size="23" fill="#1e2a2a"><text x="24" y="86">"I went down three times." (P1)</text><text x="24" y="124">"My friend tells me when it is empty." (P3)</text><text x="588" y="86">If I leave my clothes, someone will move</text><text x="588" y="118">them. (P1, our interpretation)</text><text x="24" y="304">Looks from the stairs, then turns back (P2)</text><text x="24" y="342">Sends a message to a friend first (P1, P3)</text><text x="588" y="304">Annoyed after a failed trip (P1, P2)</text><text x="588" y="342">Worried about clothes left alone (P1)</text></g>
+</svg>
+<p>"Says" and "does" are facts. "Thinks" and "feels" are often <strong>your interpretation</strong>, so mark them.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>7</span></div></section><section class="slide section"><h2>Persona</h2><div class="body"><p>One page that helps the whole team design for the same person.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>8</span></div></section><section class="slide "><h2>A persona is built from evidence</h2><div class="body"><div class="two">
+<section id="may-the-upper-floor-student" class="col">
+<h3>May: the upper-floor student</h3>
+<p><strong>Situation:</strong> Year 2, lives on floor 4, classes until 16:00 (P1)</p>
+<p><strong>Goal:</strong> Finish laundry in one trip (P2)</p>
+<p><strong>Behavior:</strong> Asks a friend before going down (P1, P3)</p>
+<p><strong>Pain:</strong> Failed trips in the evening (P1, P2, P3)</p>
+<p><strong>Quote:</strong> "I went down three times last night." (P1)</p>
+</section>
+<div class="col">
+<h3 id="what-makes-it-useful">What makes it useful</h3>
+<ul>
+<li>Every line has a <strong>source code</strong></li>
+<li>It describes <strong>behavior and goals</strong>, not only age and hobbies</li>
+<li>It helps you say <strong>no</strong>: "May does not plan, so booking is not first"</li>
+</ul>
+<h3 id="leave-out">Leave out</h3>
+<p>Favorite color, zodiac sign, brand of phone, unless it changes a design decision</p>
+</div>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>9</span></div></section><section class="slide "><h2>From three people to one persona</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 316" width="1130" height="316" role="img" aria-label="Findings from three participants become one persona with source codes">
+<rect x="10" y="10" width="350" height="88" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="32" y="63" font-size="26" text-anchor="start" fill="#1f7a6d" font-weight="700">P1</text><text x="90" y="48" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">Three failed trips</text><text x="90" y="76" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">Messages a friend first</text><path d="M360 54L526.7 118.4" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="536,122 521.4,123.8 526.4,110.8" fill="#1f7a6d"/><rect x="10" y="114" width="350" height="88" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="32" y="167" font-size="26" text-anchor="start" fill="#1f7a6d" font-weight="700">P2</text><text x="90" y="152" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">Turned back from the stairs</text><text x="90" y="180" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">Wants to go down only once</text><path d="M360 158L526.0 165.5" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="536,166 522.7,172.4 523.3,158.4" fill="#1f7a6d"/><rect x="10" y="218" width="350" height="88" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="32" y="271" font-size="26" text-anchor="start" fill="#1f7a6d" font-weight="700">P3</text><text x="90" y="256" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">One failed trip</text><text x="90" y="284" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="400">Asks a friend first</text><path d="M360 262L526.4 212.8" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="536,210 525.5,220.4 521.5,207.0" fill="#1f7a6d"/><rect x="540" y="20" width="580" height="280" rx="0" fill="#fff" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><circle cx="620" cy="86" r="26" fill="#1f7a6d"/><path d="M578 160a42 42 0 0 1 84 0z" fill="#1f7a6d"/><text x="690" y="84" font-size="25" text-anchor="start" fill="#1e2a2a" font-weight="700">May: the upper-floor student</text><text x="690" y="114" font-size="19" text-anchor="start" fill="#55645f" font-weight="400">One invented name for shared behavior</text><text x="570" y="196" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="400">Goal: finish in one trip</text><text x="1100" y="196" font-size="19" text-anchor="end" fill="#1f7a6d" font-weight="700">P2</text><text x="570" y="234" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="400">Behavior: checks with a friend first</text><text x="1100" y="234" font-size="19" text-anchor="end" fill="#1f7a6d" font-weight="700">P1, P3</text><text x="570" y="272" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="400">Pain: failed trips in the evening</text><text x="1100" y="272" font-size="19" text-anchor="end" fill="#1f7a6d" font-weight="700">P1, P2, P3</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> the name and face are invented, but every line on the right points back to people on the left. A line without a code does not belong. <span class="src">Fictional example. Method: Cooper et al., 2014.</span>
+</figcaption>
+</figure>
+<ul>
+<li>A persona is a <strong>summary of patterns</strong>, not a portrait of one participant.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>10</span></div></section><section class="slide activity"><div class="time">7 minutes</div><h2>What is wrong with this persona?</h2><div class="body"><div class="big">
+<p><strong>Somchai, 21.</strong> Loves technology and coffee. Uses Instagram. Wants a modern and easy app. "I wish there was an app that solves all my problems!"</p>
+</div>
+<ol type="1">
+<li>Which lines could describe almost any student?</li>
+<li>Which lines come from evidence?</li>
+<li>Which design decision could this persona help you make?</li>
+</ol></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>11</span></div></section><section class="slide section"><h2>User journey map</h2><div class="body"><p>The same person, over time.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>12</span></div></section><section class="slide small"><h2>A journey map shows where the experience breaks</h2><div class="body"><table style="width:100%;">
+<thead>
+<tr>
+<th></th>
+<th>1. Notice</th>
+<th>2. Decide</th>
+<th>3. Go down</th>
+<th>4. Wait</th>
+<th>5. Collect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Action</strong></td>
+<td>Sees a full basket</td>
+<td>Messages a friend</td>
+<td>Carries clothes from floor 4</td>
+<td>Finds no machine, goes back up</td>
+<td>Returns after 45 min</td>
+</tr>
+<tr>
+<td><strong>Thinking</strong></td>
+<td>"Tonight, maybe"</td>
+<td>"Is it full?"</td>
+<td>"I hope it is free"</td>
+<td>"Again?"</td>
+<td>"Are my clothes still there?"</td>
+</tr>
+<tr>
+<td><strong>Feeling</strong></td>
+<td>Neutral</td>
+<td>Unsure</td>
+<td>Hopeful</td>
+<td>Angry</td>
+<td>Worried</td>
+</tr>
+<tr>
+<td><strong>Evidence</strong></td>
+<td>P1, P2</td>
+<td>P1, P3</td>
+<td>P1, P2, P3</td>
+<td>P1, P2</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<p>This is the <strong>current</strong> journey: what happens today, without your product. The future journey comes after you define the problem.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>13</span></div></section><section class="slide "><h2>The pain appears in one step, the cause is often earlier</h2><div class="body"><svg viewBox="0 0 1130 330" width="1130" role="img" aria-label="Emotion line over five steps. It falls to its lowest point at step 4, wait">
+<g stroke="#ccd5d2" stroke-width="1"><path d="M60 60h1050M60 160h1050M60 260h1050"/></g><polyline points="150,150 360,170 570,110 780,262 990,200" fill="none" stroke="#1f7a6d" stroke-width="4"/><g fill="#1f7a6d"><circle cx="150" cy="150" r="8"/><circle cx="360" cy="170" r="8"/><circle cx="570" cy="110" r="8"/><circle cx="990" cy="200" r="8"/></g><circle cx="780" cy="262" r="11" fill="#a8431f"/><g font-size="21" fill="#1e2a2a" text-anchor="middle"><text x="150" y="312">1. Notice</text><text x="360" y="312">2. Decide</text><text x="570" y="312">3. Go down</text><text x="780" y="312">4. Wait</text><text x="990" y="312">5. Collect</text></g><g font-size="20" fill="#a8431f"><text x="760" y="286" text-anchor="end">Lowest point: no free machine</text><text x="292" y="210">Cause: no information here</text></g><g font-size="18" fill="#55645f"><text x="0" y="66">Good</text><text x="0" y="266">Bad</text></g>
+</svg>
+<p>Adding chairs would make step 4 less painful. <strong>Giving information at step 2</strong> removes the failed trip.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>14</span></div></section><section class="slide "><h2>AI can help with the form, not with the facts</h2><div class="body"><table>
+<thead>
+<tr>
+<th>You may</th>
+<th>You may not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ask: "Which lines in this persona have no source code?"</td>
+<td>Ask: "Create a persona of a typical student"</td>
+</tr>
+<tr>
+<td>Ask for a first grouping of anonymous notes, then check each one</td>
+<td>Keep a group you did not check</td>
+</tr>
+<tr>
+<td>Get help drawing the table in Figma</td>
+<td>Accept an invented quote because it sounds real</td>
+</tr>
+</tbody>
+</table></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>15</span></div></section><section class="slide "><h2>Next week there is no class</h2><div class="body"><p><strong>Week 4 is self-directed</strong> for both sections (commencement rehearsal).</p>
+<ul>
+<li>Read the Week 4 learning pack: problem definition and user stories</li>
+<li>Work with your team: affinity diagram, point of view, How Might We, user stories</li>
+<li>Submit by <strong>Sunday 31 January 2027, 23:59</strong></li>
+</ul>
+<p>You need your evidence cards, persona, and journey map from today's lab. <strong>Finish them this week.</strong></p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>16</span></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
+<li>One finding, one card, one source code.</li>
+<li>What people did last week is stronger than what they say they would do.</li>
+<li>A persona helps you decide. If it cannot help you say no, rewrite it.</li>
+<li>The step that hurts is not always the step to fix.</li>
+</ul>
+<h3 id="สรปภาษาไทย">สรุปภาษาไทย</h3>
+<p>แปลงบันทึกเป็นการ์ดหลักฐาน ใบละหนึ่งข้อค้นพบพร้อมรหัส persona ต้องมาจากหลักฐานและช่วยทีมตัดสินใจได้ journey map แสดงว่าประสบการณ์แย่ที่ขั้นไหน แต่สาเหตุอาจอยู่ในขั้นก่อนหน้า</p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>17</span></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
+<li>Cooper, A., Reimann, R., Cronin, D., &amp; Noessel, C. (2014). About face: The essentials of interaction design (4th ed.). ISBN 9781118766576 <span class="mut">Used for: personas.</span></li>
+<li>Nielsen Norman Group. Empathy mapping: The first step in design thinking. nngroup.com/articles/empathy-mapping <span class="mut">Used for: empathy map.</span></li>
+<li>Nielsen Norman Group. Journey mapping 101. nngroup.com/articles/journey-mapping-101 <span class="mut">Used for: journey map.</span></li>
+<li>Rogers, Y., Sharp, H., &amp; Preece, J. (2023). Interaction design: Beyond human-computer interaction (6th ed.). ISBN 9781119901099 <span class="mut">Used for: data analysis.</span></li>
+</ol>
+<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked on 23 December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 3</span><span>18</span></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
+  var s = [].slice.call(document.querySelectorAll('.slide')), i = 0;
+  var st = document.getElementById('stage');
+  function fit() {
+    var k = Math.min(document.documentElement.clientWidth / 1280, document.documentElement.clientHeight / 720);
+    st.style.transform = 'scale(' + k + ') translate(-50%,-50%)';
+  }
+  function go(j, keep) {
+    i = Math.max(0, Math.min(s.length - 1, j));
+    s.forEach(function (x, k) { x.classList.toggle('on', k === i); });
+    if (!keep) history.replaceState(null, '', '#' + (i + 1));
+  }
+  function fromHash() { go((parseInt(location.hash.slice(1)) || 1) - 1, 1); }
+  function full() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  }
+  addEventListener('resize', fit);
+  addEventListener('hashchange', fromHash);
+  addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    var g = e.target.tagName || '';
+    if (/^MD-/.test(g) && (k === ' ' || !/BUTTON|CHECKBOX|SWITCH|CHIP/.test(g))) return;
+    if (k === ' ' && g === 'BUTTON') return;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(i + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(i - 1); }
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(s.length - 1);
+    else if (k === 'f' || k === 'F') full();
+  });
+  // phones: swipe left or right (not while zoomed in)
+  var x0 = null, y0 = 0;
+  addEventListener('touchstart', function (e) {
+    x0 = e.touches.length === 1 && !(window.visualViewport && visualViewport.scale > 1.05) ? e.touches[0].clientX : null;
+    y0 = e.touches[0].clientY;
+  }, { passive: true });
+  addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) go(i + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  document.getElementById('pv').onclick = function () { go(i - 1); };
+  document.getElementById('nx').onclick = function () { go(i + 1); };
+  fit();
+  fromHash();
+})();
+</script></body></html>

@@ -1,0 +1,621 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 12: Usability Testing</title><style>*{box-sizing:border-box}
+:root{--ink:#1e2a2a;--mut:#55645f;--line:#ccd5d2;--soft:#f1f5f4;--acc:#1f7a6d;--acc2:#a8431f;--font:"Sarabun","Noto Sans Thai","Sukhumvit Set","Helvetica Neue",Arial,sans-serif}
+html,body{margin:0;height:100%;background:#dfe5e3;font-family:var(--font);color:var(--ink);overflow:hidden}
+body{position:fixed;inset:0}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0;background:#fff}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:48px 72px 56px;background:#fff;font-size:28px;line-height:1.42;overflow:hidden}
+.slide.on{display:flex}
+.slide h2{font-size:40px;line-height:1.2;margin:0 0 22px;font-weight:700;max-width:1120px}
+.slide h3{font-size:29px;margin:0 0 8px;font-weight:700}
+.slide p{margin:0 0 14px}
+.slide ul,.slide ol{margin:0 0 14px;padding-left:1.15em}
+.slide li{margin:0 0 9px}
+.slide li::marker{color:var(--acc)}
+.slide li>p{margin:0}
+.body{flex:1;min-height:0}
+.foot{position:absolute;left:72px;right:72px;bottom:18px;font-size:15px;color:var(--mut);display:flex;gap:18px}
+.foot span+span{font-weight:700;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:25px;line-height:1.35;margin:0 0 14px}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
+th{border-bottom:2px solid var(--ink)}
+.small table{font-size:22px}
+.small{font-size:24px}
+.sched .two{gap:40px;grid-template-columns:1.06fr 1fr}
+.sched table{font-size:19px;line-height:1.3}
+.sched th,.sched td{padding:7px 10px 7px 0}
+.sched td:nth-child(2),.sched td:nth-child(3),.sched th{white-space:nowrap}
+.sched p{font-size:23px;margin:0 0 6px}
+.two,.three{display:grid;gap:44px;grid-template-columns:1fr 1fr}
+.three{grid-template-columns:repeat(3,1fr);gap:32px}
+.wide{grid-template-columns:1.35fr 1fr}
+.title{background:var(--soft);justify-content:center}
+.title h2{font-size:62px;line-height:1.12;margin-bottom:22px}
+.title .wk{font-size:30px;color:var(--acc);font-weight:700;margin-bottom:10px}
+.title .dt{font-size:23px;color:var(--mut)}
+.section{background:#e3eeeb;justify-content:center}
+.section .body{flex:none}
+.section h2{font-size:54px}
+.section p{font-size:27px;color:var(--mut);max-width:900px}
+.activity{background:#fdf6f2}
+.activity .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc2);color:var(--acc2);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
+.activity h2{padding-right:170px}
+.activity li::marker{color:var(--acc2)}
+.big{font-size:36px;line-height:1.4}
+.mut{color:var(--mut)}
+.good{font-weight:700;color:var(--acc)}
+.bad{font-weight:700;color:var(--acc2)}
+.cap{font-size:18px;color:var(--mut)}
+code{font-family:Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);padding:.05em .25em}
+pre{font-size:21px;line-height:1.45;background:var(--soft);padding:16px 20px;margin:0 0 14px;white-space:pre-wrap}
+pre code{background:none;padding:0;font-size:1em}
+svg text{font-family:var(--font)}
+#notes{display:none;position:fixed;left:0;right:0;bottom:0;max-height:38%;overflow:auto;background:#1e2a2a;color:#fff;font-size:19px;line-height:1.55;padding:16px 26px;z-index:9}
+#notes.on{display:block}
+#nav{position:fixed;right:12px;bottom:10px;z-index:8;opacity:.25}
+#nav:hover,#nav:focus-within{opacity:1}
+@media(hover:none){#nav{opacity:.9}}
+#nav button{font:16px var(--font);min-width:44px;height:36px;border:1px solid #89958f;background:#fff;border-radius:3px;cursor:pointer}
+.phone{zoom:1.32;width:270px;border:2px solid #33413f;border-radius:14px;padding:16px 14px;font-size:15px;line-height:1.4;background:#fff;color:#1f2933;min-height:370px}
+.phone.sm{min-height:0}
+.phone h4{font-size:19px;line-height:1.3;margin:0 0 8px}
+.phone p{margin:0 0 8px}
+.m-num{font-size:46px;line-height:1.1;font-weight:700}
+.m-in{border:1px solid #7b8794;border-radius:3px;padding:7px 9px;margin:3px 0 10px;background:#fff}
+.m-btn{background:#1f7a6d;color:#fff;text-align:center;padding:10px;border-radius:3px;font-weight:700;margin:6px 0}
+.m-btn.alt{background:#fff;color:#1f2933;border:1px solid #7b8794}
+.m-row{display:flex;justify-content:space-between;border-bottom:1px solid #d5dce0;padding:8px 0}
+.m-err{color:#a61b1b;font-size:14px;margin:-6px 0 10px}
+.pair{display:flex;gap:44px;align-items:flex-start}
+.pair>div{flex:none}
+.pair>.txt{flex:1}
+figure{margin:6px 0 0}
+figure+ul{margin-top:18px}
+figure svg{display:block}
+figcaption{font-size:20px;line-height:1.4;margin-top:8px}
+figcaption .src{color:var(--mut)}
+.refs .body{font-size:20px;line-height:1.42}
+.refs li{overflow-wrap:anywhere;margin-bottom:12px}
+.fc{display:block;font-size:20px;line-height:1.4;margin-top:12px}
+.cell p{margin:0}
+.demo{display:flex;flex-direction:column;justify-content:center;background:var(--soft);padding:10px 16px;font-size:18px;line-height:1.35}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 20px}
+.gal .demo{height:92px}
+.gal p{font-size:18px;line-height:1.35;margin-top:5px}
+.u-btn{background:var(--acc);color:#fff;font-weight:700;text-align:center;padding:7px 10px;border-radius:3px}
+.u-btn.alt{background:#fff;color:var(--ink);border:1px solid #7b8784}
+.u-btn.off{background:#dde3e1;color:#55645f}
+.u-lab{font-size:17px;margin-bottom:3px}
+.u-in{border:1px solid #7b8784;border-radius:3px;background:#fff;padding:5px 10px}
+.u-sel{position:relative}
+.u-sel::after{content:"";position:absolute;right:12px;top:11px;width:8px;height:8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.u-opt{display:flex;align-items:center;gap:10px;margin:3px 0}
+.u-ck,.u-ra{width:20px;height:20px;border:2px solid #55645f;background:#fff;display:flex;align-items:center;justify-content:center;border-radius:3px}
+.u-ck.on{background:var(--acc);border-color:var(--acc)}
+.u-ra{border-radius:50%}
+.u-ra.on{border:6px solid var(--acc)}
+.u-row{display:flex;justify-content:space-between;align-items:center}
+.u-row.ln{border-bottom:1px solid var(--line);padding:4px 0}
+.u-sw{width:46px;height:26px;border-radius:13px;background:var(--acc);position:relative}
+.u-sw::after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.u-tabs{display:flex;border-bottom:1px solid #7b8784}
+.u-tabs>*{padding:6px 14px}
+.u-tabs b{border-bottom:4px solid var(--acc)}
+.u-bar{height:12px;background:#cbd5d2;border-radius:3px;overflow:hidden}
+.u-bar i{display:block;height:100%;width:70%;background:var(--acc)}
+.u-toast{display:flex;justify-content:space-between;background:var(--ink);color:#fff;padding:9px 14px;border-radius:3px}
+.u-dlg{border:1px solid #7b8784;background:#fff;border-radius:3px;padding:7px 12px;font-size:17px}
+.u-dlg div{display:flex;justify-content:flex-end;gap:18px;margin-top:5px;color:var(--acc);font-weight:700}
+.u-dlg .d{color:var(--acc2)}
+.u-nav{display:flex;justify-content:space-between;background:#fff;border-top:2px solid #7b8784;padding:9px 12px;font-size:17px}
+.u-nav b{color:var(--acc)}
+.u-num{font-size:30px;font-weight:700;line-height:1.15}
+.u-ban{background:#a8431f;color:#fff;padding:8px;font-weight:700}
+.u-err{color:#a61b1b}
+.heu{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.heu h5{font-size:20px;line-height:1.25;margin:0 0 5px;height:50px}
+.heu p{font-size:18px;line-height:1.3;color:var(--mut);height:49px}
+.no,.yes{font-size:18px;line-height:1.35;border:2px solid var(--acc2);border-radius:3px;padding:8px 10px;height:162px;margin-top:10px}
+.yes{border-color:var(--acc)}
+.no em,.yes em{display:block;font-style:normal;font-weight:700;color:var(--acc2);margin-bottom:5px}
+.yes em{color:var(--acc)}
+.no .u-btn,.yes .u-btn{margin-top:7px}
+.ai3{display:grid;grid-template-columns:1fr 330px 1fr;gap:40px}
+.ai3 h3{font-size:25px}
+.phone.ai{zoom:1.18;width:280px;min-height:0;font-size:14px}
+.hero{background:linear-gradient(120deg,#6d3bd1,#b04fd8);color:#fff;padding:16px 12px;text-align:center;width:100%}
+.hero b{display:block;font-size:1.25em;line-height:1.3}
+.hero span{display:inline-block;background:#fff;color:#4b2596;padding:4px 14px;border-radius:14px;margin-top:9px;font-weight:700}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+.trio div{border:1px solid var(--line);border-radius:8px;padding:8px 5px;text-align:center;font-size:12px;line-height:1.35}
+.trio b{display:block;font-size:14px}
+.vote{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 26px}
+.vote .demo{height:170px;background:#fff;border:1px solid var(--line);font-size:22px;overflow:hidden}
+.vote p{font-size:22px;line-height:1.35;margin-top:7px}
+.sh{display:flex;gap:16px}
+.sh span{flex:1;text-align:center;padding:26px 6px;border-radius:18px;box-shadow:0 5px 14px rgba(0,0,0,.28)}
+.kb{width:230px;height:170px;margin:0 auto;border:solid #33413f;border-width:0 2px;padding:10px 12px 0;position:relative;font-size:18px}
+.kb .u-btn{margin-top:8px}
+.kb .keys{position:absolute;left:0;right:0;bottom:-10px;height:84px;background:#cfd6d4;display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding:7px}
+.kb .keys i{background:#fff;border-radius:3px}
+.m3{--md-ref-typeface-plain:var(--font);--md-ref-typeface-brand:var(--font);--md-list-item-one-line-container-height:42px;--md-list-container-color:transparent;--md-list-item-leading-space:4px;--md-list-item-trailing-space:4px;--md-list-item-top-space:6px;--md-list-item-bottom-space:6px}
+.gal.m3,.heu.m3,.ui3{--md-filled-button-label-text-size:17px;--md-outlined-button-label-text-size:17px;--md-text-button-label-text-size:17px;--md-primary-tab-label-text-size:18px;--md-filter-chip-label-text-size:17px;--md-outlined-text-field-input-text-size:19px;--md-outlined-text-field-label-text-size:18px;--md-outlined-text-field-label-text-populated-size:15px;--md-outlined-select-text-field-input-text-size:19px;--md-outlined-select-text-field-label-text-size:18px;--md-outlined-select-text-field-label-text-populated-size:15px;--md-navigation-bar-label-text-size:15px;}
+.m3 md-list{padding:0;min-width:0}
+.m3 md-list-item{border-bottom:1px solid var(--line)}
+.m3 md-outlined-text-field,.m3 md-outlined-select{width:100%;min-width:0;--md-outlined-text-field-top-space:10px;--md-outlined-text-field-bottom-space:10px;--md-outlined-field-top-space:10px;--md-outlined-field-bottom-space:10px}
+.gal.m3{gap:10px 20px}
+.gal.m3 .demo{height:104px;background:#fef7ff;border:1px solid var(--line);padding:8px 16px}
+.gal.m3 .u-opt{gap:12px;margin:6px 0}
+.gal.m3 md-tabs{--md-primary-tab-container-color:transparent}
+.gal.m3 md-navigation-bar{--md-navigation-bar-container-color:transparent;--md-navigation-bar-container-height:80px}
+.gal.m3 md-dialog{max-width:420px}
+.heu.m3 md-filled-button,.heu.m3 md-outlined-button{width:100%;margin-top:7px;--md-filled-button-leading-space:8px;--md-filled-button-trailing-space:8px;--md-outlined-button-leading-space:8px;--md-outlined-button-trailing-space:8px}
+.heu.m3 md-outlined-text-field{margin-top:8px}
+.phone .m3 md-filled-button,.phone.m3 md-filled-button,.phone.m3 md-outlined-button,.phone.m3 md-text-button{width:100%;margin-top:12px}
+.m3.form md-outlined-text-field,.phone.m3 md-outlined-text-field{margin:9px 0 3px}
+.m3{--md-list-item-two-line-container-height:54px}
+.m3 md-navigation-bar{--md-navigation-bar-container-color:transparent;--md-navigation-bar-container-height:80px}
+.m3 md-tabs{--md-primary-tab-container-color:transparent}
+.m3 md-list-item [slot=end]{white-space:nowrap}
+.gray{--md-sys-color-primary:#1e2a2a;--md-sys-color-outline:#1e2a2a}
+.scr{border:2px solid #33413f;border-radius:8px;padding:12px 14px;background:#fff;font-size:18px;line-height:1.35}
+.scr md-filled-button,.scr md-outlined-button{width:100%}
+.navx{display:grid;grid-template-columns:1fr 460px 1fr;gap:26px;align-items:center;font-size:20px;line-height:1.35}
+.navx>:first-child{text-align:right}
+.navx .scr{padding:4px 10px 0}
+.navx .top{display:flex;align-items:center;gap:70px;font-size:21px;border-bottom:1px solid var(--line)}
+.navx .top md-text-button{width:auto;margin:0}
+.lg{--md-list-item-one-line-container-height:60px;--md-list-item-label-text-size:26px;font-size:26px;margin-bottom:16px}
+.lg [slot=end]{font-size:26px}
+.short{min-height:0}
+.wide3{display:grid;grid-template-columns:135px 1fr 215px;border:2px solid #33413f;border-radius:4px;font-size:18px;line-height:1.35;height:380px}
+.wide3>div{padding:16px 14px;border-right:1px solid var(--line)}
+.wide3>:last-child{border:0}
+.wide3 .side{background:#fef7ff}
+.wide3 h4{font-size:24px;margin:0 0 10px}
+.wide3 p{margin:0 0 8px}
+.wide3 md-filled-button{width:100%;margin-top:10px}
+.wide3 .side md-list-item:nth-child(2){background:#e8def8;border-radius:4px}
+.q4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.q4 h5{font-size:21px;margin:0 0 8px;text-align:center}
+.q4>.cell>p{font-size:19px;line-height:1.4;text-align:center}
+.q4 .scr{height:282px;margin-bottom:8px}
+.q4 .scr p{margin:0 0 6px}
+.q4 .scr.mid{display:flex;justify-content:center;align-items:center}
+.q4 .scr md-filled-button,.q4 .scr md-outlined-button{margin-top:14px}
+.q4 .n{font-size:38px;font-weight:700;line-height:1.2}
+.tst .scr{height:176px}
+.ring{outline:3px solid #625b71;outline-offset:3px;border-radius:24px;margin-top:14px}
+.ring md-filled-button{margin:0!important;display:flex}
+.sr{display:flex;align-items:center;gap:12px;margin:12px 0 18px}
+.zm{font-size:36px;font-weight:700;white-space:nowrap;overflow:hidden;margin:14px -14px 14px 0}
+.gs{filter:grayscale(1)}
+.dt2{width:22px;height:22px;border-radius:50%}
+.sts .scr{height:236px}
+.sts .mt{margin:18px 0 12px}
+.sk{height:26px;background:#e6e0e9;margin:12px 0}
+.autox{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:4px}
+.autox>div{display:flex;flex-direction:column;align-items:flex-start;gap:9px;font-size:20px}
+.autox .fix{width:150px}
+.q3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 30px;margin-bottom:20px}
+.q3 .scr{height:110px;display:flex;align-items:center;justify-content:center;padding:12px 40px}
+.q3 .scr>*{margin:0;flex:1}
+.q3 .cell p{font-size:21px;margin-top:5px;text-align:center}
+.st{margin-bottom:12px}
+.st .scr{height:84px}
+.q3 md-circular-progress{--md-circular-progress-size:26px}
+.dir{min-height:270px}
+.anat{position:relative;height:252px}
+.anat svg{position:absolute;left:0;top:0}
+.anat .row{position:absolute;left:300px;top:90px;width:530px;height:110px;border:2px solid var(--ink);background:#fff;--md-list-item-two-line-container-height:106px;--md-list-item-label-text-size:26px;--md-list-item-supporting-text-size:20px;--md-list-item-leading-space:22px;--md-list-item-trailing-space:22px}
+.anat .row [slot=end]{text-align:right;font-size:18px;line-height:1.5}
+.anat .row b{font-size:26px;color:var(--acc)}
+.anat md-list-item{border:0}
+@media print{
+@page{size:1280px 720px;margin:0}
+html,body{overflow:visible;height:auto;background:#fff}
+body{position:static}
+#stage{position:static;transform:none!important;height:auto}
+.slide{display:flex;position:relative;inset:auto;height:720px;width:1280px;break-after:page}
+#nav,#notes{display:none!important}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head><body><main id="stage"><section class="slide title"><div class="wk">Week 12</div><h2>Usability Testing</h2><div class="dt">Section 02: Mon 29 Mar 2027, Section 01: Wed 31 Mar 2027</div><div class="dt">15031003 User Interface and User Experience Design, Semester 2/2569<br>Dr. Prasara Jakkaew, School of Applied Digital Technology, Mae Fah Luang University</div></section><section class="slide "><h2>Today</h2><div class="body"><div class="two">
+<section id="lecture" class="col">
+<h3>Lecture</h3>
+<ol type="1">
+<li>What a usability test tells you</li>
+<li>The test plan and good tasks</li>
+<li>Moderating and think-aloud</li>
+<li>Measures: success, time, SUS</li>
+<li>Findings and severity</li>
+</ol>
+</section>
+<section id="after-today-you-can" class="col">
+<h3>After today you can</h3>
+<ul>
+<li>Write a task that does not give away the answer</li>
+<li>Run a test without helping</li>
+<li>Turn notes into findings with severity</li>
+</ul>
+<p><strong>Lab:</strong> write your plan and pilot it</p>
+</section>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 12</span><span>2</span></div></section><section class="slide "><h2>You are testing the design, not the person</h2><div class="body"><table>
+<thead>
+<tr>
+<th>A usability test is</th>
+<th>It is not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Watching a person try to reach a goal</td>
+<td>Showing a demo</td>
+</tr>
+<tr>
+<td>Finding where and why people get stuck</td>
+<td>Asking "Do you like it?"</td>
+</tr>
+<tr>
+<td>A way to decide what to repair</td>
+<td>Proof that you were right</td>
+</tr>
+</tbody>
+</table>
+<p>Say this to every tester: <strong>"We are testing the design, not you. If something is difficult, that helps us."</strong></p></div><div class="foot"><span>15031003 UX/UI Design, Week 12</span><span>3</span></div></section><section class="slide "><h2>Why five people?</h2><div class="body"><ul>
+<li>A few testers find many of the <strong>serious</strong> problems. After that, you see the same ones again.</li>
+<li>Five is enough to <strong>find problems</strong>. It is not enough to <strong>prove a number</strong>.</li>
+<li>Testing 5, repairing, and testing again is better than testing 15 once.</li>
+</ul>
+<p>Choose people who are <strong>like your persona</strong>. Five friends from this class know too much about design.</p>
+<p>If you have two very different user groups, you need testers from both.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 12</span><span>4</span></div></section><section class="slide "><h2>How many problems do five testers find?</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 322" width="1130" height="322" role="img" aria-label="Curve of problems found by number of testers, about 84 percent at five">
+<path d="M130 262L1010 262" stroke="#1e2a2a" stroke-width="2" fill="none" stroke-dasharray="none"/><path d="M130 262L130 24" stroke="#1e2a2a" stroke-width="2" fill="none" stroke-dasharray="none"/><path d="M130 204.5L1010 204.5" stroke="#dfe5e3" stroke-width="1" fill="none" stroke-dasharray="none"/><text x="118" y="210.5" font-size="18" text-anchor="end" fill="#55645f" font-weight="400">25%</text><path d="M130 147.0L1010 147.0" stroke="#dfe5e3" stroke-width="1" fill="none" stroke-dasharray="none"/><text x="118" y="153.0" font-size="18" text-anchor="end" fill="#55645f" font-weight="400">50%</text><path d="M130 89.5L1010 89.5" stroke="#dfe5e3" stroke-width="1" fill="none" stroke-dasharray="none"/><text x="118" y="95.5" font-size="18" text-anchor="end" fill="#55645f" font-weight="400">75%</text><path d="M130 32L1010 32" stroke="#dfe5e3" stroke-width="1" fill="none" stroke-dasharray="none"/><text x="118" y="38" font-size="18" text-anchor="end" fill="#55645f" font-weight="400">100%</text><polyline points="130,262.0 188,190.7 246,141.5 304,107.6 362,84.1 420,68.0 478,56.8 536,49.1 594,43.8 652,40.2 710,37.6 768,35.9 826,34.7 884,33.8 942,33.3 1000,32.9" fill="none" stroke="#1f7a6d" stroke-width="4"/><text x="130" y="288" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">0</text><text x="188" y="288" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">1</text><text x="304" y="288" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">3</text><text x="420" y="288" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">5</text><text x="710" y="288" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">10</text><text x="1000" y="288" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">15</text><path d="M420 262L420 67.97272102699998" stroke="#a8431f" stroke-width="2" fill="none" stroke-dasharray="7 6"/><circle cx="420" cy="68.0" r="9" fill="#a8431f"/><text x="436" y="101.97272102699998" font-size="21" text-anchor="start" fill="#a8431f" font-weight="700">5 testers: about 84%</text><text x="570" y="314" font-size="19" text-anchor="middle" fill="#55645f" font-weight="400">Number of testers</text><text x="144" y="18" font-size="19" text-anchor="start" fill="#55645f" font-weight="400">Problems found</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> the line rises fast, then becomes flat. It assumes that each tester finds 31% of the problems, the average in the authors' projects. Yours may differ. <span class="src">Model: Nielsen and Landauer, 1993.</span>
+</figcaption>
+</figure>
+<ul>
+<li>Use the curve to plan, not to promise. <strong>Never write "we found 84% of the problems".</strong></li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 12</span><span>5</span></div></section><section class="slide small"><h2>The test plan fits on one page</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Question</td>
+<td>Can students decide from their room whether to go down?</td>
+</tr>
+<tr>
+<td>Prototype</td>
+<td>Version 3, phone, Thai</td>
+</tr>
+<tr>
+<td>Testers</td>
+<td>5 students on floors 3 to 5, codes T1 to T5</td>
+</tr>
+<tr>
+<td>Tasks</td>
+<td>3 to 4 situations</td>
+</tr>
+<tr>
+<td>Measures</td>
+<td>Success, time, errors, quotes, SUS</td>
+</tr>
+<tr>
+<td>Success criteria</td>
+<td>From your user stories in Week 4</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td>One moderator, one note taker, one timer</td>
+</tr>
+<tr>
+<td>Consent</td>
+<td>Read aloud, recording is a separate question</td>
+</tr>
+</tbody>
+</table></div><div class="foot"><span>15031003 UX/UI Design, Week 12</span><span>6</span></div></section><section class="slide "><h2>A good task is a situation, not an instruction</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Weak task</th>
+<th>Problem</th>
+<th>Better task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Press 'Set a reminder'."</td>
+<td>Tells them what to press</td>
+<td>"All machines are busy. You want to go back to your homework. What would you do?"</td>
+</tr>
+<tr>
+<td>"Find the quiet hours page."</td>
+<td>Uses the words of the menu</td>
+<td>"You want to go when few people are there. Find out when."</td>
+</tr>
+<tr>
+<td>"Look around and tell us what you think."</td>
+<td>No goal, no result</td>
+<td>Give a real reason to use it</td>
+</tr>
+</tbody>
+</table>
+<p>Write for each task: <strong>where it starts, what counts as success, and when you stop.</strong></p></div><div class="foot"><span>15031003 UX/UI Design, Week 12</span><span>7</span></div></section><section class="slide activity"><div class="time">8 minutes</div><h2>Repair the tasks</h2><div class="body"><p>Rewrite each one as a situation. Do not use the words on the screen.</p>
+<ol type="1">
+<li>"Click the filter and select Floor 2."</li>
+<li>"Register a new account."</li>
+<li>"Check whether the status is updated."</li>
+</ol>
+<p>Then write what counts as <strong>success</strong> for number 1.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 12</span><span>8</span></div></section><section class="slide "><h2>Think-aloud: hear what the screen does not show</h2><div class="body"><p>Ask testers to say what they are <strong>looking at, thinking, and trying to do</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Say</th>
+<th>Do not say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Silence</td>
+<td>"What are you thinking now?"</td>
+<td>"It is on the left."</td>
+</tr>
+<tr>
+<td>They ask "Should I press this?"</td>
+<td>"What do you expect will happen?"</td>
+<td>"Yes, press it."</td>
+</tr>
+<tr>
+<td>They are stuck</td>
+<td>Wait. Count to ten</td>
+<td>"Just scroll down."</td>
+</tr>
+<tr>
+<td>They say "I am so stupid"</td>
+<td>"The design is not clear. This is useful for us."</td>
+<td>"Yes, everyone finds it."</td>
+</tr>
+</tbody>
+</table>
+<p>If you help, <strong>write it down</strong>. That task is not an unaided success.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 12</span><span>9</span></div></section><section class="slide activity"><div class="time">12 minutes</div><h2>Demonstration: watch one test</h2><div class="body"><p>One volunteer is the tester. The instructor is the moderator.</p>
+<p>Everyone writes notes in <strong>three columns</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>What they did</th>
+<th>What they said</th>
+<th>My interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Afterward: compare your notes with your neighbor. What did one of you miss? Did the moderator help at any point?</p>
+<figure>
+<svg viewBox="0 0 1130 170" width="1130" height="170" role="img" aria-label="Seats in a usability test: tester, moderator, note taker, timer">
+<rect x="395" y="92" width="340" height="70" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="565" y="134" font-size="19" text-anchor="middle" fill="#55645f" font-weight="400">Table with the phone</text><circle cx="565" cy="66" r="16" fill="#a8431f"/><circle cx="565" cy="18" r="16" fill="#7b8784"/><circle cx="355" cy="127" r="16" fill="#1f7a6d"/><circle cx="775" cy="127" r="16" fill="#1f7a6d"/><text x="592" y="73" font-size="20" text-anchor="start" fill="#a8431f" font-weight="700">Tester</text><text x="592" y="25" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Timer: behind the tester</text><text x="326" y="120" font-size="20" text-anchor="end" fill="#1f7a6d" font-weight="700">Moderator</text><text x="326" y="146" font-size="18" text-anchor="end" fill="#55645f" font-weight="400">Beside the tester, reads the tasks</text><text x="804" y="120" font-size="20" text-anchor="start" fill="#1f7a6d" font-weight="700">Note taker</text><text x="804" y="146" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Sees the screen, stays silent</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> only one person talks to the tester. The others sit where they can see the screen but do not feel like judges. <span class="src">See Rubin and Chisnell, 2008.</span>
+</figcaption>
+</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 12</span><span>10</span></div></section><section class="slide section"><h2>Measuring</h2><div class="body"><p>Numbers tell you how much. Notes tell you why.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 12</span><span>11</span></div></section><section class="slide "><h2>Success and time</h2><div class="body"><table>
+<thead>
+<tr>
+<th></th>
+<th>T1</th>
+<th>T2</th>
+<th>T3</th>
+<th>T4</th>
+<th>T5</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task 1</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>5 of 5</td>
+</tr>
+<tr>
+<td>Task 2</td>
+<td>Yes</td>
+<td>Help</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>3 of 5 without help</td>
+</tr>
+<tr>
+<td>Time, task 1</td>
+<td>6 s</td>
+<td>9 s</td>
+<td>7 s</td>
+<td>31 s</td>
+<td>8 s</td>
+<td>Median 8 s</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Report <strong>"3 of 5"</strong>, not "60%". With five people, one person is 20 points.</li>
+<li>Use the <strong>median</strong> for time. One slow person changes the average a lot (here it is 12.2 s).</li>
+<li>Ask <strong>why</strong> T4 needed 31 seconds. That is the finding.</li>
+</ul>
+<p><span class="cap">Fictional data</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 12</span><span>12</span></div></section><section class="slide "><h2>SUS: ten statements after the last task</h2><div class="body"><p>Each statement is answered from 1 (strongly disagree) to 5 (strongly agree).</p>
+<ol type="1">
+<li>Statements 1, 3, 5, 7, 9: answer <strong>minus 1</strong></li>
+<li>Statements 2, 4, 6, 8, 10: <strong>5 minus</strong> the answer</li>
+<li>Add the ten results, and multiply by <strong>2.5</strong></li>
+</ol>
+<p>Answers 4, 2, 5, 1, 4, 2, 4, 2, 4, 3 give 3+3+4+4+3+3+3+3+3+2 = 31, and 31 x 2.5 = <strong>77.5</strong></p>
+<ul>
+<li>SUS is <strong>not a percentage</strong>. About 68 is often used as the average for comparison.</li>
+<li>It tells you how the product <strong>feels</strong>, not what to repair.</li>
+</ul>
+<p><span class="cap">Source: Brooke, SUS: A quick and dirty usability scale, 1996</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 12</span><span>13</span></div></section><section class="slide "><h2>From notes to findings</h2><div class="body"><p>A finding says <strong>what happened, to how many people, and where</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Note or opinion</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"The button is bad."</td>
+<td>3 of 5 testers did not notice "Notify me" on the machine page (T1, T3, T4)</td>
+</tr>
+<tr>
+<td>"T2 was confused."</td>
+<td>T2 read "Idle" as "out of order" and went back</td>
+</tr>
+<tr>
+<td>"Users like it."</td>
+<td>5 of 5 testers found the number of free machines within 10 seconds</td>
+</tr>
+</tbody>
+</table>
+<p>Also record <strong>what worked</strong>, so that you do not break it when you repair the rest.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 12</span><span>14</span></div></section><section class="slide "><h2>Severity decides what you repair first</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Meaning</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>The user cannot complete the task</td>
+<td>Fix before the presentation</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Completes it with serious delay or help</td>
+<td>Fix before the presentation</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Small delay or confusion</td>
+<td>Fix if there is time</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Appearance only</td>
+<td>Write it down for later</td>
+</tr>
+</tbody>
+</table>
+<p>Think about <strong>how many</strong> people, <strong>how much</strong> it hurts, and <strong>whether it happens again</strong>. A problem seen once can still be level 4.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 12</span><span>15</span></div></section><section class="slide "><h2>Ethics during a test</h2><div class="body"><ul>
+<li>Consent first. The tester can stop at any time.</li>
+<li>Use codes: T1, T2. No faces and no names in the slides.</li>
+<li>Never laugh or sigh. The tester is watching you.</li>
+<li>Report the <strong>real number</strong> of testers. If you tested 4, write 4.</li>
+<li><strong>AI cannot be a tester.</strong> It can help you summarize your own notes.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 12</span><span>16</span></div></section><section class="slide "><h2>Your plan until Week 15</h2><div class="body"><table>
+<thead>
+<tr>
+<th>When</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Today's lab</td>
+<td>Test plan and pilot test</td>
+</tr>
+<tr>
+<td>By Week 13 (5 or 7 April)</td>
+<td>Presentation 1: progress. Show first test results if you have them</td>
+</tr>
+<tr>
+<td>By Sun 11 April</td>
+<td>Finish testing with 5 people. Many people travel from 12 April</td>
+</tr>
+<tr>
+<td>By Sun 18 April, 23:59</td>
+<td>Submit findings, SUS, improvements, slides</td>
+</tr>
+<tr>
+<td>Week 15 (19 or 21 April)</td>
+<td>Final presentation</td>
+</tr>
+</tbody>
+</table></div><div class="foot"><span>15031003 UX/UI Design, Week 12</span><span>17</span></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
+<li>Test the design, not the person. Watch more than you talk.</li>
+<li>Tasks are situations. They never contain the words on the screen.</li>
+<li>Report real counts and the reasons behind them.</li>
+<li>Repair by severity, not by ease.</li>
+</ul>
+<h3 id="สรปภาษาไทย">สรุปภาษาไทย</h3>
+<p>ทดสอบการออกแบบ ไม่ใช่ทดสอบคน งานที่ให้ทำต้องเป็นสถานการณ์และไม่ใช้คำบนหน้าจอ ห้ามช่วยระหว่างทดสอบ รายงานเป็นจำนวนจริง เช่น 3 จาก 5 คน แล้วแก้ตามความรุนแรง ควรทดสอบให้ครบ 5 คนก่อนหยุดสงกรานต์</p></div><div class="foot"><span>15031003 UX/UI Design, Week 12</span><span>18</span></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
+<li>Rubin, J., &amp; Chisnell, D. (2008). Handbook of usability testing (2nd ed.). ISBN 9780470185483 <span class="mut">Used for: planning and running a test.</span></li>
+<li>Nielsen, J., &amp; Landauer, T. K. (1993). A mathematical model of the finding of usability problems. Proc. INTERCHI '93, 206-213. doi.org/10.1145/169059.169166 <span class="mut">Used for: number of testers.</span></li>
+<li>Nielsen, J. (2012). Thinking aloud: The #1 usability tool. Nielsen Norman Group. nngroup.com/articles/thinking-aloud-the-1-usability-tool <span class="mut">Used for: think-aloud.</span></li>
+<li>Brooke, J. (1996). SUS: A "quick and dirty" usability scale. In Usability evaluation in industry (pp. 207-212). doi.org/10.1201/9781498710411-35 <span class="mut">Used for: SUS.</span></li>
+<li>Bangor, A., Kortum, P. T., &amp; Miller, J. T. (2008). An empirical evaluation of the System Usability Scale. Int. J. of Human-Computer Interaction, 24, 574-594. doi.org/10.1080/10447310802205776 <span class="mut">Used for: SUS results in practice.</span></li>
+<li>Nielsen, J. (1994). Severity ratings for usability problems. Nielsen Norman Group. nngroup.com/articles/how-to-rate-the-severity-of-usability-problems <span class="mut">Used for: severity.</span></li>
+</ol>
+<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked on 23 December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 12</span><span>19</span></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
+  var s = [].slice.call(document.querySelectorAll('.slide')), i = 0;
+  var st = document.getElementById('stage');
+  function fit() {
+    var k = Math.min(document.documentElement.clientWidth / 1280, document.documentElement.clientHeight / 720);
+    st.style.transform = 'scale(' + k + ') translate(-50%,-50%)';
+  }
+  function go(j, keep) {
+    i = Math.max(0, Math.min(s.length - 1, j));
+    s.forEach(function (x, k) { x.classList.toggle('on', k === i); });
+    if (!keep) history.replaceState(null, '', '#' + (i + 1));
+  }
+  function fromHash() { go((parseInt(location.hash.slice(1)) || 1) - 1, 1); }
+  function full() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  }
+  addEventListener('resize', fit);
+  addEventListener('hashchange', fromHash);
+  addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    var g = e.target.tagName || '';
+    if (/^MD-/.test(g) && (k === ' ' || !/BUTTON|CHECKBOX|SWITCH|CHIP/.test(g))) return;
+    if (k === ' ' && g === 'BUTTON') return;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(i + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(i - 1); }
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(s.length - 1);
+    else if (k === 'f' || k === 'F') full();
+  });
+  // phones: swipe left or right (not while zoomed in)
+  var x0 = null, y0 = 0;
+  addEventListener('touchstart', function (e) {
+    x0 = e.touches.length === 1 && !(window.visualViewport && visualViewport.scale > 1.05) ? e.touches[0].clientX : null;
+    y0 = e.touches[0].clientY;
+  }, { passive: true });
+  addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) go(i + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  document.getElementById('pv').onclick = function () { go(i - 1); };
+  document.getElementById('nx').onclick = function () { go(i + 1); };
+  fit();
+  fromHash();
+})();
+</script></body></html>

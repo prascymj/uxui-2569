@@ -1,0 +1,290 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 1 Lab Guide: Team, Tools, and Heuristic Evaluation</title><style>body{max-width:840px;margin:0 auto;padding:28px 20px 72px;font:17px/1.65 "Sarabun","Noto Sans Thai","Sukhumvit Set","Helvetica Neue",Arial,sans-serif;color:#1e2a2a;background:#fff}
+h1{font-size:1.75rem;line-height:1.25;margin:.2em 0 .6em}
+h2{font-size:1.3rem;margin:2em 0 .5em;padding-top:.7em;border-top:1px solid #ccd5d2}
+h3{font-size:1.1rem;margin:1.6em 0 .4em}
+a{color:#1a675c}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.95rem}
+th,td{border-bottom:1px solid #ccd5d2;padding:.45em .8em .45em 0;text-align:left;vertical-align:top;overflow-wrap:break-word}
+th{border-bottom:2px solid #1e2a2a}
+thead th:empty{padding:0;border:0}
+blockquote{margin:1em 0;padding:.7em 1em;background:#f1f5f4}
+blockquote p{margin:0}
+blockquote p+p{margin-top:.6em}
+code{font:.88em Menlo,Consolas,monospace;background:#f1f5f4;padding:.05em .25em;overflow-wrap:anywhere}
+pre{background:#f1f5f4;padding:1em;white-space:pre-wrap}
+pre code{padding:0;background:none}
+ul.task-list{list-style:none;padding-left:.1em}
+@media(max-width:600px){table{display:block;overflow-x:auto}}
+@media print{
+body{max-width:none;padding:0;font-size:11pt}
+tr,pre,blockquote{break-inside:avoid}
+h2,h3{break-after:avoid}
+}
+</style></head><body><h1 id="week-1-lab-guide-team-tools-and-heuristic-evaluation">Week 1 Lab Guide: Team, Tools, and Heuristic Evaluation</h1>
+<blockquote>
+<p><strong>In short:</strong> Form a team of 4 to 5 people. Choose a topic where you can reach real users. Set up Figma, GitHub, and the starter kit, then evaluate one real screen with heuristics. Everyone makes a first commit from their own account before the lab ends.</p>
+<p><strong>สรุปภาษาไทย:</strong> ตั้งทีม 4 ถึง 5 คน เลือกหัวข้อที่เข้าถึงผู้ใช้จริงได้ ตั้งค่า Figma, GitHub และ starter kit แล้วประเมินหน้าจอจริง 1 ระบบด้วย heuristics ทุกคนต้องมี commit แรกจากบัญชีของตัวเองก่อนเลิกแลบ</p>
+</blockquote>
+<table>
+<tbody>
+<tr>
+<td>Date</td>
+<td>Section 02: Mon 4 Jan, Section 01: Wed 6 Jan 2027, 15:00 to 16:50, Room S1 302</td>
+</tr>
+<tr>
+<td>Work</td>
+<td>Team, with an individual part in step 4</td>
+</tr>
+<tr>
+<td>CLO</td>
+<td>CLO 2, CLO 3</td>
+</tr>
+<tr>
+<td>Bring</td>
+<td>Laptop with Git installed (git-scm.com), phone, GitHub account, Figma account</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Team and topic record, evaluation notes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schedule">Schedule</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Form a team and choose a topic</td>
+<td>25 min</td>
+</tr>
+<tr>
+<td>2. Set up GitHub and the starter kit</td>
+<td>25 min</td>
+</tr>
+<tr>
+<td>3. Set up Figma</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>4. Evaluate a screen</td>
+<td>40 min</td>
+</tr>
+<tr>
+<td>5. Share and submit</td>
+<td>10 min</td>
+</tr>
+</tbody>
+</table>
+<h2 id="step-1-form-a-team-and-choose-a-topic">Step 1. Form a team and choose a topic</h2>
+<ol type="1">
+<li>Form a team of 4 to 5 people.</li>
+<li>Each member proposes one problem (2 minutes each). Say <strong>who</strong> has the problem and <strong>where</strong> you saw it. Do not propose an app yet.</li>
+<li>Check each topic with these questions. Drop any topic with a "no".</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Yes or no</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Can we name three people outside the team who have this problem?</td>
+<td></td>
+</tr>
+<tr>
+<td>Can we meet them in the next two weeks?</td>
+<td></td>
+</tr>
+<tr>
+<td>Can we avoid health, financial, and other sensitive data?</td>
+<td></td>
+</tr>
+<tr>
+<td>Are we still open about the solution?</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ol start="4" type="1">
+<li>Vote. Keep the second choice as a backup.</li>
+</ol>
+<p><strong>Example record (fictional)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem</td>
+<td>Residents do not know that a parcel has arrived, so they walk down to ask</td>
+</tr>
+<tr>
+<td>Users</td>
+<td>Residents of one dormitory, and the staff at the parcel desk</td>
+</tr>
+<tr>
+<td>Where we saw it</td>
+<td>Two members had this problem last week</td>
+</tr>
+<tr>
+<td>People we can interview</td>
+<td>Two neighbors on floor 4 and one staff member</td>
+</tr>
+<tr>
+<td>What we do not know yet</td>
+<td>How they decide when to go down and ask</td>
+</tr>
+</tbody>
+</table>
+<p>The examples in all lab guides use this <strong>dormitory parcel desk</strong>. The lectures mainly use a laundry room. Do not copy either one: use your own problem and your own evidence.</p>
+<h2 id="step-2-set-up-github-and-the-starter-kit">Step 2. Set up GitHub and the starter kit</h2>
+<ol type="1">
+<li><strong>One member</strong> opens the course starter kit: <a href="https://github.com/prascymj/uxui-starter-kit-2569">github.com/prascymj/uxui-starter-kit-2569</a>. Press <strong>Use this template</strong>, then <strong>Create a new repository</strong>. Name it <code>uxui-&lt;section&gt;-&lt;team&gt;</code> and choose <strong>Private</strong>.</li>
+<li>The same member opens <strong>Settings</strong>, then <strong>Collaborators</strong>, and adds every member and the instructor (<code>prascymj</code>).</li>
+<li>The other members <strong>accept the invitation</strong> from their email or from github.com/notifications. Before you accept, the repository shows "404".</li>
+<li>Every member clones the repository. The first time, Git opens a browser window to sign in to GitHub.</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/<span class="op">&lt;</span>owner<span class="op">&gt;</span>/uxui-<span class="op">&lt;</span>section<span class="op">&gt;</span>-<span class="op">&lt;</span>team<span class="op">&gt;</span>.git</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> uxui-<span class="op">&lt;</span>section<span class="op">&gt;</span>-<span class="op">&lt;</span>team<span class="op">&gt;</span></span></code></pre></div>
+<ol start="5" type="1">
+<li>Every member sets the name and email on their own computer, then checks them:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">&quot;Your Name&quot;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">&quot;you@example.com&quot;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email</span></code></pre></div>
+<p>The email must be one that is registered in <strong>your own</strong> GitHub account. If it is not, GitHub cannot credit your work to you.</p>
+<ol start="6" type="1">
+<li>Every member adds their own row to the team table in <code>README.md</code>: student ID, GitHub username, and role for this week. Commit with a clear message, for example <code>Add my row to the team table</code>.</li>
+<li>Take turns. If two people change the same lines at the same time, Git reports a conflict. Pull first, then commit and push, then tell the next person.</li>
+</ol>
+<p><strong>Check:</strong> open the commit list on GitHub. You should see one commit from each member, with the correct profile.</p>
+<h2 id="step-3-set-up-figma">Step 3. Set up Figma</h2>
+<ol type="1">
+<li>Create one team file named <code>UXUI-&lt;section&gt;-&lt;team&gt;</code>.</li>
+<li>Make four pages: <code>Research</code>, <code>Structure</code>, <code>Design</code>, <code>Test</code>. If your plan limits the number of pages, use one page with four large sections.</li>
+<li>Set sharing so that members can edit and anyone with the link can view.</li>
+<li>Put the link in <code>README.md</code>.</li>
+</ol>
+<h2 id="step-4-evaluate-a-screen-with-heuristics">Step 4. Evaluate a screen with heuristics</h2>
+<p>Choose one real service that all members can open, such as a food ordering app or a public website. Do not use a page that shows personal data.</p>
+<p><strong>Alone (20 minutes).</strong> Do one task from start to end, for example "find today's opening time of the library". Record each problem:</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Where</th>
+<th>What happens</th>
+<th>Heuristic</th>
+<th>Severity 1 to 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Example</td>
+<td>Search page</td>
+<td>After pressing Search, nothing changes for 6 seconds and there is no message</td>
+<td>1. Visibility of system status</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Find at least <strong>4 problems</strong> and <strong>1 thing that works well</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>The user cannot finish the task</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The user finishes with serious delay or help</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Small delay or confusion</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Appearance only</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Together (20 minutes).</strong> Combine the lists. Mark the problems that more than one person found. Agree on the three most serious ones, and write one sentence for each on how to fix it.</p>
+<p>You evaluate alone first because different people notice different problems. If you talk first, everybody sees the same ones.</p>
+<h2 id="step-5-share-and-submit">Step 5. Share and submit</h2>
+<p>Show your most serious problem to the next team in one minute. Every member's first commit must be on GitHub <strong>before you leave</strong>. Commit the rest to the <code>main</code> branch by <strong>Sunday 10 January 2027, 23:59</strong>.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Team and topic record in <code>README.md</code>, with a backup topic</label></li>
+<li><label><input type="checkbox" />One commit from every member's own account</label></li>
+<li><label><input type="checkbox" />Figma link that opens for a person outside the team</label></li>
+<li><label><input type="checkbox" />Evaluation notes in <code>docs/01-research/heuristic-evaluation.md</code>: each member's table and the team's top three</label></li>
+</ul>
+<h2 id="using-ai">Using AI</h2>
+<ul>
+<li><strong>Allowed:</strong> asking for an explanation of a heuristic, or checking your grammar.</li>
+<li><strong>Not allowed:</strong> asking AI to evaluate the screen for you today. The purpose is to train your own eyes.</li>
+</ul>
+<h2 id="before-week-2">Before Week 2</h2>
+<ul>
+<li>Name at least three people you could interview.</li>
+<li>Think about consent: what would you want to know before someone recorded you?</li>
+</ul>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>My commit shows a gray icon and no profile</td>
+<td>Your Git email is not in your GitHub account. Add it in GitHub settings, or change <code>user.email</code> and commit again.</td>
+</tr>
+<tr>
+<td>The repository shows "404"</td>
+<td>You have not accepted the invitation, or you are signed in to a different account.</td>
+</tr>
+<tr>
+<td><code>git</code> is not found</td>
+<td>Install Git from git-scm.com, then open a new terminal. While it installs, add your row on the GitHub website with your own account.</td>
+</tr>
+<tr>
+<td><code>push</code> is rejected</td>
+<td>Run <code>git pull</code> first, solve any conflict, then push again.</td>
+</tr>
+<tr>
+<td>The team cannot agree on a topic</td>
+<td>Choose the topic whose users you can meet soonest.</td>
+</tr>
+<tr>
+<td>You have no team</td>
+<td>Tell the instructor today, not next week.</td>
+</tr>
+</tbody>
+</table>
+</body></html>

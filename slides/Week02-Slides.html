@@ -1,0 +1,609 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 2: User Research and Data Ethics</title><style>*{box-sizing:border-box}
+:root{--ink:#1e2a2a;--mut:#55645f;--line:#ccd5d2;--soft:#f1f5f4;--acc:#1f7a6d;--acc2:#a8431f;--font:"Sarabun","Noto Sans Thai","Sukhumvit Set","Helvetica Neue",Arial,sans-serif}
+html,body{margin:0;height:100%;background:#dfe5e3;font-family:var(--font);color:var(--ink);overflow:hidden}
+body{position:fixed;inset:0}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0;background:#fff}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:48px 72px 56px;background:#fff;font-size:28px;line-height:1.42;overflow:hidden}
+.slide.on{display:flex}
+.slide h2{font-size:40px;line-height:1.2;margin:0 0 22px;font-weight:700;max-width:1120px}
+.slide h3{font-size:29px;margin:0 0 8px;font-weight:700}
+.slide p{margin:0 0 14px}
+.slide ul,.slide ol{margin:0 0 14px;padding-left:1.15em}
+.slide li{margin:0 0 9px}
+.slide li::marker{color:var(--acc)}
+.slide li>p{margin:0}
+.body{flex:1;min-height:0}
+.foot{position:absolute;left:72px;right:72px;bottom:18px;font-size:15px;color:var(--mut);display:flex;gap:18px}
+.foot span+span{font-weight:700;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:25px;line-height:1.35;margin:0 0 14px}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
+th{border-bottom:2px solid var(--ink)}
+.small table{font-size:22px}
+.small{font-size:24px}
+.sched .two{gap:40px;grid-template-columns:1.06fr 1fr}
+.sched table{font-size:19px;line-height:1.3}
+.sched th,.sched td{padding:7px 10px 7px 0}
+.sched td:nth-child(2),.sched td:nth-child(3),.sched th{white-space:nowrap}
+.sched p{font-size:23px;margin:0 0 6px}
+.two,.three{display:grid;gap:44px;grid-template-columns:1fr 1fr}
+.three{grid-template-columns:repeat(3,1fr);gap:32px}
+.wide{grid-template-columns:1.35fr 1fr}
+.title{background:var(--soft);justify-content:center}
+.title h2{font-size:62px;line-height:1.12;margin-bottom:22px}
+.title .wk{font-size:30px;color:var(--acc);font-weight:700;margin-bottom:10px}
+.title .dt{font-size:23px;color:var(--mut)}
+.section{background:#e3eeeb;justify-content:center}
+.section .body{flex:none}
+.section h2{font-size:54px}
+.section p{font-size:27px;color:var(--mut);max-width:900px}
+.activity{background:#fdf6f2}
+.activity .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc2);color:var(--acc2);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
+.activity h2{padding-right:170px}
+.activity li::marker{color:var(--acc2)}
+.big{font-size:36px;line-height:1.4}
+.mut{color:var(--mut)}
+.good{font-weight:700;color:var(--acc)}
+.bad{font-weight:700;color:var(--acc2)}
+.cap{font-size:18px;color:var(--mut)}
+code{font-family:Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);padding:.05em .25em}
+pre{font-size:21px;line-height:1.45;background:var(--soft);padding:16px 20px;margin:0 0 14px;white-space:pre-wrap}
+pre code{background:none;padding:0;font-size:1em}
+svg text{font-family:var(--font)}
+#notes{display:none;position:fixed;left:0;right:0;bottom:0;max-height:38%;overflow:auto;background:#1e2a2a;color:#fff;font-size:19px;line-height:1.55;padding:16px 26px;z-index:9}
+#notes.on{display:block}
+#nav{position:fixed;right:12px;bottom:10px;z-index:8;opacity:.25}
+#nav:hover,#nav:focus-within{opacity:1}
+@media(hover:none){#nav{opacity:.9}}
+#nav button{font:16px var(--font);min-width:44px;height:36px;border:1px solid #89958f;background:#fff;border-radius:3px;cursor:pointer}
+.phone{zoom:1.32;width:270px;border:2px solid #33413f;border-radius:14px;padding:16px 14px;font-size:15px;line-height:1.4;background:#fff;color:#1f2933;min-height:370px}
+.phone.sm{min-height:0}
+.phone h4{font-size:19px;line-height:1.3;margin:0 0 8px}
+.phone p{margin:0 0 8px}
+.m-num{font-size:46px;line-height:1.1;font-weight:700}
+.m-in{border:1px solid #7b8794;border-radius:3px;padding:7px 9px;margin:3px 0 10px;background:#fff}
+.m-btn{background:#1f7a6d;color:#fff;text-align:center;padding:10px;border-radius:3px;font-weight:700;margin:6px 0}
+.m-btn.alt{background:#fff;color:#1f2933;border:1px solid #7b8794}
+.m-row{display:flex;justify-content:space-between;border-bottom:1px solid #d5dce0;padding:8px 0}
+.m-err{color:#a61b1b;font-size:14px;margin:-6px 0 10px}
+.pair{display:flex;gap:44px;align-items:flex-start}
+.pair>div{flex:none}
+.pair>.txt{flex:1}
+figure{margin:6px 0 0}
+figure+ul{margin-top:18px}
+figure svg{display:block}
+figcaption{font-size:20px;line-height:1.4;margin-top:8px}
+figcaption .src{color:var(--mut)}
+.refs .body{font-size:20px;line-height:1.42}
+.refs li{overflow-wrap:anywhere;margin-bottom:12px}
+.fc{display:block;font-size:20px;line-height:1.4;margin-top:12px}
+.cell p{margin:0}
+.demo{display:flex;flex-direction:column;justify-content:center;background:var(--soft);padding:10px 16px;font-size:18px;line-height:1.35}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 20px}
+.gal .demo{height:92px}
+.gal p{font-size:18px;line-height:1.35;margin-top:5px}
+.u-btn{background:var(--acc);color:#fff;font-weight:700;text-align:center;padding:7px 10px;border-radius:3px}
+.u-btn.alt{background:#fff;color:var(--ink);border:1px solid #7b8784}
+.u-btn.off{background:#dde3e1;color:#55645f}
+.u-lab{font-size:17px;margin-bottom:3px}
+.u-in{border:1px solid #7b8784;border-radius:3px;background:#fff;padding:5px 10px}
+.u-sel{position:relative}
+.u-sel::after{content:"";position:absolute;right:12px;top:11px;width:8px;height:8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.u-opt{display:flex;align-items:center;gap:10px;margin:3px 0}
+.u-ck,.u-ra{width:20px;height:20px;border:2px solid #55645f;background:#fff;display:flex;align-items:center;justify-content:center;border-radius:3px}
+.u-ck.on{background:var(--acc);border-color:var(--acc)}
+.u-ra{border-radius:50%}
+.u-ra.on{border:6px solid var(--acc)}
+.u-row{display:flex;justify-content:space-between;align-items:center}
+.u-row.ln{border-bottom:1px solid var(--line);padding:4px 0}
+.u-sw{width:46px;height:26px;border-radius:13px;background:var(--acc);position:relative}
+.u-sw::after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.u-tabs{display:flex;border-bottom:1px solid #7b8784}
+.u-tabs>*{padding:6px 14px}
+.u-tabs b{border-bottom:4px solid var(--acc)}
+.u-bar{height:12px;background:#cbd5d2;border-radius:3px;overflow:hidden}
+.u-bar i{display:block;height:100%;width:70%;background:var(--acc)}
+.u-toast{display:flex;justify-content:space-between;background:var(--ink);color:#fff;padding:9px 14px;border-radius:3px}
+.u-dlg{border:1px solid #7b8784;background:#fff;border-radius:3px;padding:7px 12px;font-size:17px}
+.u-dlg div{display:flex;justify-content:flex-end;gap:18px;margin-top:5px;color:var(--acc);font-weight:700}
+.u-dlg .d{color:var(--acc2)}
+.u-nav{display:flex;justify-content:space-between;background:#fff;border-top:2px solid #7b8784;padding:9px 12px;font-size:17px}
+.u-nav b{color:var(--acc)}
+.u-num{font-size:30px;font-weight:700;line-height:1.15}
+.u-ban{background:#a8431f;color:#fff;padding:8px;font-weight:700}
+.u-err{color:#a61b1b}
+.heu{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.heu h5{font-size:20px;line-height:1.25;margin:0 0 5px;height:50px}
+.heu p{font-size:18px;line-height:1.3;color:var(--mut);height:49px}
+.no,.yes{font-size:18px;line-height:1.35;border:2px solid var(--acc2);border-radius:3px;padding:8px 10px;height:162px;margin-top:10px}
+.yes{border-color:var(--acc)}
+.no em,.yes em{display:block;font-style:normal;font-weight:700;color:var(--acc2);margin-bottom:5px}
+.yes em{color:var(--acc)}
+.no .u-btn,.yes .u-btn{margin-top:7px}
+.ai3{display:grid;grid-template-columns:1fr 330px 1fr;gap:40px}
+.ai3 h3{font-size:25px}
+.phone.ai{zoom:1.18;width:280px;min-height:0;font-size:14px}
+.hero{background:linear-gradient(120deg,#6d3bd1,#b04fd8);color:#fff;padding:16px 12px;text-align:center;width:100%}
+.hero b{display:block;font-size:1.25em;line-height:1.3}
+.hero span{display:inline-block;background:#fff;color:#4b2596;padding:4px 14px;border-radius:14px;margin-top:9px;font-weight:700}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+.trio div{border:1px solid var(--line);border-radius:8px;padding:8px 5px;text-align:center;font-size:12px;line-height:1.35}
+.trio b{display:block;font-size:14px}
+.vote{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 26px}
+.vote .demo{height:170px;background:#fff;border:1px solid var(--line);font-size:22px;overflow:hidden}
+.vote p{font-size:22px;line-height:1.35;margin-top:7px}
+.sh{display:flex;gap:16px}
+.sh span{flex:1;text-align:center;padding:26px 6px;border-radius:18px;box-shadow:0 5px 14px rgba(0,0,0,.28)}
+.kb{width:230px;height:170px;margin:0 auto;border:solid #33413f;border-width:0 2px;padding:10px 12px 0;position:relative;font-size:18px}
+.kb .u-btn{margin-top:8px}
+.kb .keys{position:absolute;left:0;right:0;bottom:-10px;height:84px;background:#cfd6d4;display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding:7px}
+.kb .keys i{background:#fff;border-radius:3px}
+.m3{--md-ref-typeface-plain:var(--font);--md-ref-typeface-brand:var(--font);--md-list-item-one-line-container-height:42px;--md-list-container-color:transparent;--md-list-item-leading-space:4px;--md-list-item-trailing-space:4px;--md-list-item-top-space:6px;--md-list-item-bottom-space:6px}
+.gal.m3,.heu.m3,.ui3{--md-filled-button-label-text-size:17px;--md-outlined-button-label-text-size:17px;--md-text-button-label-text-size:17px;--md-primary-tab-label-text-size:18px;--md-filter-chip-label-text-size:17px;--md-outlined-text-field-input-text-size:19px;--md-outlined-text-field-label-text-size:18px;--md-outlined-text-field-label-text-populated-size:15px;--md-outlined-select-text-field-input-text-size:19px;--md-outlined-select-text-field-label-text-size:18px;--md-outlined-select-text-field-label-text-populated-size:15px;--md-navigation-bar-label-text-size:15px;}
+.m3 md-list{padding:0;min-width:0}
+.m3 md-list-item{border-bottom:1px solid var(--line)}
+.m3 md-outlined-text-field,.m3 md-outlined-select{width:100%;min-width:0;--md-outlined-text-field-top-space:10px;--md-outlined-text-field-bottom-space:10px;--md-outlined-field-top-space:10px;--md-outlined-field-bottom-space:10px}
+.gal.m3{gap:10px 20px}
+.gal.m3 .demo{height:104px;background:#fef7ff;border:1px solid var(--line);padding:8px 16px}
+.gal.m3 .u-opt{gap:12px;margin:6px 0}
+.gal.m3 md-tabs{--md-primary-tab-container-color:transparent}
+.gal.m3 md-navigation-bar{--md-navigation-bar-container-color:transparent;--md-navigation-bar-container-height:80px}
+.gal.m3 md-dialog{max-width:420px}
+.heu.m3 md-filled-button,.heu.m3 md-outlined-button{width:100%;margin-top:7px;--md-filled-button-leading-space:8px;--md-filled-button-trailing-space:8px;--md-outlined-button-leading-space:8px;--md-outlined-button-trailing-space:8px}
+.heu.m3 md-outlined-text-field{margin-top:8px}
+.phone .m3 md-filled-button,.phone.m3 md-filled-button,.phone.m3 md-outlined-button,.phone.m3 md-text-button{width:100%;margin-top:12px}
+.m3.form md-outlined-text-field,.phone.m3 md-outlined-text-field{margin:9px 0 3px}
+.m3{--md-list-item-two-line-container-height:54px}
+.m3 md-navigation-bar{--md-navigation-bar-container-color:transparent;--md-navigation-bar-container-height:80px}
+.m3 md-tabs{--md-primary-tab-container-color:transparent}
+.m3 md-list-item [slot=end]{white-space:nowrap}
+.gray{--md-sys-color-primary:#1e2a2a;--md-sys-color-outline:#1e2a2a}
+.scr{border:2px solid #33413f;border-radius:8px;padding:12px 14px;background:#fff;font-size:18px;line-height:1.35}
+.scr md-filled-button,.scr md-outlined-button{width:100%}
+.navx{display:grid;grid-template-columns:1fr 460px 1fr;gap:26px;align-items:center;font-size:20px;line-height:1.35}
+.navx>:first-child{text-align:right}
+.navx .scr{padding:4px 10px 0}
+.navx .top{display:flex;align-items:center;gap:70px;font-size:21px;border-bottom:1px solid var(--line)}
+.navx .top md-text-button{width:auto;margin:0}
+.lg{--md-list-item-one-line-container-height:60px;--md-list-item-label-text-size:26px;font-size:26px;margin-bottom:16px}
+.lg [slot=end]{font-size:26px}
+.short{min-height:0}
+.wide3{display:grid;grid-template-columns:135px 1fr 215px;border:2px solid #33413f;border-radius:4px;font-size:18px;line-height:1.35;height:380px}
+.wide3>div{padding:16px 14px;border-right:1px solid var(--line)}
+.wide3>:last-child{border:0}
+.wide3 .side{background:#fef7ff}
+.wide3 h4{font-size:24px;margin:0 0 10px}
+.wide3 p{margin:0 0 8px}
+.wide3 md-filled-button{width:100%;margin-top:10px}
+.wide3 .side md-list-item:nth-child(2){background:#e8def8;border-radius:4px}
+.q4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.q4 h5{font-size:21px;margin:0 0 8px;text-align:center}
+.q4>.cell>p{font-size:19px;line-height:1.4;text-align:center}
+.q4 .scr{height:282px;margin-bottom:8px}
+.q4 .scr p{margin:0 0 6px}
+.q4 .scr.mid{display:flex;justify-content:center;align-items:center}
+.q4 .scr md-filled-button,.q4 .scr md-outlined-button{margin-top:14px}
+.q4 .n{font-size:38px;font-weight:700;line-height:1.2}
+.tst .scr{height:176px}
+.ring{outline:3px solid #625b71;outline-offset:3px;border-radius:24px;margin-top:14px}
+.ring md-filled-button{margin:0!important;display:flex}
+.sr{display:flex;align-items:center;gap:12px;margin:12px 0 18px}
+.zm{font-size:36px;font-weight:700;white-space:nowrap;overflow:hidden;margin:14px -14px 14px 0}
+.gs{filter:grayscale(1)}
+.dt2{width:22px;height:22px;border-radius:50%}
+.sts .scr{height:236px}
+.sts .mt{margin:18px 0 12px}
+.sk{height:26px;background:#e6e0e9;margin:12px 0}
+.autox{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:4px}
+.autox>div{display:flex;flex-direction:column;align-items:flex-start;gap:9px;font-size:20px}
+.autox .fix{width:150px}
+.q3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 30px;margin-bottom:20px}
+.q3 .scr{height:110px;display:flex;align-items:center;justify-content:center;padding:12px 40px}
+.q3 .scr>*{margin:0;flex:1}
+.q3 .cell p{font-size:21px;margin-top:5px;text-align:center}
+.st{margin-bottom:12px}
+.st .scr{height:84px}
+.q3 md-circular-progress{--md-circular-progress-size:26px}
+.dir{min-height:270px}
+.anat{position:relative;height:252px}
+.anat svg{position:absolute;left:0;top:0}
+.anat .row{position:absolute;left:300px;top:90px;width:530px;height:110px;border:2px solid var(--ink);background:#fff;--md-list-item-two-line-container-height:106px;--md-list-item-label-text-size:26px;--md-list-item-supporting-text-size:20px;--md-list-item-leading-space:22px;--md-list-item-trailing-space:22px}
+.anat .row [slot=end]{text-align:right;font-size:18px;line-height:1.5}
+.anat .row b{font-size:26px;color:var(--acc)}
+.anat md-list-item{border:0}
+@media print{
+@page{size:1280px 720px;margin:0}
+html,body{overflow:visible;height:auto;background:#fff}
+body{position:static}
+#stage{position:static;transform:none!important;height:auto}
+.slide{display:flex;position:relative;inset:auto;height:720px;width:1280px;break-after:page}
+#nav,#notes{display:none!important}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head><body><main id="stage"><section class="slide title"><div class="wk">Week 2</div><h2>User Research and Data Ethics</h2><div class="dt">Section 02: Mon 11 Jan 2027, Section 01: Wed 13 Jan 2027</div><div class="dt">15031003 User Interface and User Experience Design, Semester 2/2569<br>Dr. Prasara Jakkaew, School of Applied Digital Technology, Mae Fah Luang University</div></section><section class="slide "><h2>Today</h2><div class="body"><div class="two">
+<section id="lecture" class="col">
+<h3>Lecture</h3>
+<ol type="1">
+<li>What research can and cannot tell us</li>
+<li>Choosing a method</li>
+<li>Asking good questions</li>
+<li>Running an interview</li>
+<li>Consent, privacy, and PDPA</li>
+</ol>
+</section>
+<section id="after-today-you-can" class="col">
+<h3>After today you can</h3>
+<ul>
+<li>Choose a research method for a question</li>
+<li>Repair a leading question</li>
+<li>Explain to a participant what will happen to their data</li>
+</ul>
+<p><strong>Lab:</strong> write an interview guide and a consent statement, then practice</p>
+</section>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>2</span></div></section><section class="slide "><h2>You are not the user</h2><div class="body"><div class="two">
+<section id="what-the-team-believed" class="col">
+<h3>What the team believed</h3>
+<p>"Students want to book a machine in advance."</p>
+</section>
+<section id="what-students-said" class="col">
+<h3>What students said</h3>
+<p>"I decide when I see my basket is full. I never plan it." (P2)</p>
+</section>
+</div>
+<p>If this team had not asked, they would have built a booking system that nobody opens.</p>
+<p>Research does not slow the project down. It stops you from building the wrong thing.</p>
+<p><span class="cap">Fictional example</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>3</span></div></section><section class="slide "><h2>Start with a research question, not an interview question</h2><div class="body"><table>
+<thead>
+<tr>
+<th></th>
+<th>Research question</th>
+<th>Interview question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who answers it</td>
+<td>Your team, after studying the evidence</td>
+<td>One participant, from their own life</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>How do students decide when to do laundry?</td>
+<td>"Tell me about the last time you did your laundry."</td>
+</tr>
+<tr>
+<td>How many</td>
+<td>2 to 3 for the project</td>
+<td>8 to 12 in one guide</td>
+</tr>
+</tbody>
+</table>
+<p>Do not ask the participant your research question. They do not know the pattern. They only know their own story.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>4</span></div></section><section class="slide small"><h2>Choose the method that fits the question</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Good for</th>
+<th>Weak for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interview</td>
+<td>Reasons, feelings, past events</td>
+<td>How many people do something</td>
+</tr>
+<tr>
+<td>Observation</td>
+<td>What people really do</td>
+<td>Why they do it</td>
+</tr>
+<tr>
+<td>Questionnaire</td>
+<td>Counting answers you already understand</td>
+<td>Discovering something new</td>
+</tr>
+<tr>
+<td>Existing data</td>
+<td>Patterns over time</td>
+<td>Reasons</td>
+</tr>
+<tr>
+<td>Usability test</td>
+<td>Problems in a design you have</td>
+<td>Whether people need it at all</td>
+</tr>
+</tbody>
+</table>
+<p><strong>In this course:</strong> interview at least 3 people, and observe if you can. Use a questionnaire only after you know what to ask.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>5</span></div></section><section class="slide "><h2>Where each method sits</h2><div class="body"><figure>
+<svg viewBox="0 0 1130 342" width="1130" height="342" role="img" aria-label="Map of research methods: say or do, why or how many">
+<path d="M565 14L565 316" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><path d="M150 165L980 165" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="565" y="334" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">How many people, how much</text><text x="140" y="171" font-size="18" text-anchor="end" fill="#55645f" font-weight="400">What people say</text><text x="990" y="171" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">What people do</text><text x="580" y="24" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Why, and how to repair it</text><circle cx="210" cy="58" r="9" fill="#1f7a6d"/><text x="230" y="65" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">Interview</text><text x="390" y="65" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Week 2</text><circle cx="240" cy="108" r="9" fill="#1f7a6d"/><text x="260" y="115" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">Card sort</text><text x="420" y="115" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Week 5</text><circle cx="640" cy="52" r="9" fill="#1f7a6d"/><text x="660" y="59" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">Observation</text><text x="820" y="59" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Week 2</text><circle cx="700" cy="106" r="9" fill="#1f7a6d"/><text x="720" y="113" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">Usability test</text><text x="880" y="113" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Week 12</text><circle cx="230" cy="222" r="9" fill="#7b8784"/><text x="250" y="229" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">Questionnaire</text><text x="410" y="229" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">after interviews</text><circle cx="690" cy="222" r="9" fill="#7b8784"/><text x="710" y="229" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">Usage data</text><text x="870" y="229" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">after launch</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> left is what people tell you, right is what you see them do. The top explains why, the bottom counts. We work mostly in the top half. <span class="src">Based on Rohrer, Nielsen Norman Group.</span>
+</figcaption>
+</figure>
+<ul>
+<li>Good projects use <strong>both sides</strong>: ask people, and also watch them.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>6</span></div></section><section class="slide "><h2>What people say and what people do can differ</h2><div class="body"><div class="two">
+<section id="said" class="col">
+<h3>Said</h3>
+<p>"I always check the notice board first."</p>
+</section>
+<section id="did" class="col">
+<h3>Did</h3>
+<p>Walked past the board and opened LINE to ask a friend.</p>
+</section>
+</div>
+<p>Neither one is a lie. People describe what they usually mean to do.</p>
+<p><strong>So:</strong> ask about the last real event, ask them to show you, and look at the place where it happens.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>7</span></div></section><section class="slide section"><h2>Asking good questions</h2><div class="body"><p>The answer you get depends on the question you ask.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>8</span></div></section><section class="slide "><h2>A leading question already contains the answer</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Weak question</th>
+<th>Problem</th>
+<th>Better question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"The booking page is confusing, right?"</td>
+<td>Tells them what to say</td>
+<td>"Tell me about the last time you used the booking page."</td>
+</tr>
+<tr>
+<td>"Would you use an app that shows free machines?"</td>
+<td>People say yes to be kind</td>
+<td>"What did you do the last time all the machines were busy?"</td>
+</tr>
+<tr>
+<td>"How often do you do laundry and is it expensive?"</td>
+<td>Two questions at once</td>
+<td>Ask one, then the other</td>
+</tr>
+<tr>
+<td>"Do you like doing laundry?"</td>
+<td>Yes or no, and nothing more</td>
+<td>"What part of laundry takes the most effort? Why?"</td>
+</tr>
+</tbody>
+</table></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>9</span></div></section><section class="slide "><h2>Ask about the past, not the future</h2><div class="body"><div class="big">
+<p>"Would you use it?" collects <strong>politeness</strong>.</p>
+<p>"What did you do last time?" collects <strong>evidence</strong>.</p>
+</div>
+<p>People are poor at predicting what they will do. They are much better at describing something that happened last week.</p>
+<figure>
+<svg viewBox="0 0 1130 192" width="1130" height="192" role="img" aria-label="A time line: past events give evidence, the future gives guesses">
+<path d="M40 90L1090 90" stroke="#7b8784" stroke-width="3" fill="none" stroke-dasharray="none"/><path d="M1070 90L1095.0 90.0" stroke="#7b8784" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="1105,90 1092.0,97.0 1092.0,83.0" fill="#7b8784"/><rect x="120" y="40" width="400" height="100" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><rect x="700" y="40" width="340" height="100" rx="0" fill="#fff" stroke="#a8431f" stroke-width="2" stroke-dasharray="7 6"/><text x="320" y="82" font-size="23" text-anchor="middle" fill="#1e2a2a" font-weight="700">Last Sunday</text><text x="320" y="112" font-size="20" text-anchor="middle" fill="#55645f" font-weight="400">"I waited 40 minutes."</text><text x="870" y="82" font-size="23" text-anchor="middle" fill="#1e2a2a" font-weight="700">Someday</text><text x="870" y="112" font-size="20" text-anchor="middle" fill="#55645f" font-weight="400">"Yes, I would use it."</text><path d="M610 24V156" stroke="#1e2a2a" stroke-width="3"/><text x="610" y="178" font-size="20" text-anchor="middle" fill="#1e2a2a" font-weight="700">Today</text><text x="320" y="172" font-size="19" text-anchor="middle" fill="#1f7a6d" font-weight="400">Happened: you can ask for details</text><text x="870" y="172" font-size="19" text-anchor="middle" fill="#a8431f" font-weight="400">A guess: no details exist</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> stay on the left of today. A past event has a place, a time, and a result. A future event has only good intentions. <span class="src">See Portigal, 2013.</span>
+</figcaption>
+</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>10</span></div></section><section class="slide "><h2>Three follow-up questions that always help</h2><div class="body"><ol type="1">
+<li><strong>"Can you tell me more about that?"</strong> when the answer is short</li>
+<li><strong>"What happened next?"</strong> when the story jumps</li>
+<li><strong>"Why was that important to you?"</strong> when you hear a feeling</li>
+</ol>
+<p>Then the hardest skill: <strong>stay silent for five seconds.</strong> Most people continue, and what comes next is often the best part.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>11</span></div></section><section class="slide activity"><div class="time">15 minutes</div><h2>Role play: good and bad interviews</h2><div class="body"><p>Work in groups of three: <strong>interviewer, participant, observer</strong>. Topic: "the last time you ate on campus".</p>
+<ul>
+<li><strong>Round 1 (3 min):</strong> the interviewer asks only leading and yes-or-no questions.</li>
+<li><strong>Round 2 (4 min):</strong> change roles. Ask about the past, use follow-ups, and stay silent.</li>
+<li><strong>Observer:</strong> count how many seconds the participant talks in each round.</li>
+<li><strong>Discuss (5 min):</strong> what did you learn in round 2 that you did not learn in round 1?</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>12</span></div></section><section class="slide small"><h2>A 30-minute interview has a shape</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Time</th>
+<th>What you do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opening</td>
+<td>3 min</td>
+<td>Introduce yourselves, explain the purpose, ask for consent</td>
+</tr>
+<tr>
+<td>Warm-up</td>
+<td>4 min</td>
+<td>Easy facts: "How long have you lived here?"</td>
+</tr>
+<tr>
+<td>Main stories</td>
+<td>16 min</td>
+<td>"Tell me about the last time..." with follow-ups</td>
+</tr>
+<tr>
+<td>Show me</td>
+<td>4 min</td>
+<td>Ask them to show the place, the app, or the notes they use</td>
+</tr>
+<tr>
+<td>Closing</td>
+<td>3 min</td>
+<td>"What did I not ask that I should have?" Thank them</td>
+</tr>
+</tbody>
+</table>
+<p>One person asks. One person writes. <strong>Do not show your idea</strong>, or they will talk about your idea instead of their life.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>13</span></div></section><section class="slide "><h2>Write what you heard, not what you think</h2><div class="body"><table>
+<thead>
+<tr>
+<th>Note</th>
+<th>Type</th>
+<th>Keep as evidence?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"I went down three times last night. All full." (P1)</td>
+<td>Quote</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>P2 looked at the room from the stairs and turned back</td>
+<td>Observation</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>P1 is lazy</td>
+<td>Judgment</td>
+<td>No</td>
+</tr>
+<tr>
+<td>P3 needs an app</td>
+<td>Your solution</td>
+<td>No</td>
+</tr>
+<tr>
+<td>P3 seemed annoyed when talking about the queue</td>
+<td>Interpretation</td>
+<td>Yes, but mark it as yours</td>
+</tr>
+</tbody>
+</table>
+<p>Complete your notes <strong>within one hour</strong>. After one day, you remember your opinion better than their words.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>14</span></div></section><section class="slide section"><h2>Data ethics and privacy</h2><div class="body"><p>People give you their time and their stories. You are responsible for both.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>15</span></div></section><section class="slide "><h2>Before anyone answers, they must know six things</h2><div class="body"><div class="two">
+<div class="col">
+<ol type="1">
+<li><strong>Who</strong> you are, and which course this is for</li>
+<li><strong>Why</strong> you are asking</li>
+<li><strong>What</strong> you will record: notes, voice, photos</li>
+</ol>
+</div>
+<div class="col">
+<ol start="4" type="1">
+<li><strong>How</strong> you keep it, who sees it (also classmates or an AI tool), and when you delete it</li>
+<li>Taking part is <strong>voluntary</strong></li>
+<li>They can <strong>skip a question or stop</strong> at any time, without giving a reason</li>
+</ol>
+</div>
+</div>
+<p>Consent is a <strong>decision by the participant</strong>, not a signature that you collect. If they say no to recording, take notes by hand.</p>
+<figure>
+<svg viewBox="0 0 1130 148" width="1130" height="148" role="img" aria-label="Notes go to the repository after names are removed; recordings are deleted">
+<rect x="10" y="30" width="210" height="84" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="115.0" y="67.8" font-size="21" text-anchor="middle" fill="#1e2a2a" font-weight="700">Conversation</text><text x="115.0" y="90.8" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">consent first</text><rect x="320" y="6" width="220" height="60" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="430.0" y="43.0" font-size="20" text-anchor="middle" fill="#1e2a2a" font-weight="700">Notes: P1, P2</text><rect x="320" y="82" width="220" height="60" rx="0" fill="#fff" stroke="#a8431f" stroke-width="2" stroke-dasharray="7 6"/><text x="430.0" y="119.0" font-size="20" text-anchor="middle" fill="#1e2a2a" font-weight="700">Recording</text><rect x="640" y="6" width="230" height="60" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="755.0" y="43.0" font-size="20" text-anchor="middle" fill="#1e2a2a" font-weight="700">Remove names</text><rect x="960" y="6" width="160" height="60" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="1040.0" y="43.0" font-size="20" text-anchor="middle" fill="#1e2a2a" font-weight="700">Repository</text><rect x="640" y="82" width="230" height="60" rx="0" fill="#fff" stroke="#a8431f" stroke-width="2" stroke-dasharray="none"/><text x="755.0" y="119.0" font-size="20" text-anchor="middle" fill="#1e2a2a" font-weight="700">Delete by the date</text><path d="M220 60L308.3 38.4" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="318,36 307.0,45.9 303.7,32.3" fill="#1f7a6d"/><path d="M220 86L308.3 109.4" stroke="#a8431f" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="318,112 303.6,115.4 307.2,101.9" fill="#a8431f"/><path d="M540 36L628.0 36.0" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="638,36 625.0,43.0 625.0,29.0" fill="#1f7a6d"/><path d="M870 36L948.0 36.0" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="958,36 945.0,43.0 945.0,29.0" fill="#1f7a6d"/><path d="M540 112L628.0 112.0" stroke="#a8431f" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="638,112 625.0,119.0 625.0,105.0" fill="#a8431f"/><text x="1040" y="118" font-size="18" text-anchor="middle" fill="#a8431f" font-weight="400">Never uploaded</text>
+</svg>
+<figcaption>
+<b>How to read it:</b> only the upper path reaches GitHub. The recording takes the lower path and ends there.
+</figcaption>
+</figure></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>16</span></div></section><section class="slide "><h2>PDPA in one page for this project</h2><div class="body"><p>The Personal Data Protection Act B.E. 2562 protects data that can identify a living person.</p>
+<table>
+<thead>
+<tr>
+<th>Collect</th>
+<th>Do not collect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Year of study, floor, experience</td>
+<td>Full name, student ID, phone number, face</td>
+</tr>
+<tr>
+<td>A code: P1, P2, P3</td>
+<td>A list that links codes to names inside the repository</td>
+</tr>
+<tr>
+<td>Only what your research question needs</td>
+<td>Health, religion, politics, or other sensitive data</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Keep recordings <strong>outside GitHub</strong>, and delete them after you finish the notes.</li>
+<li>Never paste an interview that contains personal data into an AI tool. Remove it first.</li>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>17</span></div></section><section class="slide activity"><div class="time">8 minutes</div><h2>What is wrong here?</h2><div class="body"><p>A team interviews a friend in a cafeteria.</p>
+<ul>
+<li>They start recording, and then say, "By the way, we are recording."</li>
+<li>The friend mentions that a roommate takes medicine that makes the clothes smell.</li>
+<li>The team writes: "Nok, room 412, roommate has a health problem."</li>
+<li>They upload the voice file to the team repository "so everyone can listen".</li>
+<li>They paste the whole text into a chatbot to get a summary.</li>
+</ul>
+<p>Find at least <strong>five</strong> problems. For each one, say what they should have done.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>18</span></div></section><section class="slide "><h2>AI in research: a helper, never a participant</h2><div class="body"><table>
+<thead>
+<tr>
+<th>You may</th>
+<th>You may not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ask for other wordings of a question</td>
+<td>Ask AI to pretend to be a student and interview it</td>
+</tr>
+<tr>
+<td>Check your guide for leading questions</td>
+<td>Use an invented quote as evidence</td>
+</tr>
+<tr>
+<td>Group anonymous notes, then check every group yourself</td>
+<td>Let AI decide what the finding is</td>
+</tr>
+</tbody>
+</table>
+<p>An AI answer sounds like a user because it has read many texts. It has never carried a laundry basket down four floors.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>19</span></div></section><section class="slide "><h2>Your work before Week 3</h2><div class="body"><ol type="1">
+<li>Interview <strong>at least 3 people</strong> outside your team.</li>
+<li>Write notes with codes P1, P2, P3 within one hour.</li>
+<li>Every member joins at least one interview, as interviewer or note taker.</li>
+<li>Bring all notes to class. Without notes, you cannot do the Week 3 lab.</li>
+</ol>
+<p><strong>Plan it today:</strong> who, when, where, and who asks.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>20</span></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
+<li>Research questions are for the team. Interview questions are for the participant.</li>
+<li>Ask about the last real event. Do not ask "Would you use it?"</li>
+<li>Separate what people said and did from what you think.</li>
+<li>Consent comes first. Collect less, use codes, delete recordings.</li>
+</ul>
+<h3 id="สรปภาษาไทย">สรุปภาษาไทย</h3>
+<p>ถามถึงเหตุการณ์จริงครั้งล่าสุด ไม่ถามชี้นำ และไม่ถามว่า "จะใช้ไหม" ก่อนเริ่มต้องบอกวัตถุประสงค์ สิ่งที่บันทึก การเก็บข้อมูล และสิทธิ์ในการหยุด ใช้รหัส P1, P2 แทนชื่อ และห้ามใช้ผู้ใช้ที่ AI แต่งขึ้นเป็นหลักฐาน</p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>21</span></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
+<li>Rohrer, C. (2022). When to use which user-experience research methods. Nielsen Norman Group. nngroup.com/articles/which-ux-research-methods <span class="mut">Used for: choosing a method.</span></li>
+<li>Portigal, S. (2013). Interviewing users: How to uncover compelling insights. ISBN 9781933820118 <span class="mut">Used for: interview questions and follow-ups.</span></li>
+<li>Rogers, Y., Sharp, H., &amp; Preece, J. (2023). Interaction design: Beyond human-computer interaction (6th ed.). ISBN 9781119901099 <span class="mut">Used for: data gathering.</span></li>
+<li>Thailand. Personal Data Protection Act B.E. 2562 (2019). <span class="mut">Used for: personal data and consent.</span></li>
+</ol>
+<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked on 23 December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 2</span><span>22</span></div></section></main><div id="nav"><button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
+  var s = [].slice.call(document.querySelectorAll('.slide')), i = 0;
+  var st = document.getElementById('stage');
+  function fit() {
+    var k = Math.min(document.documentElement.clientWidth / 1280, document.documentElement.clientHeight / 720);
+    st.style.transform = 'scale(' + k + ') translate(-50%,-50%)';
+  }
+  function go(j, keep) {
+    i = Math.max(0, Math.min(s.length - 1, j));
+    s.forEach(function (x, k) { x.classList.toggle('on', k === i); });
+    if (!keep) history.replaceState(null, '', '#' + (i + 1));
+  }
+  function fromHash() { go((parseInt(location.hash.slice(1)) || 1) - 1, 1); }
+  function full() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  }
+  addEventListener('resize', fit);
+  addEventListener('hashchange', fromHash);
+  addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    var g = e.target.tagName || '';
+    if (/^MD-/.test(g) && (k === ' ' || !/BUTTON|CHECKBOX|SWITCH|CHIP/.test(g))) return;
+    if (k === ' ' && g === 'BUTTON') return;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(i + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(i - 1); }
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(s.length - 1);
+    else if (k === 'f' || k === 'F') full();
+  });
+  // phones: swipe left or right (not while zoomed in)
+  var x0 = null, y0 = 0;
+  addEventListener('touchstart', function (e) {
+    x0 = e.touches.length === 1 && !(window.visualViewport && visualViewport.scale > 1.05) ? e.touches[0].clientX : null;
+    y0 = e.touches[0].clientY;
+  }, { passive: true });
+  addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) go(i + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  document.getElementById('pv').onclick = function () { go(i - 1); };
+  document.getElementById('nx').onclick = function () { go(i + 1); };
+  fit();
+  fromHash();
+})();
+</script></body></html>

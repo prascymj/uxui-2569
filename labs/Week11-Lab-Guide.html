@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 11 Lab Guide: Components and a Small Design System</title><style>body{max-width:840px;margin:0 auto;padding:28px 20px 72px;font:17px/1.65 "Sarabun","Noto Sans Thai","Sukhumvit Set","Helvetica Neue",Arial,sans-serif;color:#1e2a2a;background:#fff}
+h1{font-size:1.75rem;line-height:1.25;margin:.2em 0 .6em}
+h2{font-size:1.3rem;margin:2em 0 .5em;padding-top:.7em;border-top:1px solid #ccd5d2}
+h3{font-size:1.1rem;margin:1.6em 0 .4em}
+a{color:#1a675c}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.95rem}
+th,td{border-bottom:1px solid #ccd5d2;padding:.45em .8em .45em 0;text-align:left;vertical-align:top;overflow-wrap:break-word}
+th{border-bottom:2px solid #1e2a2a}
+thead th:empty{padding:0;border:0}
+blockquote{margin:1em 0;padding:.7em 1em;background:#f1f5f4}
+blockquote p{margin:0}
+blockquote p+p{margin-top:.6em}
+code{font:.88em Menlo,Consolas,monospace;background:#f1f5f4;padding:.05em .25em;overflow-wrap:anywhere}
+pre{background:#f1f5f4;padding:1em;white-space:pre-wrap}
+pre code{padding:0;background:none}
+ul.task-list{list-style:none;padding-left:.1em}
+@media(max-width:600px){table{display:block;overflow-x:auto}}
+@media print{
+body{max-width:none;padding:0;font-size:11pt}
+tr,pre,blockquote{break-inside:avoid}
+h2,h3{break-after:avoid}
+}
+</style></head><body><h1 id="week-11-lab-guide-components-and-a-small-design-system">Week 11 Lab Guide: Components and a Small Design System</h1>
+<blockquote>
+<p><strong>In short:</strong> Break your chosen screens into parts and merge the duplicates. Build at least 2 components with all their states, document them, and use them again on every screen.</p>
+<p><strong>สรุปภาษาไทย:</strong> แยกหน้าจอที่เลือกไว้ออกเป็นชิ้นส่วน รวมชิ้นที่ซ้ำกัน สร้าง component อย่างน้อย 2 ตัวให้ครบทุกสถานะ เขียนเอกสาร แล้วนำกลับไปใช้ในทุกหน้าจอ</p>
+</blockquote>
+<table>
+<tbody>
+<tr>
+<td>Date</td>
+<td>Section 02: Mon 22 Mar, Section 01: Wed 24 Mar 2027, 15:00 to 16:50, Room S1 302</td>
+</tr>
+<tr>
+<td>Work</td>
+<td>Team</td>
+</tr>
+<tr>
+<td>CLO</td>
+<td>CLO 2, CLO 3</td>
+</tr>
+<tr>
+<td>Bring</td>
+<td>Printed or exported main screens, <code>DESIGN.md</code>, Week 10 fixes</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Component inventory, two documented components, design system page</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schedule">Schedule</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Component inventory</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>2. Choose and merge</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>3. Build two components with all states</td>
+<td>40 min</td>
+</tr>
+<tr>
+<td>4. Document them</td>
+<td>25 min</td>
+</tr>
+<tr>
+<td>5. Use them again, check, and submit</td>
+<td>15 min</td>
+</tr>
+</tbody>
+</table>
+<h2 id="step-1-component-inventory">Step 1. Component inventory</h2>
+<ol type="1">
+<li>Put all screens of your chosen direction side by side.</li>
+<li>Circle every part: buttons, inputs, rows, labels, messages, navigation.</li>
+<li>Fill in the table:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Where it appears</th>
+<th>Times</th>
+<th>Versions</th>
+<th>Same job?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main button</td>
+<td>Home, details, pickup code</td>
+<td>5</td>
+<td>3 sizes, 2 colors</td>
+<td>Yes, merge</td>
+</tr>
+<tr>
+<td>Parcel row</td>
+<td>Home, list</td>
+<td>2</td>
+<td>1</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="step-2-choose-and-merge">Step 2. Choose and merge</h2>
+<ol type="1">
+<li>Merge versions that do the same job. Write <strong>one row in the decision log</strong> for each merge.</li>
+<li>Choose <strong>two components</strong> to build today. One must have <strong>data states</strong> (a list, a row, a form), not only a button.</li>
+</ol>
+<p>Choose the parts that appear most often or that caused problems in Week 10.</p>
+<h2 id="step-3-build-two-components-with-all-states">Step 3. Build two components with all states</h2>
+<p>Work in pairs, one component for each pair.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>States to build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Button</td>
+<td>Default, hover or pressed, focus, disabled, loading</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Empty, focus, filled, error, disabled</td>
+</tr>
+<tr>
+<td>List or row</td>
+<td>Loading, with data, empty, error, focus</td>
+</tr>
+</tbody>
+</table>
+<p>Rules:</p>
+<ul>
+<li>Use <strong>only your tokens</strong>. If you need a new value, add it to <code>DESIGN.md</code> with a reason first.</li>
+<li><strong>Figma:</strong> make a component with variants. Name the property <code>State</code>. Use auto layout.</li>
+<li><strong>HTML:</strong> put every state on one page, <code>design-system.html</code>, so that you can see them together.</li>
+<li>Test with the <strong>longest real Thai text</strong> and with a very short one.</li>
+<li>Status and errors must have text, not only color.</li>
+</ul>
+<h2 id="step-4-document-them">Step 4. Document them</h2>
+<p>Write in <code>DESIGN.md</code> section 4, one block for each component:</p>
+<pre class="text"><code>### [Name] (atom / molecule / organism)
+Purpose (with evidence code):
+Parts:
+Variants, and when to use each:
+States:
+Content rules (longest text, number and date format, empty and error text):
+Tokens used:
+Accessibility (role, name for a screen reader, keyboard, contrast, target size):
+Do:
+Don&#39;t:</code></pre>
+<p>Then do a <strong>stranger test</strong>: give the text to another team, without the picture. Can they say what the empty state shows? If not, your document has a gap.</p>
+<h2 id="step-5-use-them-again-check-and-submit">Step 5. Use them again, check, and submit</h2>
+<ol type="1">
+<li>Replace the old parts with the new components on <strong>every</strong> screen.</li>
+<li>Check that nothing changed by accident.</li>
+</ol>
+<ul class="task-list">
+<li><label><input type="checkbox" />Inventory table, with at least one merge in the decision log</label></li>
+<li><label><input type="checkbox" />Two components with all states</label></li>
+<li><label><input type="checkbox" /><code>DESIGN.md</code> section 4 for both components</label></li>
+<li><label><input type="checkbox" />Design system page (Figma page or <code>design-system.html</code>): tokens and components together</label></li>
+<li><label><input type="checkbox" />Main screens now use the components</label></li>
+</ul>
+<p>Each member commits the part that they built.</p>
+<h2 id="using-ai">Using AI</h2>
+<ul>
+<li><strong>Allowed:</strong> listing near duplicates; asking "Which states are missing?"; building a component from your written specification.</li>
+<li><strong>Not allowed:</strong> generating a full component library that your screens do not use.</li>
+<li><strong>Check:</strong> ask AI to list every value in its code that is not one of your tokens. The list should be empty.</li>
+</ul>
+<h2 id="before-week-12">Before Week 12</h2>
+<ul>
+<li>Finish the prototype so that a stranger can complete the <strong>main tasks without your help</strong>.</li>
+<li>Start to find <strong>5 people</strong> to test with. They should be like your persona and should not be in this class, if possible.</li>
+</ul>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>We found more than 20 parts</td>
+<td>Build only two today. List the others with a priority.</td>
+</tr>
+<tr>
+<td>Figma variants are confusing</td>
+<td>Make separate frames for the states first, then combine them.</td>
+</tr>
+<tr>
+<td>Changing one component broke a screen</td>
+<td>Good: now you know that the screen had its own rule. Decide whether the rule is needed.</td>
+</tr>
+</tbody>
+</table>
+</body></html>

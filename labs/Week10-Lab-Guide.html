@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 10 Lab Guide: Accessibility and Ethics Check</title><style>body{max-width:840px;margin:0 auto;padding:28px 20px 72px;font:17px/1.65 "Sarabun","Noto Sans Thai","Sukhumvit Set","Helvetica Neue",Arial,sans-serif;color:#1e2a2a;background:#fff}
+h1{font-size:1.75rem;line-height:1.25;margin:.2em 0 .6em}
+h2{font-size:1.3rem;margin:2em 0 .5em;padding-top:.7em;border-top:1px solid #ccd5d2}
+h3{font-size:1.1rem;margin:1.6em 0 .4em}
+a{color:#1a675c}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.95rem}
+th,td{border-bottom:1px solid #ccd5d2;padding:.45em .8em .45em 0;text-align:left;vertical-align:top;overflow-wrap:break-word}
+th{border-bottom:2px solid #1e2a2a}
+thead th:empty{padding:0;border:0}
+blockquote{margin:1em 0;padding:.7em 1em;background:#f1f5f4}
+blockquote p{margin:0}
+blockquote p+p{margin-top:.6em}
+code{font:.88em Menlo,Consolas,monospace;background:#f1f5f4;padding:.05em .25em;overflow-wrap:anywhere}
+pre{background:#f1f5f4;padding:1em;white-space:pre-wrap}
+pre code{padding:0;background:none}
+ul.task-list{list-style:none;padding-left:.1em}
+@media(max-width:600px){table{display:block;overflow-x:auto}}
+@media print{
+body{max-width:none;padding:0;font-size:11pt}
+tr,pre,blockquote{break-inside:avoid}
+h2,h3{break-after:avoid}
+}
+</style></head><body><h1 id="week-10-lab-guide-accessibility-and-ethics-check">Week 10 Lab Guide: Accessibility and Ethics Check</h1>
+<blockquote>
+<p><strong>In short:</strong> Test your own prototype in 4 ways: keyboard, screen reader, 200% zoom, and grayscale. Check for dark patterns and ask who is left out. Then fix the 3 most important problems, with before and after pictures.</p>
+<p><strong>สรุปภาษาไทย:</strong> ทดสอบ prototype ของทีมเองด้วย 4 วิธี (คีย์บอร์ด โปรแกรมอ่านจอ ขยาย 200% ขาวดำ) ตรวจ dark pattern และดูว่าใครถูกละเลย แล้วแก้ปัญหาที่สำคัญที่สุด 3 ข้อ พร้อมภาพก่อนและหลัง</p>
+</blockquote>
+<table>
+<tbody>
+<tr>
+<td>Date</td>
+<td>Section 02: Mon 15 Mar, Section 01: Wed 17 Mar 2027, 15:00 to 16:50, Room S1 302</td>
+</tr>
+<tr>
+<td>Work</td>
+<td>Team</td>
+</tr>
+<tr>
+<td>CLO</td>
+<td>CLO 2, CLO 4</td>
+</tr>
+<tr>
+<td>Bring</td>
+<td>Prototype with one complete task, laptop, phone, earphones</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Accessibility and ethics report, three fixes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schedule">Schedule</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Measure</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>2. Four manual tests</td>
+<td>35 min</td>
+</tr>
+<tr>
+<td>3. Ethics and equity check</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td>4. Fix the top three</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>5. Report and submit</td>
+<td>10 min</td>
+</tr>
+</tbody>
+</table>
+<p>Divide steps 1 to 3: two members measure while the others do the manual tests. Then share the results.</p>
+<h2 id="step-1-measure">Step 1. Measure</h2>
+<p>Save the <strong>old screens first</strong> as PNG. You need them for the before-and-after view.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Target</th>
+<th>Result</th>
+<th>Pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contrast of each text and background pair</td>
+<td>4.5:1, large text 3:1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Contrast of input borders and icons with meaning</td>
+<td>3:1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Size of touch targets</td>
+<td>44 x 44 px</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Visible label for every input</td>
+<td>100%</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Smallest text</td>
+<td>16 px for body text</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>HTML prototype:</strong> run Lighthouse (Accessibility) in Chrome DevTools, or axe DevTools.</li>
+<li><strong>Figma prototype:</strong> use a contrast plugin and read the size of each button.</li>
+</ul>
+<h2 id="step-2-four-manual-tests">Step 2. Four manual tests</h2>
+<p>Use <strong>one main task</strong> for all tests.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>How</th>
+<th>Look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keyboard only</td>
+<td>Tab, Shift+Tab, Enter, Space, Esc</td>
+<td>Can you see the focus? Can you finish? Can you leave a dialog?</td>
+</tr>
+<tr>
+<td>Screen reader</td>
+<td>VoiceOver on Mac or iPhone, TalkBack on Android, NVDA or Narrator on Windows. Close your eyes</td>
+<td>Does each control have a name? Is Thai text read in a Thai voice?</td>
+</tr>
+<tr>
+<td>Zoom</td>
+<td>Browser at 200%, then a window 320 px wide</td>
+<td>Is text cut off? Is there sideways scrolling?</td>
+</tr>
+<tr>
+<td>Grayscale</td>
+<td>Color filter in the phone or computer settings</td>
+<td>Can you still understand every status?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Useful keys</strong></p>
+<table>
+<thead>
+<tr>
+<th>Screen reader</th>
+<th>Start or stop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VoiceOver (Mac)</td>
+<td>Command + F5</td>
+</tr>
+<tr>
+<td>VoiceOver (iPhone), TalkBack (Android)</td>
+<td>Settings, Accessibility</td>
+</tr>
+<tr>
+<td>Narrator (Windows)</td>
+<td>Ctrl + Windows + Enter</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Team uses Figma only?</strong> Keyboard and screen reader support is limited in a Figma prototype. Instead, write for each control on the main screen: the <strong>order</strong> of focus, the <strong>role</strong> (button, link, input), and the <strong>name</strong> that a screen reader should say. Do the zoom and grayscale tests as usual.</p>
+<h2 id="step-3-ethics-and-equity-check">Step 3. Ethics and equity check</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Yes, no, or not sure</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is any choice selected for the user in advance?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Is "no" harder to see or press than "yes"?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Do we ask for data that the task does not need?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Is any message pressing or shaming the user?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Is leaving or deleting harder than joining?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Do we show numbers or urgency that we invented?</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Then complete: "The people who may not be able to use our design yet are ______, because ______."</p>
+<h2 id="step-4-fix-the-top-three">Step 4. Fix the top three</h2>
+<ol type="1">
+<li>Rate each problem: 4 cannot finish the task, 3 serious delay, 2 small delay, 1 appearance.</li>
+<li>Choose the three most important. A small problem that is easy to repair is not automatically important.</li>
+<li>Repair the <strong>cause</strong>. If a token fails, change the token, not one screen.</li>
+<li>Test again in the same way.</li>
+</ol>
+<h2 id="step-5-report-and-submit">Step 5. Report and submit</h2>
+<p>Create <code>docs/04-testing/a11y-report.md</code>:</p>
+<pre class="text"><code># Accessibility and ethics report
+Prototype and date:
+Tested by:
+
+## Results
+| No. | Test | Problem | Who is affected | Severity | WCAG or ethics | Fixed? |
+
+## Three fixes
+| Before (image) | After (image) | Tested again with | Result |
+
+## Not solved yet
+People who may be left out, and why:</code></pre>
+<ul class="task-list">
+<li><label><input type="checkbox" />Measurement table</label></li>
+<li><label><input type="checkbox" />Notes from the four manual tests, or the Figma alternative</label></li>
+<li><label><input type="checkbox" />Ethics and equity table</label></li>
+<li><label><input type="checkbox" />Three fixes with before and after images</label></li>
+<li><label><input type="checkbox" />Section "Not solved yet" is not empty</label></li>
+</ul>
+<p>Do not write "Our app is accessible". Write <strong>what you tested and what you found</strong>.</p>
+<h2 id="using-ai">Using AI</h2>
+<ul>
+<li><strong>Allowed:</strong> explaining a report from a tool, or suggesting repairs for one problem.</li>
+<li><strong>Not allowed:</strong> asking AI whether your design is accessible, and using the answer as the result.</li>
+</ul>
+<h2 id="before-week-11">Before Week 11</h2>
+<p>Finish the three fixes. Print or export your two or three main screens. You will cut them into components.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The screen reader does not stop talking</td>
+<td>Press the start keys again.</td>
+</tr>
+<tr>
+<td>Tab does not reach links in Safari</td>
+<td>Turn on the setting for using Tab to highlight each item, or use Chrome.</td>
+</tr>
+<tr>
+<td>Lighthouse gives 100</td>
+<td>Good, but do the manual tests. A tool cannot check whether the words make sense.</td>
+</tr>
+</tbody>
+</table>
+</body></html>
