@@ -74,8 +74,11 @@ h1,h2,h3,h4{font-family:var(--head);line-height:1.15;letter-spacing:-.012em;text
 .weeks .n{font:700 1.9rem/1 var(--head);letter-spacing:-.03em;color:var(--mut)}
 .weeks h4{font-size:1.16rem;margin:0;letter-spacing:-.005em;line-height:1.25}
 .weeks .acts{display:flex;gap:10px}
-.weeks .acts .go{min-width:88px}
-.weeks .acts .go:last-child{min-width:148px}
+.duo{display:inline-flex}
+.duo .go:first-child{border-radius:var(--r) 0 0 var(--r);flex:1}
+.duo .pdf{border-left:0;border-radius:0 var(--r) var(--r) 0;padding:6px 12px;font-weight:400}
+.weeks .acts .go:not(.pdf){min-width:88px}
+.weeks .acts>:last-child .go:not(.pdf),.weeks .acts>.go:last-child{min-width:140px}
 .dates{color:var(--mut);font-size:.98rem;margin:3px 0 0}
 .dates span+span::before{content:", "}
 .weeks .self .dates b,.weeks .exam h4{color:var(--mark)}
@@ -153,7 +156,7 @@ body{font-size:16.5px}
 #now .num{font-size:3.2rem}
 #now h2{font-size:1.3rem}
 #now .acts{grid-column:1/-1}
-#now .acts .go{flex:1}
+#now .acts>*{flex:1}
 .grow{gap:10px;margin-top:36px}
 .grow b{font-size:.84rem;margin-top:8px;letter-spacing:-.02em;overflow-wrap:anywhere}
 .grow span{font-size:.8rem;display:block;line-height:1.3}
@@ -163,7 +166,7 @@ body{font-size:16.5px}
 .seg legend{width:100%;padding:0 0 6px}
 .weeks li{grid-template-columns:2.4rem 1fr;gap:4px 12px}
 .weeks .n{align-self:start;font-size:1.6rem;padding-top:1px}
-.weeks .acts{grid-column:2;margin-top:8px}
+.weeks .acts{grid-column:2;margin-top:8px;flex-wrap:wrap}
 .weeks li.cur{margin:0 -12px;padding-left:12px;padding-right:12px}
 .read table:not(.facts){display:block;overflow-x:auto}
 .read table:not(.facts) :is(th,td):nth-child(n+3){min-width:9em}
@@ -176,10 +179,11 @@ body{font-size:16.5px}
 .top,.toc,.pn,.copy,.seg,#now,.skip,.acts{display:none!important}
 .doc{display:block;padding:0}.wrap{max-width:none;padding:0}.read{max-width:none}
 body{font-size:11pt}.phase header{position:static}
-tr,pre,blockquote,.weeks li{break-inside:avoid}h2,h3{break-after:avoid}
+tr,pre,blockquote,.weeks li,h2,h3{break-inside:avoid}h2,h3,thead,p:has(+pre),p:has(+table),p:has(+ul),p:has(+ol){break-after:avoid}
+.read h2{break-inside:avoid-page}.read ol{padding-left:2.2em}.read h2 .st{break-after:avoid}
 }
 </style></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap" aria-label="Course"><a class="home" href="index.html">UX/UI Design 15031003</a><a href="index.html">All weeks</a><a href="Course-Syllabus.html">Syllabus</a><a href="GitHub-Contribution-Rubric.html" aria-current="page">GitHub rubric</a></nav></header><div class="wrap doc"><nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><ol><li><a href="#1-scoring">1. Scoring</a></li><li><a href="#2-what-counts">2. What counts</a></li><li><a href="#3-rules">3. Rules</a></li><li><a href="#4-what-you-submit">4. What you submit</a></li><li><a href="#5-example">5. Example</a></li><li><a href="#6-check-your-own-active-weeks">6. Check your own active
-weeks</a></li></ol></details></nav><main class="read" id="main">
+weeks</a></li></ol></details><a class="go" href="GitHub-Contribution-Rubric.pdf" download="UXUI-GitHub-Contribution-Rubric.pdf" aria-label="Download PDF of this page">Download PDF</a></nav><main class="read" id="main">
 <h1 id="individual-github-contribution-rubric-10-points">Individual
 GitHub Contribution: Rubric (10 points)</h1>
 <p><strong>15031003 User Interface and User Experience Design, Semester
