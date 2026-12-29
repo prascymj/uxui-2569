@@ -1,0 +1,660 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Course Words: 15031003 UX/UI Design</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap"><style>/* Course website: home page and reading pages (labs, packs, syllabus, rubric). Slides use deck.css. */
+:root{
+--ink:#1b2624;--mut:#51605b;--line:#d3dbd8;--ink-line:#8c9a95;--band:#edf2f0;--acc:#1a675c;--acc-d:#114a42;--mark:#9c3d1b;--paper:#fff;
+--head:"Bricolage Grotesque","Sarabun","Noto Sans Thai","Helvetica Neue",Arial,sans-serif;
+--text:"Atkinson Hyperlegible Next","Sarabun","Noto Sans Thai","Helvetica Neue",Arial,sans-serif;
+--r:3px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--text)}
+a{color:var(--acc);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:2px}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.15;letter-spacing:-.012em;text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px;z-index:2}
+
+/* top bar */
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:0 28px;align-items:center;min-height:60px}
+.top a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}
+.top a:hover{text-decoration:underline}
+.top .home{font:700 1.05rem var(--head);margin-right:auto}
+.top a[aria-current]{color:var(--acc);font-weight:700}
+
+/* buttons */
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 18px;border:1px solid var(--acc);border-radius:var(--r);background:var(--paper);color:var(--acc);font-weight:600;text-decoration:none;white-space:nowrap}
+.go:hover{background:var(--acc);color:#fff}
+.go.main{background:var(--acc);color:#fff}
+.go.main:hover{background:var(--acc-d)}
+
+/* home: opening */
+.open{padding:56px 0 0}
+.open h1{font-size:clamp(2.3rem,5.6vw,4.1rem);font-weight:700;margin:0;max-width:15em;letter-spacing:-.03em;line-height:1.02}
+.open p{margin:18px 0 0;max-width:36em;font-size:1.15rem;color:var(--mut)}
+
+/* home: this week */
+#now{display:grid;grid-template-columns:auto 1fr auto;gap:8px 36px;align-items:center;margin:40px 0 0;padding:26px 32px;background:var(--band);border-radius:var(--r)}
+#now[hidden]{display:none}
+#now .when{font-weight:700;color:var(--acc)}
+#now .num{display:block;font:700 4.2rem/1 var(--head);letter-spacing:-.04em;color:var(--ink)}
+#now h2{font-size:1.65rem;margin:0 0 6px}
+#now .acts{display:flex;flex-wrap:wrap;gap:12px}
+#now .acts:empty{display:none}
+
+/* home: one screen grows up */
+.grow{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;margin:52px 0 0;padding:0;list-style:none}
+.grow a{display:block;color:inherit;text-decoration:none}
+.grow svg{display:block;width:100%;max-width:150px;height:auto}
+.grow b{display:block;margin-top:14px;font:700 1.1rem/1.2 var(--head)}
+.grow a:hover b{text-decoration:underline}
+.grow span{color:var(--mut);font-size:.95rem}
+.grow .cur b{color:var(--acc)}
+.grow .cur a::after{content:"";display:block;width:100%;max-width:150px;height:4px;background:var(--acc);margin-top:10px}
+
+/* home: weeks */
+.bar{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between;margin:76px 0 0;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.bar h2{font-size:2rem;margin:0}
+.seg{display:flex;align-items:center;gap:0;border:0;margin:0;padding:0}
+.seg legend{float:left;padding:0 14px 0 0;color:var(--mut)}
+.seg label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink-line);margin-left:-1px;cursor:pointer;white-space:nowrap}
+.seg label:first-of-type{border-radius:var(--r) 0 0 var(--r)}
+.seg label:last-of-type{border-radius:0 var(--r) var(--r) 0}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.seg label:has(:checked){background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
+.seg label:has(:focus-visible){outline:3px solid var(--acc);outline-offset:3px;z-index:1}
+.phase{display:grid;grid-template-columns:230px 1fr;gap:0 48px;padding:34px 0 10px;border-bottom:1px solid var(--line)}
+.phase header{position:sticky;top:24px;align-self:start;padding:14px 0 28px}
+.phase header h3{font-size:1.35rem;margin:0 0 6px}
+.phase header p{margin:0;color:var(--mut);font-size:.98rem;line-height:1.45}
+.weeks{list-style:none;margin:0;padding:0}
+.weeks li{display:grid;grid-template-columns:3.2rem 1fr auto;gap:2px 18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.weeks li:last-child{border-bottom:0}
+.weeks .n{font:700 1.9rem/1 var(--head);letter-spacing:-.03em;color:var(--mut)}
+.weeks h4{font-size:1.16rem;margin:0;letter-spacing:-.005em;line-height:1.25}
+.weeks .acts{display:flex;gap:10px}
+.duo{display:inline-flex}
+.duo .go:first-child{border-radius:var(--r) 0 0 var(--r);flex:1}
+.duo .pdf{border-left:0;border-radius:0 var(--r) var(--r) 0;padding:6px 12px;font-weight:400}
+.weeks .acts .go:not(.pdf){min-width:88px}
+.weeks .acts>:last-child .go:not(.pdf),.weeks .acts>.go:last-child{min-width:140px}
+.dates{color:var(--mut);font-size:.98rem;margin:3px 0 0}
+.dates span+span::before{content:", "}
+.weeks .self .dates b,.weeks .exam h4{color:var(--mark)}
+.weeks li.cur{background:var(--band);margin:0 -18px;padding-left:18px;padding-right:18px;border-radius:var(--r);border-bottom-color:transparent}
+.weeks li.cur .n{color:var(--acc)}
+.tag{display:inline-block;margin-left:10px;padding:1px 8px;border:1px solid var(--acc);border-radius:var(--r);color:var(--acc);font:600 .85rem/1.5 var(--text);letter-spacing:0;vertical-align:2px;white-space:nowrap}
+[data-sec="01"] .s2,[data-sec="02"] .s1{display:none}
+[data-sec="01"] .dates .s1::before,[data-sec="02"] .dates .s2::before{content:""}
+.end{padding:36px 0 72px;color:var(--mut);max-width:44em}
+.end p{margin:0 0 10px}
+
+/* reading pages */
+.doc{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 64px;padding-top:44px;padding-bottom:80px}
+.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:.96rem;line-height:1.35}
+.toc summary{font:700 1rem var(--head);cursor:pointer;min-height:44px;display:flex;align-items:center;list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:7px 0;color:var(--mut);text-decoration:none}
+.toc a:hover{color:var(--ink);text-decoration:underline}
+.toc a[aria-current]{color:var(--acc);font-weight:700}
+.toc .go{display:flex;margin:16px 0 4px;color:var(--acc);padding:6px 12px}
+.toc .go:hover{color:#fff;text-decoration:none}
+.read{max-width:760px}
+.read h1{font-size:clamp(1.95rem,4.4vw,2.9rem);letter-spacing:-.026em;line-height:1.06;margin:0 0 24px}
+.read h2{font-size:1.6rem;margin:2.4em 0 .7em}
+.read h2 .st{display:block;font:700 1rem/1.4 var(--text);letter-spacing:0;color:var(--acc)}
+.read h3{font-size:1.2rem;margin:1.9em 0 .5em}
+.read p,.read ul,.read ol,.read pre{margin:0 0 1em}
+.read ul,.read ol{padding-left:1.4em}
+.read li{margin:.3em 0}
+.read li::marker{color:var(--acc);font-weight:700}
+.read blockquote{margin:0 0 28px;padding:20px 24px;background:var(--band);border-radius:var(--r);font-size:1.08rem}
+.read blockquote>:last-child{margin-bottom:0}
+.read table{border-collapse:collapse;width:100%;margin:0 0 1.5em;font-size:.98rem;line-height:1.45}
+.read th,.read td{text-align:left;vertical-align:top;padding:10px 18px 10px 0;border-bottom:1px solid var(--line);overflow-wrap:break-word}
+.read th{border-bottom:2px solid var(--ink)}
+.read thead th:empty{padding:0;border:0}
+.read .facts td:first-child{width:7.2em;font-weight:700}
+.read code{font:.9em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--band);padding:.1em .32em;border-radius:2px;overflow-wrap:anywhere}
+.read pre{position:relative;background:var(--band);padding:16px 18px;border-radius:var(--r);white-space:pre-wrap}
+.read pre code{padding:0;background:none}
+.read pre.can{padding-right:92px}
+.read .copy{position:absolute;right:8px;top:8px;min-height:36px;padding:4px 12px;font:600 .88rem var(--text);background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:var(--r);cursor:pointer}
+.read .copy:hover{background:var(--acc);color:#fff}
+.read ul.task-list{list-style:none;padding-left:0}
+.read .task-list li{padding-left:1.9em;text-indent:-1.9em}
+.read .task-list input{width:18px;height:18px;margin:0 .7em 0 0;vertical-align:-3px;accent-color:var(--acc)}
+.read img,.read svg{max-width:100%;height:auto}
+.read hr{border:0;border-top:1px solid var(--line);margin:2.4em 0}
+.pn{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;margin-top:64px;padding-top:20px;border-top:2px solid var(--ink)}
+.pn a{display:block;padding:8px 0;font-weight:600;max-width:20em}
+.pn small{display:block;font-size:.95rem;font-weight:400;color:var(--mut)}
+.pn a:last-child{margin-left:auto;text-align:right}
+
+@media(max-width:900px){
+.phase{grid-template-columns:1fr;padding-top:26px}
+.phase header{position:static;padding:0 0 8px}
+.doc{grid-template-columns:minmax(0,1fr);padding-top:20px}
+.toc{position:static;max-height:none;margin:0 0 28px;border:1px solid var(--line);border-radius:var(--r);padding:4px 16px 8px}
+.toc details:not([open]){margin-bottom:-4px}
+.toc summary{justify-content:space-between;color:var(--acc)}
+.toc summary::after{content:"Show"}
+.toc details[open] summary::after{content:"Hide"}
+.toc a:not(.go){padding:11px 0;border-top:1px solid var(--line)}
+}
+@media(max-width:640px){
+body{font-size:16.5px}
+.wrap{padding-left:20px;padding-right:20px}
+.top .wrap{gap:0 20px;padding-top:4px;padding-bottom:4px}
+.top .home{width:100%;margin:0;min-height:36px}
+.top a{min-height:40px}
+.open{padding-top:32px}
+.open p{font-size:1.05rem}
+#now{grid-template-columns:auto 1fr;gap:10px 20px;margin-top:28px;padding:20px}
+#now .num{font-size:3.2rem}
+#now h2{font-size:1.3rem}
+#now .acts{grid-column:1/-1}
+#now .acts>*{flex:1}
+.grow{gap:10px;margin-top:36px}
+.grow b{font-size:.84rem;margin-top:8px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.grow span{font-size:.8rem;display:block;line-height:1.3}
+.bar{margin-top:52px}
+.bar h2{font-size:1.65rem}
+.seg{flex-wrap:wrap}
+.seg legend{width:100%;padding:0 0 6px}
+.weeks li{grid-template-columns:2.4rem 1fr;gap:4px 12px}
+.weeks .n{align-self:start;font-size:1.6rem;padding-top:1px}
+.weeks .acts{grid-column:2;margin-top:8px;flex-wrap:wrap}
+.weeks li.cur{margin:0 -12px;padding-left:12px;padding-right:12px}
+.read table:not(.facts){display:block;overflow-x:auto}
+.read table:not(.facts) :is(th,td):nth-child(n+3){min-width:9em}
+.read h2{font-size:1.4rem}
+.read blockquote{padding:16px 18px}
+.read .facts td:first-child{width:5.4em}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+.top,.toc,.pn,.copy,.seg,#now,.skip,.acts{display:none!important}
+.doc{display:block;padding:0}.wrap{max-width:none;padding:0}.read{max-width:none}
+body{font-size:11pt}.phase header{position:static}
+tr,pre,blockquote,.weeks li,h2,h3{break-inside:avoid}h2,h3,thead,p:has(+pre),p:has(+table),p:has(+ul),p:has(+ol){break-after:avoid}
+.read h2{break-inside:avoid-page}.read ol{padding-left:2.2em}.read h2 .st{break-after:avoid}
+}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap" aria-label="Course"><a class="home" href="index.html">UX/UI Design 15031003</a><a href="index.html">All weeks</a><a href="Course-Syllabus.html">Syllabus</a><a href="GitHub-Contribution-Rubric.html">GitHub rubric</a><a href="Portfolio-Guide.html">Portfolio</a><a href="Course-Words.html" aria-current="page">Words</a></nav></header><div class="wrap doc"><nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><ol><li><a href="#weeks-1-to-3-ask">Weeks 1 to 3: Ask</a></li><li><a href="#weeks-4-to-6-shape">Weeks 4 to 6: Shape</a></li><li><a href="#weeks-7-and-8-style">Weeks 7 and 8: Style</a></li><li><a href="#weeks-9-to-11-build">Weeks 9 to 11: Build</a></li><li><a href="#weeks-12-to-15-test">Weeks 12 to 15: Test</a></li><li><a href="#laws-of-ux">Laws of UX</a></li><li><a href="#github-words">GitHub words</a></li></ol></details><a class="go" href="Course-Words.pdf" download="UXUI-Course-Words.pdf" aria-label="Download PDF of this page">Download PDF</a></nav><main class="read" id="main"><h1 id="course-words">Course Words</h1>
+<blockquote>
+<p><strong>In short:</strong> Every special word of this course, in one line each. Open this page when you do not understand a slide or a lab guide. Each word has the week where we teach it. The examples come from the laundry room app. You do not need to memorize this page: use the words in your own work.</p>
+</blockquote>
+<style>.read table:not(.facts){display:table;table-layout:fixed}.read table:not(.facts) :is(th,td):nth-child(3){min-width:0;width:15%;padding-right:0}.read th:nth-child(1){width:33%}</style>
+
+<h2 id="weeks-1-to-3-ask">Weeks 1 to 3: Ask</h2>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>UX</strong> (user experience)</td>
+<td>Everything a person sees, does, and feels with a product, before, during, and after using it</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>UI</strong> (user interface)</td>
+<td>The part people see and touch: text, buttons, and screens</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Heuristic</strong></td>
+<td>A general rule for finding problems in a screen. We use ten of them</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Severity</strong></td>
+<td>How serious a problem is: 4 cannot finish the task, 3 serious delay, 2 small delay, 1 appearance only</td>
+<td>1, 12</td>
+</tr>
+<tr>
+<td><strong>Consent</strong></td>
+<td>A person agrees to take part, after you explain what you will do. They can stop at any time</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Leading question</strong></td>
+<td>A question that already contains the answer you want: "Is it slow?"</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Pilot</strong></td>
+<td>A practice run with a friend, to find mistakes in your questions or your test</td>
+<td>2, 12</td>
+</tr>
+<tr>
+<td><strong>P1, T1</strong></td>
+<td>Codes for people: P is a person you interviewed, T is a tester. We never write names</td>
+<td>2, 12</td>
+</tr>
+<tr>
+<td><strong>Evidence card</strong></td>
+<td>A card with one finding from one source</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Empathy map</strong></td>
+<td>One page with what people say, think, do, and feel</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Persona</strong></td>
+<td>A summary of the patterns in your interviews, written as one example person. Not a real participant</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Journey map</strong></td>
+<td>The steps a person takes <strong>today</strong>, with the step where it hurts most</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="weeks-4-to-6-shape">Weeks 4 to 6: Shape</h2>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Affinity diagram</strong></td>
+<td>Notes on a wall, put into groups. Each group gets a sentence as its name</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>POV</strong> (point of view)</td>
+<td>One sentence: who the user is, what they need, and why</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>How Might We</strong></td>
+<td>A question that opens the problem and allows several answers</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>User story</strong></td>
+<td>"As a (user), I want (something), so that (reason)"</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Acceptance criteria</strong></td>
+<td>A list that tells you when a user story is finished. You can test each line</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>MoSCoW</strong></td>
+<td>Four levels for features: Must, Should, Could, and Won't have this time</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Information architecture</strong></td>
+<td>How content is grouped, named, and connected, behind the screens</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Label</strong></td>
+<td>The word on a button, menu, or heading</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Card sort</strong></td>
+<td>People put cards into groups, so you see how <strong>they</strong> think</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Sitemap</strong></td>
+<td>A drawing of all screens and how they connect. One box is one screen</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Tree test</strong></td>
+<td>People look for something in your menu words only, without a design</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Decision log</strong></td>
+<td>A table in your repository: what the team chose, why, and what you rejected. The file is <code>docs/03-design/decision-log.md</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Crazy 8s</strong></td>
+<td>Eight ideas on one folded paper, in eight minutes</td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>Priority table</strong></td>
+<td>A list of what people must see first, second, and third on one screen</td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>Wireframe</strong></td>
+<td>A simple drawing of a screen: what is there and what matters most, without style</td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>State</strong></td>
+<td>One situation of a screen or a part, for example normal, empty, loading, or error</td>
+<td>6, 11</td>
+</tr>
+</tbody>
+</table>
+<h2 id="weeks-7-and-8-style">Weeks 7 and 8: Style</h2>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hierarchy</strong></td>
+<td>The order in which people see things. Size, weight, color, position, and space create it</td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>Squint test</strong></td>
+<td>Half close your eyes. What you still see is your hierarchy</td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>Gestalt</strong></td>
+<td>The way our eyes make groups from things that are near or similar</td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>Proximity</strong></td>
+<td>Things that are close together look as if they belong together</td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>Contrast</strong></td>
+<td>The difference in brightness between text and its background. Normal text needs 4.5 : 1 or more</td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>WCAG</strong></td>
+<td>The international rules for making websites and apps that everyone can use. This course uses version 2.2, Level AA</td>
+<td>7, 10</td>
+</tr>
+<tr>
+<td><strong>DESIGN.md</strong></td>
+<td>One file with your team's design decisions: identity, colors, sizes, limits, and components</td>
+<td>7, 8</td>
+</tr>
+<tr>
+<td><strong>Token</strong></td>
+<td>A name for one design decision. <code>color-primary</code> instead of <code>#1F7A6D</code>. Change it once, and it changes everywhere</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>px</strong> (pixel)</td>
+<td>The unit for sizes on a screen. A phone screen is about 390 px wide in this course</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>Responsive design</strong></td>
+<td>One design that works on a phone and on a wide screen</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>Breakpoint</strong></td>
+<td>The width where the layout changes</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>Constraint</strong></td>
+<td>A limit that your design must respect, for example "works with one hand"</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<h2 id="weeks-9-to-11-build">Weeks 9 to 11: Build</h2>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prototype</strong></td>
+<td>A model that people can try, made to answer a question</td>
+<td>9</td>
+</tr>
+<tr>
+<td><strong>Fidelity</strong></td>
+<td>How close a prototype is to the real product. Low is paper, high looks and works like the real one</td>
+<td>9</td>
+</tr>
+<tr>
+<td><strong>Frame</strong></td>
+<td>The box in Figma that holds one screen or one part</td>
+<td>5, 9</td>
+</tr>
+<tr>
+<td><strong>Auto layout</strong></td>
+<td>A Figma setting: the box grows when the text gets longer</td>
+<td>5, 9</td>
+</tr>
+<tr>
+<td><strong>Design review</strong></td>
+<td>Other people comment on your design, using its goal. It does not decide who is right</td>
+<td>9</td>
+</tr>
+<tr>
+<td><strong>Accessibility</strong></td>
+<td>People with different abilities and situations can use the product</td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Screen reader</strong></td>
+<td>A program that reads the screen aloud, for example VoiceOver or TalkBack</td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Focus</strong></td>
+<td>The mark that shows which button or field the keyboard uses now</td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Alt text</strong></td>
+<td>Words that say what a picture is for. A screen reader reads them</td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Equity</strong></td>
+<td>People get what they need to reach the same result. This is not the same as giving everyone the same thing</td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Dark pattern</strong></td>
+<td>A design that tricks or pushes people into something they did not want</td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Component</strong></td>
+<td>A part that you use again on many screens, for example a button or a machine row</td>
+<td>1, 11</td>
+</tr>
+<tr>
+<td><strong>Variant</strong></td>
+<td>A version of a component, for example large and small</td>
+<td>11</td>
+</tr>
+<tr>
+<td><strong>Design system</strong></td>
+<td>Shared decisions of a team: tokens, components, words, and rules for using them</td>
+<td>11</td>
+</tr>
+</tbody>
+</table>
+<h2 id="weeks-12-to-15-test">Weeks 12 to 15: Test</h2>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Usability test</strong></td>
+<td>You watch real people do a task with your design. You test the design, not the person</td>
+<td>12</td>
+</tr>
+<tr>
+<td><strong>Think-aloud</strong></td>
+<td>The tester says what they look at, think, and try to do</td>
+<td>12</td>
+</tr>
+<tr>
+<td><strong>Moderator</strong></td>
+<td>The person who leads the test and does not help too early</td>
+<td>12</td>
+</tr>
+<tr>
+<td><strong>SUS</strong> (System Usability Scale)</td>
+<td>Ten statements after a test. They give a score from 0 to 100. It is not a percentage</td>
+<td>12</td>
+</tr>
+<tr>
+<td><strong>Finding</strong></td>
+<td>What happened, to how many people, and where. It is not yet a solution</td>
+<td>12, 14</td>
+</tr>
+</tbody>
+</table>
+<h2 id="laws-of-ux">Laws of UX</h2>
+<p>A law of UX is a tendency, not a rule. It helps you explain a choice. It does not replace a test.</p>
+<table>
+<thead>
+<tr>
+<th>Law</th>
+<th>Meaning</th>
+<th>Week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Jakob's law</strong></td>
+<td>People expect your product to work like the others they know</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Hick's law</strong></td>
+<td>More choices take more time to decide</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Fitts's law</strong></td>
+<td>A large button that is near is faster to press</td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>Von Restorff effect</strong></td>
+<td>People notice and remember the one thing that looks different</td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>Doherty threshold</strong></td>
+<td>Answer within 0.4 seconds, and people keep their attention</td>
+<td>11</td>
+</tr>
+</tbody>
+</table>
+<h2 id="github-words">GitHub words</h2>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Repository</strong> (repo)</td>
+<td>A project folder on GitHub that remembers every change</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Clone</strong></td>
+<td>Copy the repository from GitHub to your computer</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Commit</strong></td>
+<td>Save a change with a message that says what and why</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Push</strong></td>
+<td>Send your commits from your computer to GitHub</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Pull</strong></td>
+<td>Get the newest version from GitHub</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Conflict</strong></td>
+<td>Two people changed the same lines. You choose what to keep</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Collaborator</strong></td>
+<td>A person who may open and change your private repository</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>README.md</strong></td>
+<td>The first page of a repository</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</main></div><script>(function () {
+  var d = document.querySelector(".toc details");
+  if (d && matchMedia("(max-width:900px)").matches) d.open = false;
+  // Copy buttons for commands and templates
+  [].forEach.call(document.querySelectorAll(".read pre"), function (pre) {
+    if (!navigator.clipboard) return;
+    var b = document.createElement("button"), text = pre.textContent.replace(/\n$/, "");
+    b.type = "button"; b.className = "copy"; b.textContent = "Copy"; b.setAttribute("aria-live", "polite");
+    b.addEventListener("click", function () {
+      navigator.clipboard.writeText(text).then(function () { b.textContent = "Copied"; }, function () { b.textContent = "Select it"; });
+      setTimeout(function () { b.textContent = "Copy"; }, 1800);
+    });
+    pre.classList.add("can"); pre.appendChild(b);
+  });
+  // Mark the section on screen in the list of contents
+  var links = [].slice.call(document.querySelectorAll(".toc ol a"));
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  function mark() {
+    var k = -1;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 140) k = i; });
+    links.forEach(function (a, i) { if (i === k) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+  }
+  addEventListener("scroll", mark, { passive: true }); mark();
+})();
+</script></body></html>
