@@ -44,7 +44,17 @@ th{border-bottom:2px solid var(--ink)}
 .activity{background:#fdf6f2}
 .activity .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc2);color:var(--acc2);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
 .activity h2,.ex h2{padding-right:170px}
-.ex .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc);color:var(--acc);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
+.nng .body{display:flex;gap:36px;align-items:flex-start}
+.nng.wide .body{display:block}
+.nng figure{display:table;min-width:330px;margin:0;flex:none}
+.nng figure img{display:block;width:auto;max-width:640px;max-height:460px;border:1px solid var(--line)}
+.nng.wide figure img{max-width:1000px;max-height:330px}
+.nng figcaption{display:table-caption;caption-side:bottom;font-size:15px;color:var(--mut);margin-top:6px}
+.nng .txt{flex:1;min-width:0}
+.nng .txt>:first-child{margin-top:0}
+.nng.wide .txt{margin-top:14px}
+.nng h2{padding-right:190px}
+.ex .time,.nng .time{position:absolute;right:72px;top:52px;border:1px solid var(--acc);color:var(--acc);font-size:20px;font-weight:700;padding:4px 12px;border-radius:3px;background:#fff}
 .activity li::marker{color:var(--acc2)}
 .big{font-size:36px;line-height:1.4}
 .mut{color:var(--mut)}
