@@ -164,20 +164,30 @@ h2,h3{break-after:avoid}
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email</span></code></pre></div>
 <p>The email must be one that is registered in <strong>your own</strong> GitHub account. If it is not, GitHub cannot credit your work to you.</p>
 <ol start="6" type="1">
-<li>Every member adds their own row to the team table in <code>README.md</code>: student ID, GitHub username, and role for this week. Commit with a clear message, for example <code>Add my row to the team table</code>.</li>
-<li>Take turns. If two people change the same lines at the same time, Git reports a conflict. Pull first, then commit and push, then tell the next person.</li>
+<li><strong>One person at a time</strong>, add your own row to the end of the team table in <code>README.md</code>: student ID, GitHub username, and role for this week. While you wait for your turn, start step 3.</li>
+</ol>
+<p>First, get the newest version:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull</span></code></pre></div>
+<p>Open <code>README.md</code> in a text editor, add your row, and save the file. Then send it to GitHub:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add README.md</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Add my row to the team table&quot;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div>
+<ol start="7" type="1">
+<li>When <code>git push</code> finishes without an error, tell the next person to start. If you see an error, look at the table at the end of this guide.</li>
 </ol>
 <p><strong>Check:</strong> open the commit list on GitHub. You should see one commit from each member, with the correct profile.</p>
 <h2 id="step-3-set-up-figma">Step 3. Set up Figma</h2>
 <ol type="1">
-<li>Create one team file named <code>UXUI-&lt;section&gt;-&lt;team&gt;</code>.</li>
-<li>Make four pages: <code>Research</code>, <code>Structure</code>, <code>Design</code>, <code>Test</code>. If your plan limits the number of pages, use one page with four large sections.</li>
-<li>Set sharing so that members can edit and anyone with the link can view.</li>
-<li>Put the link in <code>README.md</code>.</li>
+<li><strong>One member</strong> creates a Figma <strong>team</strong> (the free plan is enough) and invites the other members to the team with <strong>can edit</strong>.</li>
+<li>In the team's folder, <strong>not in Drafts</strong>, create one file named <code>UXUI-&lt;section&gt;-&lt;team&gt;</code>. On the free plan, other people can only view a file in Drafts. They cannot edit it.</li>
+<li>Make four pages: <code>Research</code>, <code>Structure</code>, <code>Design</code>, <code>Test</code>. The free plan limits the number of pages. If you cannot add a fourth page, use one page with four large sections.</li>
+<li>Set sharing so that anyone with the link can view.</li>
+<li><strong>Check:</strong> every member opens the file and draws one rectangle. If you cannot draw, you do not have edit access yet.</li>
+<li>One member puts the link in <code>README.md</code>, with the same commands as in step 2.</li>
 </ol>
 <h2 id="step-4-evaluate-a-screen-with-heuristics">Step 4. Evaluate a screen with heuristics</h2>
 <p>Choose one real service that all members can open, such as a food ordering app or a public website. Do not use a page that shows personal data.</p>
-<p><strong>Alone (20 minutes).</strong> Do one task from start to end, for example "find today's opening time of the library". Record each problem:</p>
+<p><strong>Alone (20 minutes).</strong> Do one task from start to end, for example "find out if the library is open on the next public holiday". Choose a task that needs more than one screen. Write your table on paper or in your own document first, not in the team file. Record each problem:</p>
 <table>
 <thead>
 <tr>
@@ -206,6 +216,19 @@ h2,h3{break-after:avoid}
 </tbody>
 </table>
 <p>Find at least <strong>4 problems</strong> and <strong>1 thing that works well</strong>.</p>
+<p><strong>The 10 heuristics</strong> (examples are in the <a href="../slides/Week01-Slides.html">Week 1 slides</a>):</p>
+<ol type="1">
+<li>Visibility of system status</li>
+<li>Match with the real world</li>
+<li>User control and freedom</li>
+<li>Consistency and standards</li>
+<li>Error prevention</li>
+<li>Recognition rather than recall</li>
+<li>Flexibility and efficiency</li>
+<li>Aesthetic and minimalist design</li>
+<li>Help users recover from errors</li>
+<li>Help and documentation</li>
+</ol>
 <table>
 <thead>
 <tr>
@@ -233,6 +256,10 @@ h2,h3{break-after:avoid}
 </tbody>
 </table>
 <p><strong>Together (20 minutes).</strong> Combine the lists. Mark the problems that more than one person found. Agree on the three most serious ones, and write one sentence for each on how to fix it.</p>
+<p>Then copy your tables into <code>docs/01-research/heuristic-evaluation.md</code>, <strong>one person at a time</strong>, as in step 2: <code>git pull</code>, paste your table, save, then:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add docs/01-research/heuristic-evaluation.md</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Add my heuristic evaluation&quot;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div>
 <p>You evaluate alone first because different people notice different problems. If you talk first, everybody sees the same ones.</p>
 <h2 id="step-5-share-and-submit">Step 5. Share and submit</h2>
 <p>Show your most serious problem to the next team in one minute. Every member's first commit must be on GitHub <strong>before you leave</strong>. Commit the rest to the <code>main</code> branch by <strong>Sunday 10 January 2027, 23:59</strong>.</p>
@@ -263,7 +290,7 @@ h2,h3{break-after:avoid}
 <tbody>
 <tr>
 <td>My commit shows a gray icon and no profile</td>
-<td>Your Git email is not in your GitHub account. Add it in GitHub settings, or change <code>user.email</code> and commit again.</td>
+<td>Your Git email is not in your GitHub account. The easiest way: add that email in GitHub, <strong>Settings</strong>, <strong>Emails</strong>. If the email looks like <code>name@computer.local</code>, see "Fix a wrong email" below.</td>
 </tr>
 <tr>
 <td>The repository shows "404"</td>
@@ -275,7 +302,19 @@ h2,h3{break-after:avoid}
 </tr>
 <tr>
 <td><code>push</code> is rejected</td>
-<td>Run <code>git pull</code> first, solve any conflict, then push again.</td>
+<td>Another member pushed before you. Run <code>git pull --no-rebase</code>, then <code>git push</code>. If Git says <code>CONFLICT</code>, see "Fix a conflict" below.</td>
+</tr>
+<tr>
+<td><code>git pull</code> says "divergent branches"</td>
+<td>Run <code>git pull --no-rebase</code>.</td>
+</tr>
+<tr>
+<td>Git opens a strange text screen after <code>git pull</code></td>
+<td>Type <code>:wq</code> and press Enter. This saves the merge message.</td>
+</tr>
+<tr>
+<td>A team member can view the Figma file but not edit it</td>
+<td>The file is in Drafts, or the member is not in the team. Move the file to the team's folder and invite the member with <strong>can edit</strong>.</td>
 </tr>
 <tr>
 <td>The team cannot agree on a topic</td>
@@ -287,4 +326,26 @@ h2,h3{break-after:avoid}
 </tr>
 </tbody>
 </table>
+<h3 id="fix-a-conflict">Fix a conflict</h3>
+<p>A conflict means that two people changed the same lines. Nothing is lost. Open the file. You will see something like this:</p>
+<pre class="text"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+| 000000000C | member-c | Researcher |
+=======
+| 000000000A | member-a | Researcher |
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; dfef611</code></pre>
+<ol type="1">
+<li>Keep <strong>both</strong> rows. Delete only the three lines that start with <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>.</li>
+<li>Save the file. Then run:</li>
+</ol>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add README.md</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Merge team table&quot;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div>
+<p>If the conflict is in another file, write that file name after <code>git add</code>.</p>
+<h3 id="fix-a-wrong-email">Fix a wrong email</h3>
+<p>First, set the correct email:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">&quot;you@example.com&quot;</span></span></code></pre></div>
+<p><strong>If you did not push yet</strong>, correct the last commit, then push:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">--amend</span> <span class="at">--reset-author</span> <span class="at">--no-edit</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div>
+<p><strong>If you already pushed</strong>, do not change the old commit. Make a small useful change, for example complete your role in the table, and commit and push it. The new commit has the correct email.</p>
 </body></html>
