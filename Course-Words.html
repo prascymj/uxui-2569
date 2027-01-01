@@ -544,7 +544,8 @@ tr,pre,blockquote,.weeks li,h2,h3{break-inside:avoid}h2,h3,thead,p:has(+pre),p:h
 </tbody>
 </table>
 <h2 id="laws-of-ux">Laws of UX</h2>
-<p>A law of UX is a tendency, not a rule. It helps you explain a choice. It does not replace a test.</p>
+<p><strong><a href="Laws-in-Use.html">Try six laws yourself</a></strong> first: a bad screen, a better screen, and how to use each law in your project.</p>
+<p>A law of UX is a tendency, not a rule. It helps you explain a choice. It does not replace a test. Click a name to read more on <a href="https://lawsofux.com/">Laws of UX</a>, a free website by Jon Yablonski.</p>
 <table>
 <thead>
 <tr>
@@ -555,29 +556,77 @@ tr,pre,blockquote,.weeks li,h2,h3{break-inside:avoid}h2,h3,thead,p:has(+pre),p:h
 </thead>
 <tbody>
 <tr>
-<td><strong>Jakob's law</strong></td>
+<td><strong><a href="https://lawsofux.com/jakobs-law/">Jakob's law</a></strong></td>
 <td>People expect your product to work like the others they know</td>
 <td>5</td>
 </tr>
 <tr>
-<td><strong>Hick's law</strong></td>
+<td><strong><a href="https://lawsofux.com/hicks-law/">Hick's law</a></strong></td>
 <td>More choices take more time to decide</td>
 <td>5</td>
 </tr>
 <tr>
-<td><strong>Fitts's law</strong></td>
+<td><strong><a href="https://lawsofux.com/fittss-law/">Fitts's law</a></strong></td>
 <td>A large button that is near is faster to press</td>
 <td>6</td>
 </tr>
 <tr>
-<td><strong>Von Restorff effect</strong></td>
+<td><strong><a href="https://lawsofux.com/von-restorff-effect/">Von Restorff effect</a></strong></td>
 <td>People notice and remember the one thing that looks different</td>
 <td>7</td>
 </tr>
 <tr>
-<td><strong>Doherty threshold</strong></td>
+<td><strong><a href="https://lawsofux.com/law-of-proximity/">Law of proximity</a></strong></td>
+<td>Things that are close together look like one group</td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong><a href="https://lawsofux.com/law-of-similarity/">Law of similarity</a></strong></td>
+<td>Things that look the same seem to do the same job</td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong><a href="https://lawsofux.com/law-of-common-region/">Law of common region</a></strong></td>
+<td>Things inside one box or background look like one group</td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong><a href="https://lawsofux.com/doherty-threshold/">Doherty threshold</a></strong></td>
 <td>Answer within 0.4 seconds, and people keep their attention</td>
 <td>11</td>
+</tr>
+</tbody>
+</table>
+<h3 id="more-laws-to-explore">More laws to explore</h3>
+<p>We do not teach these in class. Use one only when it explains a real decision in your project.</p>
+<table>
+<thead>
+<tr>
+<th>Law</th>
+<th>Meaning</th>
+<th>Useful in week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="https://lawsofux.com/mental-model/">Mental model</a></strong></td>
+<td>The idea in a person's head of how something works</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong><a href="https://lawsofux.com/chunking/">Chunking</a></strong></td>
+<td>Long information is easier to read in small groups</td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong><a href="https://lawsofux.com/aesthetic-usability-effect/">Aesthetic-usability effect</a></strong></td>
+<td>A beautiful screen feels easier to use, so testers may not notice its problems. Watch what they do, not only what they say</td>
+<td>9, 12</td>
+</tr>
+<tr>
+<td><strong><a href="https://lawsofux.com/peak-end-rule/">Peak-end rule</a></strong></td>
+<td>People remember the strongest moment and the end</td>
+<td>3, 11</td>
 </tr>
 </tbody>
 </table>
@@ -636,6 +685,11 @@ tr,pre,blockquote,.weeks li,h2,h3{break-inside:avoid}h2,h3,thead,p:has(+pre),p:h
 </main></div><script>(function () {
   var d = document.querySelector(".toc details");
   if (d && matchMedia("(max-width:900px)").matches) d.open = false;
+  // Closing the contents moves the page, so go to the linked section again after loading
+  addEventListener("load", function () {
+    var h = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (h) setTimeout(function () { h.scrollIntoView({ behavior: "instant" }); }, 60);
+  });
   // Copy buttons for commands and templates
   [].forEach.call(document.querySelectorAll(".read pre"), function (pre) {
     if (!navigator.clipboard) return;

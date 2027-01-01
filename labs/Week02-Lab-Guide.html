@@ -431,6 +431,11 @@ Do you have any questions? Is it all right to start? [Is it all right to record?
 <nav class="pn" aria-label="Other weeks"><a href="../labs/Week01-Lab-Guide.html"><small>Before: Week 1</small>UX, UI, and Designing with AI</a><a href="../labs/Week03-Lab-Guide.html"><small>Next: Week 3</small>Persona and User Journey Map</a></nav></main></div><script>(function () {
   var d = document.querySelector(".toc details");
   if (d && matchMedia("(max-width:900px)").matches) d.open = false;
+  // Closing the contents moves the page, so go to the linked section again after loading
+  addEventListener("load", function () {
+    var h = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (h) setTimeout(function () { h.scrollIntoView({ behavior: "instant" }); }, 60);
+  });
   // Copy buttons for commands and templates
   [].forEach.call(document.querySelectorAll(".read pre"), function (pre) {
     if (!navigator.clipboard) return;

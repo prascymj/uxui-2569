@@ -682,6 +682,11 @@ wrong, and everyone knows when to use it.</li>
 <nav class="pn" aria-label="Other weeks"><a href="../labs/Week07-Lab-Guide.html"><small>Before: Week 7</small>Visual Design Principles</a><a href="../labs/Week09-Lab-Guide.html"><small>Next: Week 9</small>Prototyping, Design Tools, and Design Reviews</a></nav></main></div><script>(function () {
   var d = document.querySelector(".toc details");
   if (d && matchMedia("(max-width:900px)").matches) d.open = false;
+  // Closing the contents moves the page, so go to the linked section again after loading
+  addEventListener("load", function () {
+    var h = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (h) setTimeout(function () { h.scrollIntoView({ behavior: "instant" }); }, 60);
+  });
   // Copy buttons for commands and templates
   [].forEach.call(document.querySelectorAll(".read pre"), function (pre) {
     if (!navigator.clipboard) return;

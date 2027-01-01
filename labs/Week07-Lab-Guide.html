@@ -397,7 +397,7 @@ Room 5012, code Il1O0, updated 14:05</code></pre>
 <li>Copy the wireframe to your own area in the <code>Design</code> page. Keep the original. Do not look at the other versions yet.</li>
 <li>Write one sentence: "People should see ______ first, because ______ (P_)."</li>
 <li>Use only the team's type scale, colors, and one spacing unit, for example 8 px.</li>
-<li>Do the squint test. Is priority 1 still first? Is it the <strong>only</strong> thing that looks different (Von Restorff)?</li>
+<li>Do the squint test. Is priority 1 still first? Is it the <strong>only</strong> thing that looks different (<a href="../Laws-in-Use.html#restorff">Von Restorff</a>)?</li>
 <li>View it in grayscale. Can you still understand every status?</li>
 <li>Export it as <code>docs/03-design/styled/&lt;GitHub username&gt;.png</code> and commit it from your own account, with your sentence as the message.</li>
 </ol>
@@ -459,6 +459,11 @@ Room 5012, code Il1O0, updated 14:05</code></pre>
 <nav class="pn" aria-label="Other weeks"><a href="../labs/Week06-Lab-Guide.html"><small>Before: Week 6</small>Ideation and Wireframes</a><a href="../self-directed/Week08-Design-Specification-and-Responsive-Design.html"><small>Next: Week 8</small>Design Specification and Responsive Design</a></nav></main></div><script>(function () {
   var d = document.querySelector(".toc details");
   if (d && matchMedia("(max-width:900px)").matches) d.open = false;
+  // Closing the contents moves the page, so go to the linked section again after loading
+  addEventListener("load", function () {
+    var h = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (h) setTimeout(function () { h.scrollIntoView({ behavior: "instant" }); }, 60);
+  });
   // Copy buttons for commands and templates
   [].forEach.call(document.querySelectorAll(".read pre"), function (pre) {
     if (!navigator.clipboard) return;

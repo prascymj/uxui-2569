@@ -606,6 +606,11 @@ tr,pre,blockquote,.weeks li,h2,h3{break-inside:avoid}h2,h3,thead,p:has(+pre),p:h
 <nav class="pn" aria-label="Other weeks"><a href="../labs/Week02-Lab-Guide.html"><small>Next: Week 2</small>User Research and Data Ethics</a></nav></main></div><script>(function () {
   var d = document.querySelector(".toc details");
   if (d && matchMedia("(max-width:900px)").matches) d.open = false;
+  // Closing the contents moves the page, so go to the linked section again after loading
+  addEventListener("load", function () {
+    var h = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (h) setTimeout(function () { h.scrollIntoView({ behavior: "instant" }); }, 60);
+  });
   // Copy buttons for commands and templates
   [].forEach.call(document.querySelectorAll(".read pre"), function (pre) {
     if (!navigator.clipboard) return;
