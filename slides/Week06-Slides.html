@@ -249,7 +249,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <li>Why the first idea is rarely the best</li>
 <li>Ways to create many ideas</li>
 <li>Choosing a concept with evidence</li>
-<li>Low-fidelity wireframes</li>
+<li>From a user story to a wireframe</li>
 <li>Explaining a design choice</li>
 </ol>
 </section>
@@ -258,6 +258,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <ul>
 <li>Produce several different ideas before choosing</li>
 <li>Choose with a matrix, not with the loudest voice</li>
+<li>Turn a user story into a screen plan</li>
 <li>Draw a wireframe that shows priority</li>
 </ul>
 <p><strong>Lab:</strong> Crazy 8s, selection, wireframes</p>
@@ -426,7 +427,77 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 <p>We rejected <strong>B</strong>, because <strong>nobody plans laundry in advance</strong>.</p>
 <p>We are not sure <strong>who will update the status</strong>, so we will test that first."</p>
 </div>
-<p>A strong explanation includes what you <strong>rejected</strong> and what you <strong>still do not know</strong>.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>12</b></div></section><section class="slide section"><h2>Low-fidelity wireframes</h2><div class="body"><p>A wireframe shows what is on the screen and what matters most. It does not show style.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>13</b></div></section><section class="slide "><h2>Write the priority before you draw</h2><div class="body"><p><strong>Screen:</strong> Home. <strong>User:</strong> May, in her room. <strong>Question:</strong> Is a trip worth making now?</p>
+<p>A strong explanation includes what you <strong>rejected</strong> and what you <strong>still do not know</strong>.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>12</b></div></section><section class="slide section"><h2>Low-fidelity wireframes</h2><div class="body"><p>A wireframe shows what is on the screen and what matters most. It does not show style.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>13</b></div></section><section class="slide ex small"><div class="time">Example</div><h2>From a user story to a screen: six questions</h2><div class="body"><p><strong>Story 1:</strong> As a student on an upper floor, I want to see how many machines are free, so that I do not make a failed trip.</p>
+<table>
+<thead>
+<tr>
+<th>Ask about the story</th>
+<th>Answer</th>
+<th>On the screen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. What must the user <strong>decide</strong>?</td>
+<td>Is a trip worth making now?</td>
+<td>One screen, one question</td>
+</tr>
+<tr>
+<td>2. What must they <strong>see</strong> first?</td>
+<td>Free machines, then the update time</td>
+<td>The largest number, at the top</td>
+</tr>
+<tr>
+<td>3. What must they <strong>do</strong>?</td>
+<td>If nothing is free, ask for a reminder</td>
+<td>One main button that starts with a verb</td>
+</tr>
+<tr>
+<td>4. How do they <strong>know</strong> it worked?</td>
+<td>"We will tell you at 14:17"</td>
+<td>A message, and a way to cancel</td>
+</tr>
+<tr>
+<td>5. What can go <strong>wrong</strong>?</td>
+<td>Nothing free, old data, no connection</td>
+<td>One state for each</td>
+</tr>
+<tr>
+<td>6. How do we <strong>check</strong> it?</td>
+<td>May says the number in 5 seconds</td>
+<td>A task for the test in Week 12</td>
+</tr>
+</tbody>
+</table>
+<p>Answer all six <strong>before</strong> you draw. We call this table a <strong>screen plan</strong>.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>14</b><span>Source: Cooper et al., 2014; Cohn, 2004</span></div></section><section class="slide ex"><div class="time">Example</div><h2>Complete is not the same as usable</h2><div class="body"><div class="pair">
+<div class="phone m3 gray">
+<p style="margin:0 0 8px">
+<b>Machine status</b>
+</p>
+<p><md-list><md-list-item>Total units<span slot="end">8</span></md-list-item><md-list-item>In operation<span slot="end">6</span></md-list-item><md-list-item>Idle<span slot="end">2</span></md-list-item><md-list-item>Last sync<span slot="end">14:05</span></md-list-item></md-list> <md-outlined-button>Notification</md-outlined-button> <md-outlined-button>Options</md-outlined-button></p>
+</div>
+<div class="phone m3 gray">
+<div class="m-num">
+2 free
+</div>
+<p>
+of 8 machines<br>Updated 14:05
+</p>
+<p style="margin:14px 0 0">
+<b>Next free:</b> 14:17
+</p>
+<p><md-outlined-button>Set a reminder</md-outlined-button></p>
+</div>
+<div class="txt">
+<p><strong>Both meet the requirement:</strong> the number and the time.</p>
+<p>Which one answers May in 5 seconds?</p>
+<ul>
+<li><strong>See:</strong> on the left, all numbers are equal</li>
+<li><strong>Words:</strong> May does not say "Idle"</li>
+<li><strong>Do:</strong> what does "Notification" do?</li>
+</ul>
+</div>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>15</b><span>Source: Cooper et al., 2014</span></div></section><section class="slide "><h2>Write the priority before you draw</h2><div class="body"><p>This is question 2 of the screen plan, in detail. <strong>Screen:</strong> Home. <strong>User:</strong> May, in her room.</p>
 <table>
 <thead>
 <tr>
@@ -459,7 +530,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </tbody>
 </table>
 <p>Not on this screen: news, prices, profile.</p>
-<p>Priority 1 must be visible <strong>without scrolling</strong>.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>14</b></div></section><section class="slide "><h2>From priority to wireframe</h2><div class="body"><div class="pair">
+<p>Priority 1 must be visible <strong>without scrolling</strong>.</p></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>16</b></div></section><section class="slide "><h2>From priority to wireframe</h2><div class="body"><div class="pair">
 <div class="phone m3 gray">
 <div style="border:1.5px dashed #55645f;padding:12px;text-align:center">
 <div class="m-num">
@@ -483,7 +554,7 @@ of 8 machines<br>Updated 14:05
 <h3 id="not-yet">Not yet</h3>
 <p>Color, font, photos, and corner shape. A component library gives you some of these for free. <strong>Do not discuss them today.</strong></p>
 </div>
-</div></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>15</b><span>Source: Cooper et al., 2014; Material Design 3</span></div></section><section class="slide ex"><div class="time">Example</div><h2>Every place in a wireframe has a reason</h2><div class="body"><figure>
+</div></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>17</b><span>Source: Cooper et al., 2014; Material Design 3</span></div></section><section class="slide ex"><div class="time">Example</div><h2>Every place in a wireframe has a reason</h2><div class="body"><figure>
 <svg viewBox="0 0 1130 378" width="1130" height="378" role="img" aria-label="Wireframe of the home screen with four numbered notes that explain each position">
 <rect x="40" y="2" width="270" height="372" rx="12" fill="#fff" stroke="#33413f" stroke-width="3" stroke-dasharray="none"/><text x="175" y="40" font-size="18" text-anchor="middle" fill="#55645f" font-weight="400">Laundry room</text><rect x="52" y="54" width="246" height="104" rx="0" fill="#f1f5f4" stroke="#55645f" stroke-width="1.5" stroke-dasharray="6 5"/><text x="175" y="106" font-size="42" text-anchor="middle" fill="#1e2a2a" font-weight="700">2 free</text><text x="175" y="140" font-size="16" text-anchor="middle" fill="#55645f" font-weight="400">of 8 machines. Updated 14:05</text><text x="60" y="194" font-size="20" text-anchor="start" fill="#1e2a2a" font-weight="700">Next free: 14:17</text><text x="60" y="230" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">Machine 3, floor 1</text><text x="290" y="230" font-size="17" text-anchor="end" fill="#1e2a2a" font-weight="700">Free</text><path d="M58 239L292 239" stroke="#7b8784" stroke-width="1" fill="none" stroke-dasharray="none"/><text x="60" y="262" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">Machine 7, floor 2</text><text x="290" y="262" font-size="17" text-anchor="end" fill="#1e2a2a" font-weight="700">Free</text><path d="M58 271L292 271" stroke="#7b8784" stroke-width="1" fill="none" stroke-dasharray="none"/><text x="60" y="294" font-size="17" text-anchor="start" fill="#1e2a2a" font-weight="400">Machine 1, floor 1</text><text x="290" y="294" font-size="17" text-anchor="end" fill="#1e2a2a" font-weight="700">12 min</text><path d="M58 303L292 303" stroke="#7b8784" stroke-width="1" fill="none" stroke-dasharray="none"/><rect x="58" y="316" width="234" height="42" rx="0" fill="#fff" stroke="#1e2a2a" stroke-width="2" stroke-dasharray="none"/><text x="175" y="343" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="700">Set a reminder</text><path d="M300 92L372 36" stroke="#a8431f" stroke-width="2" fill="none" stroke-dasharray="none"/><circle cx="388" cy="36" r="15" fill="#a8431f"/><text x="388" y="42" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">1</text><text x="418" y="34" font-size="22" text-anchor="start" fill="#1e2a2a" font-weight="700">Largest, at the top</text><text x="418" y="62" font-size="19" text-anchor="start" fill="#55645f" font-weight="400">She decides with this, in one second (P1, P2, P3)</text><path d="M300 134L372 112" stroke="#a8431f" stroke-width="2" fill="none" stroke-dasharray="none"/><circle cx="388" cy="112" r="15" fill="#a8431f"/><text x="388" y="118" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">2</text><text x="418" y="110" font-size="22" text-anchor="start" fill="#1e2a2a" font-weight="700">Directly under the number</text><text x="418" y="138" font-size="19" text-anchor="start" fill="#55645f" font-weight="400">The time belongs to the number, not to the page (P3)</text><path d="M300 188L372 188" stroke="#a8431f" stroke-width="2" fill="none" stroke-dasharray="none"/><circle cx="388" cy="188" r="15" fill="#a8431f"/><text x="388" y="194" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">3</text><text x="418" y="186" font-size="22" text-anchor="start" fill="#1e2a2a" font-weight="700">Above the list</text><text x="418" y="214" font-size="19" text-anchor="start" fill="#55645f" font-weight="400">When nothing is free, this becomes the answer (P1)</text><path d="M300 337L372 316" stroke="#a8431f" stroke-width="2" fill="none" stroke-dasharray="none"/><circle cx="388" cy="316" r="15" fill="#a8431f"/><text x="388" y="322" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">4</text><text x="418" y="314" font-size="22" text-anchor="start" fill="#1e2a2a" font-weight="700">Near the thumb</text><text x="418" y="342" font-size="19" text-anchor="start" fill="#55645f" font-weight="400">It is the only action, so it is the only button (P2)</text><text x="418" y="262" font-size="19" text-anchor="start" fill="#1f7a6d" font-weight="400">The list has no number. It helps after the decision, so it may be lower.</text>
 </svg>
@@ -494,7 +565,7 @@ of 8 machines<br>Updated 14:05
 <ul>
 <li>If you cannot write the note beside a part, <strong>remove that part</strong>.</li>
 <li>The numbers 1 to 4 are the same as in the priority table.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>16</b><span>Source: Cooper et al., 2014</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>Fitts&#x27;s law: large and near is faster</h2><div class="body"><figure>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>18</b><span>Source: Cooper et al., 2014</span></div></section><section class="slide ex small"><div class="time">Example</div><h2>Fitts&#x27;s law: large and near is faster</h2><div class="body"><figure>
 <svg viewBox="0 0 1130 360" width="1130" height="360" role="img" aria-label="Three phone screens. A small button far from the thumb, a larger button far away, and a large button near the thumb, with a difficulty number for each">
 <text x="30" y="20" font-size="20" text-anchor="start" fill="#a8431f" font-weight="700">A. Small and far</text><rect x="30" y="34" width="195" height="320" rx="8" fill="#fff" stroke="#33413f" stroke-width="2" stroke-dasharray="none"/><rect x="189.0" y="42.0" width="12.0" height="12.0" rx="2" fill="#fbe9e2" stroke="#a8431f" stroke-width="2" stroke-dasharray="none"/><path d="M127.5 320.0L192.5 66.7" stroke="#a8431f" stroke-width="2" fill="none" stroke-dasharray="6 5"/><polygon points="195.0,57.0 198.5,71.3 185.0,67.9" fill="#a8431f"/><circle cx="127.5" cy="329.0" r="9" fill="#1e2a2a"/><text x="242" y="120" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Distance</text><text x="242" y="144" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">580 px</text><text x="242" y="184" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Size</text><text x="242" y="208" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">24 px</text><text x="242" y="248" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Difficulty</text><text x="242" y="284" font-size="32" text-anchor="start" fill="#a8431f" font-weight="700">4.7</text><text x="415" y="20" font-size="20" text-anchor="start" fill="#1f7a6d" font-weight="700">B. Larger, still far</text><rect x="415" y="34" width="195" height="320" rx="8" fill="#fff" stroke="#33413f" stroke-width="2" stroke-dasharray="none"/><rect x="427.0" y="42.0" width="171.0" height="24.0" rx="2" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><path d="M512.5 320.0L512.5 79.0" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="6 5"/><polygon points="512.5,69.0 519.5,82.0 505.5,82.0" fill="#1f7a6d"/><circle cx="512.5" cy="329.0" r="9" fill="#1e2a2a"/><text x="627" y="120" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Distance</text><text x="627" y="144" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">550 px</text><text x="627" y="184" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Size</text><text x="627" y="208" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">48 px</text><text x="627" y="248" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Difficulty</text><text x="627" y="284" font-size="32" text-anchor="start" fill="#1f7a6d" font-weight="700">3.6</text><text x="800" y="20" font-size="20" text-anchor="start" fill="#1f7a6d" font-weight="700">C. Large and near</text><rect x="800" y="34" width="195" height="320" rx="8" fill="#fff" stroke="#33413f" stroke-width="2" stroke-dasharray="none"/><rect x="812.0" y="262.0" width="171.0" height="24.0" rx="2" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><path d="M897.5 320.0L897.5 299.0" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="6 5"/><polygon points="897.5,289.0 904.5,302.0 890.5,302.0" fill="#1f7a6d"/><circle cx="897.5" cy="329.0" r="9" fill="#1e2a2a"/><text x="1012" y="120" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Distance</text><text x="1012" y="144" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">110 px</text><text x="1012" y="184" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Size</text><text x="1012" y="208" font-size="21" text-anchor="start" fill="#1e2a2a" font-weight="700">48 px</text><text x="1012" y="248" font-size="18" text-anchor="start" fill="#55645f" font-weight="400">Difficulty</text><text x="1012" y="284" font-size="32" text-anchor="start" fill="#1f7a6d" font-weight="700">1.7</text>
 </svg>
@@ -505,7 +576,7 @@ of 8 machines<br>Updated 14:05
 <ul>
 <li><strong><a href="https://lawsofux.com/fittss-law/">The law</a>:</strong> the time to reach a button depends on its <strong>distance</strong> and its <strong>size</strong>. For a wide button, use the smaller side.</li>
 <li>Put the main action near the thumb, at least 44 px high. Put "Delete" farther away. <strong><a href="../Laws-in-Use.html#fitts">Try it yourself</a></strong></li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>17</b><span>Source: Fitts, 1954; MacKenzie, 1992; Budiu, 2022; Yablonski, 2026</span></div></section><section class="slide "><h2>Draw the states, not only the happy day</h2><div class="body"><table>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>19</b><span>Source: Fitts, 1954; MacKenzie, 1992; Budiu, 2022; Yablonski, 2026</span></div></section><section class="slide "><h2>Draw the states, not only the happy day</h2><div class="body"><table>
 <thead>
 <tr>
 <th>State</th>
@@ -535,7 +606,7 @@ of 8 machines<br>Updated 14:05
 </tr>
 </tbody>
 </table>
-<p>AI tools usually draw only the first row. <strong>The other rows are where users get stuck.</strong></p></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>18</b></div></section><section class="slide ex small"><div class="time">Example</div><h2>The same wireframe on four difficult days</h2><div class="body"><div class="q4 m3 ui3 gray tall">
+<p>AI tools usually draw only the first row. <strong>The other rows are where users get stuck.</strong></p></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>20</b></div></section><section class="slide ex small"><div class="time">Example</div><h2>The same wireframe on four difficult days</h2><div class="body"><div class="q4 m3 ui3 gray tall">
 <div class="cell">
 <h5>
 Nothing free
@@ -619,7 +690,7 @@ What happened, what is safe, what to do
 </p>
 </div>
 </div>
-<p><span class="fc"><strong>How to read it:</strong> the line under each screen says what is special in that state. Draw these four by hand before you open any tool. It takes about ten minutes.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>19</b><span>Source: Cooper et al., 2014</span></div></section><section class="slide ex"><div class="time">Example</div><h2>A flow: which screen comes after which action?</h2><div class="body"><figure>
+<p><span class="fc"><strong>How to read it:</strong> the line under each screen says what is special in that state. Draw these four by hand before you open any tool. It takes about ten minutes.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>21</b><span>Source: Cooper et al., 2014</span></div></section><section class="slide ex"><div class="time">Example</div><h2>A flow: which screen comes after which action?</h2><div class="body"><figure>
 <svg viewBox="0 0 1130 264" width="1130" height="264" role="img" aria-label="Flow from home screen to a decision, then go down, or set a reminder and undo">
 <rect x="2" y="44" width="176" height="196" rx="12" fill="#fff" stroke="#33413f" stroke-width="3" stroke-dasharray="none"/><text x="90" y="74" font-size="18" text-anchor="middle" fill="#1e2a2a" font-weight="700">Home</text><text x="90" y="110" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">2 free of 8</text><text x="90" y="133" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Updated 14:05</text><rect x="16" y="190" width="148" height="34" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="90" y="213" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="700">Set a reminder</text><path d="M268 84l44 40l-44 40l-44-40z" fill="none" stroke="#1f7a6d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="268" y="130" font-size="18" text-anchor="middle" fill="#1e2a2a" font-weight="700">Free?</text><path d="M180 124L212.0 124.0" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="222,124 209.0,131.0 209.0,117.0" fill="#1f7a6d"/><path d="M314 124L362.0 124.0" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="372,124 359.0,131.0 359.0,117.0" fill="#1f7a6d"/><text x="342" y="112" font-size="18" text-anchor="middle" fill="#1f7a6d" font-weight="700">Yes</text><rect x="376" y="92" width="156" height="64" rx="0" fill="#f1f5f4" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="454.0" y="120.2" font-size="19" text-anchor="middle" fill="#1e2a2a" font-weight="700">Go down</text><text x="454.0" y="141.2" font-size="16" text-anchor="middle" fill="#55645f" font-weight="400">leaves the app</text><path d="M268 166L268 256" stroke="#a8431f" stroke-width="2" fill="none" stroke-dasharray="6 5"/><text x="282" y="204" font-size="18" text-anchor="start" fill="#a8431f" font-weight="700">No</text><path d="M268 256L680 256" stroke="#a8431f" stroke-width="2" fill="none" stroke-dasharray="6 5"/><path d="M680 256L680.0 254.0" stroke="#a8431f" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="680,244 687.0,257.0 673.0,257.0" fill="#a8431f"/><rect x="592" y="44" width="176" height="196" rx="12" fill="#fff" stroke="#33413f" stroke-width="3" stroke-dasharray="none"/><text x="680" y="74" font-size="18" text-anchor="middle" fill="#1e2a2a" font-weight="700">Reminder</text><text x="680" y="110" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">Machine 1</text><text x="680" y="133" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">free at 14:17</text><rect x="606" y="190" width="148" height="34" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="680" y="213" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="700">Tell me</text><path d="M772 212L826.0 212.0" stroke="#1f7a6d" stroke-width="2" fill="none" stroke-dasharray="none"/><polygon points="836,212 823.0,219.0 823.0,205.0" fill="#1f7a6d"/><text x="804" y="200" font-size="16" text-anchor="middle" fill="#55645f" font-weight="400">tap</text><rect x="840" y="44" width="176" height="196" rx="12" fill="#fff" stroke="#33413f" stroke-width="3" stroke-dasharray="none"/><text x="928" y="74" font-size="18" text-anchor="middle" fill="#1e2a2a" font-weight="700">Done</text><text x="928" y="110" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">We will tell you</text><text x="928" y="133" font-size="17" text-anchor="middle" fill="#1e2a2a" font-weight="400">at 14:17</text><rect x="854" y="190" width="148" height="34" rx="0" fill="#e3eeeb" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="none"/><text x="928" y="213" font-size="16" text-anchor="middle" fill="#1e2a2a" font-weight="700">Undo</text><path d="M928 40Q928 26 800 26Q680 26 680 38" fill="none" stroke="#7b8784" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="805" y="18" font-size="16" text-anchor="middle" fill="#55645f" font-weight="400">Undo goes back</text>
 </svg>
@@ -630,7 +701,7 @@ What happened, what is safe, what to do
 <ul>
 <li>Draw the <strong>decision</strong> too. Real people do not always follow the straight line.</li>
 <li>Count the steps for the main task: here it is <strong>zero taps</strong> to know, and <strong>one tap</strong> to set a reminder.</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>20</b><span>Source: Nielsen Norman Group, 2016</span></div></section><section class="slide activity"><div class="time">10 minutes</div><h2>Improve this wireframe</h2><div class="body"><p>A team's home screen shows, from top to bottom:</p>
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>22</b><span>Source: Nielsen Norman Group, 2016</span></div></section><section class="slide activity"><div class="time">10 minutes</div><h2>Improve this wireframe</h2><div class="body"><p>A team's home screen shows, from top to bottom:</p>
 <ol type="1">
 <li>A large photo of a washing machine</li>
 <li>"Welcome, May! Ready for a fresh day?"</li>
@@ -638,7 +709,7 @@ What happened, what is safe, what to do
 <li>"2 machines are free" in small text</li>
 <li>A button: "Explore"</li>
 </ol>
-<p>Re-order it for May, who is in her room with a full basket. What do you remove? What do you rename?</p></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>21</b></div></section><section class="slide "><h2>AI after your sketches</h2><div class="body"><table>
+<p>Re-order it for May, who is in her room with a full basket. What do you remove? What do you rename?</p></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>23</b></div></section><section class="slide "><h2>AI after your sketches</h2><div class="body"><table>
 <thead>
 <tr>
 <th>You may</th>
@@ -660,12 +731,13 @@ What happened, what is safe, what to do
 </tr>
 </tbody>
 </table>
-<p>Useful request: "Here is our priority table and our sketch. Suggest one layout that answers the same question in a <strong>different order</strong>. Say what gets worse."</p></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>22</b></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
+<p>Useful request: "Here is our priority table and our sketch. Suggest one layout that answers the same question in a <strong>different order</strong>. Say what gets worse."</p></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>24</b></div></section><section class="slide "><h2>Summary</h2><div class="body"><ul>
 <li>Go wide first, then choose. Do not mix the two.</li>
 <li>Sketch by hand before AI.</li>
 <li>Choose by desirability, feasibility, and viability, with reasons.</li>
+<li>Answer six questions about the story before you draw. Complete is not the same as usable.</li>
 <li>A wireframe shows priority and states, not style. The main button is large and near (Fitts).</li>
-</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>23</b></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
+</ul></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>25</b></div></section><section class="slide refs"><h2>References</h2><div class="body"><ol type="1">
 <li>Design Council. The Double Diamond. designcouncil.org.uk/our-resources/the-double-diamond <span class="mut">Used for: diverge and converge.</span></li>
 <li>Knapp, J., Zeratsky, J., &amp; Kowitz, B. (2016). Sprint: How to solve big problems and test new ideas in just five days. ISBN 9781501121746 <span class="mut">Used for: Crazy 8s.</span></li>
 <li>Buxton, B. (2007). Sketching user experiences: Getting the design right and the right design. ISBN 9780123740373 <span class="mut">Used for: sketch before you polish.</span></li>
@@ -673,12 +745,13 @@ What happened, what is safe, what to do
 <li>Cooper, A., Reimann, R., Cronin, D., &amp; Noessel, C. (2014). About face: The essentials of interaction design (4th ed.). ISBN 9781118766576 <span class="mut">Used for: wireframes and scenarios.</span></li>
 <li>Google. Material Design 3: Components. m3.material.io/components. Components shown: Material Web 2.5.0, Apache License 2.0, github.com/material-components/material-web <span class="mut">Used for: UI components on the slides.</span></li>
 <li>Nielsen Norman Group. (2016). Wireflows: A UX deliverable for workflows and apps. nngroup.com/articles/wireflows <span class="mut">Used for: screens and steps in one drawing.</span></li>
+<li>Cohn, M. (2004). User stories applied: For agile software development. ISBN 9780321205681 <span class="mut">Used for: user stories.</span></li>
 <li>Fitts, P. M. (1954). The information capacity of the human motor system in controlling the amplitude of movement. Journal of Experimental Psychology, 47, 381-391. doi.org/10.1037/h0055392 <span class="mut">Used for: distance and size.</span></li>
 <li>MacKenzie, I. S. (1992). Fitts' law as a research and design tool in human-computer interaction. Human-Computer Interaction, 7, 91-139. doi.org/10.1207/s15327051hci0701_3 <span class="mut">Used for: the formula on the slide.</span></li>
 <li>Budiu, R. (2022). Fitts's law and its applications in UX. Nielsen Norman Group. nngroup.com/articles/fitts-law <span class="mut">Used for: use in interfaces.</span></li>
 <li>Yablonski, J. (2026). Laws of UX. lawsofux.com <span class="mut">Used for: the law in short.</span></li>
 </ol>
-<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked in December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>24</b></div></section></main><div id="nav"><a class="dl" href="Week06-Slides.pdf" download="UXUI-Week06-Slides.pdf" aria-label="Download PDF of these slides">Download PDF</a> <button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
+<p><span class="cap">Diagrams were drawn for this course. Example data are fictional. Links checked in December 2026.</span></p></div><div class="foot"><span>15031003 UX/UI Design, Week 6</span><b>26</b></div></section></main><div id="nav"><a class="dl" href="Week06-Slides.pdf" download="UXUI-Week06-Slides.pdf" aria-label="Download PDF of these slides">Download PDF</a> <button id="pv">Back</button> <button id="nx">Next</button></div><script>(function () {
   var s = [].slice.call(document.querySelectorAll('.slide')), i = 0;
   var st = document.getElementById('stage');
   function fit() {
