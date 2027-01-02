@@ -303,7 +303,11 @@ tr,pre,blockquote,.weeks li,h2,h3{break-inside:avoid}h2,h3,thead,p:has(+pre),p:h
 <td><strong>Rate.</strong> Give each problem a severity from 1 to 4.</td>
 </tr>
 <tr>
-<td>15&nbsp;min</td>
+<td>5&nbsp;min</td>
+<td><strong>Mark.</strong> Put a ring and the row number on your screenshot.</td>
+</tr>
+<tr>
+<td>10&nbsp;min</td>
 <td><strong>Write</strong> your file and send it to GitHub.</td>
 </tr>
 </tbody>
@@ -404,15 +408,25 @@ tr,pre,blockquote,.weeks li,h2,h3{break-inside:avoid}h2,h3,thead,p:has(+pre),p:h
 </tr>
 </tbody>
 </table>
+<h3 id="mark-your-screenshot">Mark your screenshot</h3>
+<p>Show <strong>where</strong> each problem is. Hide real names, photos, and other personal data first.</p>
+<ol type="1">
+<li>Drag the screenshot into your Figma file. Put a frame around it.</li>
+<li>Draw a red ring around each problem: an ellipse or a rectangle, no fill, red stroke, 4 px.</li>
+<li>Write the <strong>row number</strong> beside the ring, not on top of the text.</li>
+<li>Export the frame as PNG. If Figma takes too long, use the markup tool of your phone or computer.</li>
+</ol>
+<p><svg viewBox="0 0 560 250" width="560" style="max-width:100%;height:auto" role="img" aria-label="A search page with a red ring and the number 1 around the Search button, and a red ring and the number 2 around a small gray text"><g font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#1e2a2a"><rect x="20" y="8" width="250" height="234" rx="12" fill="#fff" stroke="#55645f" stroke-width="2"/><text x="40" y="42" font-weight="700" font-size="18">Find a book</text><rect x="40" y="58" width="210" height="36" fill="#fff" stroke="#7b8784"/><text x="52" y="82">design</text><rect x="40" y="108" width="210" height="38" rx="4" fill="#4a5a56"/><text x="145" y="133" text-anchor="middle" fill="#fff">Search</text><text x="40" y="206" font-size="12" fill="#a9b2af">Advanced options</text></g><g fill="none" stroke="#c01622" stroke-width="3"><rect x="32" y="100" width="226" height="54" rx="10"/><rect x="32" y="188" width="116" height="28" rx="10"/></g><g font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle"><circle cx="292" cy="127" r="15" fill="#c01622"/><circle cx="292" cy="202" r="15" fill="#c01622"/><g fill="#fff"><text x="292" y="133">1</text><text x="292" y="208">2</text></g></g><g font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#1e2a2a"><text x="318" y="132">Row 1: nothing changes after</text><text x="318" y="150">pressing Search</text><text x="318" y="207">Row 2: pale text, hard to read</text></g></svg></p>
+<p>The same number means the same problem: ring 1 is row 1 in your table. If a problem appears only later, for example after pressing a button, take a second screenshot.</p>
 <h3 id="write-your-own-file">Write your own file</h3>
-<p>In your repository, make the folder <code>docs/01-research/images/</code> and put your screenshot in it. Hide real names, photos, and other personal data in the screenshot first. Then create the file <code>docs/01-research/heuristic-&lt;GitHub username&gt;.md</code>. Copy this into your file:</p>
+<p>In your repository, make the folder <code>docs/01-research/images/</code>. Put two images in it: the clean screenshot <code>&lt;GitHub username&gt;-1.png</code> and the marked one <code>&lt;GitHub username&gt;-1-marked.png</code>. You need the clean one in Week 8. Then create the file <code>docs/01-research/heuristic-&lt;GitHub username&gt;.md</code>. Copy this into your file:</p>
 <pre class="text"><code># Heuristic evaluation by &lt;GitHub username&gt;
 
 - My work: name, and the course it was for
 - What I made in it:
 - Screen and task:
 
-![My screen](images/&lt;GitHub username&gt;-1.png)
+![My screen with the problems marked](images/&lt;GitHub username&gt;-1-marked.png)
 
 | No. | Where | What happens | Heuristic | Severity 1 to 4 |
 |---|---|---|---|---|
@@ -483,12 +497,12 @@ tr,pre,blockquote,.weeks li,h2,h3{break-inside:avoid}h2,h3,thead,p:has(+pre),p:h
 </ol>
 <p>To get the link to your file, open the file on GitHub and copy the address from the browser.</p>
 <ul class="task-list">
-<li><label><input type="checkbox" />My evaluation file is on GitHub, sent from my own account, with 4 problems, 1 thing that works well, and a screenshot</label></li>
+<li><label><input type="checkbox" />My evaluation file is on GitHub, sent from my own account, with 4 problems, 1 thing that works well, and a screenshot where every problem has a ring and its row number</label></li>
 <li><label><input type="checkbox" />My problem is in <code>README.md</code></label></li>
 <li><label><input type="checkbox" />The instructor (<code>prascymj</code>) is a collaborator in my repository</label></li>
 <li><label><input type="checkbox" />My row in the submission sheet is complete</label></li>
 </ul>
-<p><strong>Keep the screenshot and this file.</strong> They are the first page of the <a href="../Portfolio-Guide.html">portfolio</a> that you submit in April.</p>
+<p><strong>Keep both images and this file.</strong> They are the first page of the <a href="../Portfolio-Guide.html">portfolio</a> that you submit in April.</p>
 <h2 id="using-ai">Using AI</h2>
 <ul>
 <li><strong>Allowed:</strong> asking for an explanation of a heuristic, or checking your grammar.</li>
@@ -541,7 +555,7 @@ tr,pre,blockquote,.weeks li,h2,h3{break-inside:avoid}h2,h3,thead,p:has(+pre),p:h
 <li><strong>One person at a time.</strong> First, get the newest version:</li>
 </ol>
 <div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull</span></code></pre></div>
-<p>Copy your evaluation file and your screenshot to the same folders in the team repository. Add your row to the team table in <code>README.md</code>: student ID, GitHub username, and role for Week 2. Save the file. Then send them, and tell the next person to start:</p>
+<p>Copy your evaluation file and your images to the same folders in the team repository. Add your row to the team table in <code>README.md</code>: student ID, GitHub username, and role for Week 2. Save the file. Then send them, and tell the next person to start:</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add README.md docs/01-research</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Add my row and my heuristic evaluation&quot;</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div>
